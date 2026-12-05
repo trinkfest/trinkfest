@@ -2,11 +2,11 @@
   "appId": "de.trinkfest.app",
   "appName": "TrinkFest",
   "webDir": "www",
-  "backgroundColor": "#150a00",
+  "backgroundColor": "#0d0420",
   "ios": {
     "contentInset": "never",
     "scrollEnabled": false,
-    "backgroundColor": "#150a00",
+    "backgroundColor": "#0d0420",
     "allowsLinkPreview": false
   }
 }

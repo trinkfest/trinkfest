@@ -380,3 +380,27 @@ Beim Wetten nach der Auslosung steht jetzt wieder der Name jedes Spielers (in se
 - Wer würde eher: „Getrunken“ → „Weiter“, kleine Karten-Animation.
 - Boom (vorher Tick Tac Boom): alle Kategorien vorgewählt, Setup ohne Scrollen, bessere Lesbarkeit, große „Wer hatte die Bombe“-Auswahl.
 - Zungenbrecher: Karte antippen → dreht sich um; Meldung nur 2 s; mehr und schwierigere Sätze.
+
+### Neue Cover (25.11.)
+Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Englisch zeigt weiter die alten englischen Cover, bis es neue mit englischem Text gibt.
+
+### v151 – Nur noch Party, violett, neue Leiste
+- Normal-Modus und Umschalter oben entfernt.
+- Hintergrund violett, Gold als Kontrastfarbe.
+- Untere Leiste (Spiele/Favoriten) dünner, als moderne Pille.
+- v152: Leiste dünner, Knöpfe mittig, keine Cover mehr im Schatten über der Leiste.
+- v153: Linie mit Covern über der Leiste weg, Leiste mittig im unteren Bereich.
+
+### Neues Icon, Charaktere, Schätzfragen-Cover (27.11.)
+- Neues App-Icon (violettes TF-Fass).
+- 10 neue Profil-Charaktere.
+- Neues Schätzfragen-Cover.
+
+### v154 – Bier-Startanimation
+- Beim Öffnen füllt sich der Bildschirm mit Bier, dann geht die App auf (Tippen überspringt).
+- Profil-Charaktere werden ganz und mittig im Kreis gezeigt.
+- v155: Start ohne braunes Bild, Schriftzug fliegt am Ende ins Logo oben links.
+
+### v157 – Drei gewinnt, Wo liegt das
+- Drei gewinnt: Tippen aufs Brett funktioniert wieder, große Anzeige, wer dran ist.
+- Wo liegt das: dasselbe Land (auch als Stadt oder Gebäude) kommt nicht doppelt dran.
