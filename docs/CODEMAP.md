@@ -13,8 +13,8 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 |---|---|---|---|---|
 | `#gm` | Circle (Kingscup) | Kartenregeln R (Zeile 2356), flip, again | 1993 | `flip` 3513 · `again` 3519 |
 | `#gm2` | Pferderennen | r… | 1998 | `rstart` 3533, 6679, 6738 · `rdraw` 3538, 6685 · `rpay` 3529 |
-| `#gm3` | Old Nick | b… | 2003 | `bstart` 3559 · `bok` 3580, 6487 · `bend` 3583 |
-| `#gm4` | Ass ziehen | a… | 2008 | `astart` 2385 · `adraw` 2386, 6489 · `aok` 2390 |
+| `#gm3` | Old Nick | b… | 2003 | `bstart` 3559, 7568 · `bok` 3580, 6487 · `bend` 3583, 7572 |
+| `#gm4` | Ass ziehen | a… | 2008 | `astart` 2385, 7583 · `adraw` 2386, 6489 · `aok` 2390 |
 | `#gm5` | Zungenbrecher | z… | 2013 | `zstart` 2401, 6855 · `zgood` 2402 · `zbad` 2403 |
 | `#gm6` | Emoji-Raten (online) | em…, e… | 2034 | `estart` 2417 · `eflip` 2416 · `emHostGo` 2438 · `emJoinGo` 2440 |
 | `#gm7` | Sekundenschätzen | s…, sk… | 2048 | `sstart` 2534, 6029 |
@@ -148,20 +148,20 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v163js` | 7437 | v163js (Block 13): Zeitgefuehl, Drei gewinnt, Armdruecken |
 | `v164` | 7476 | v164 CSS (Block 14): Flaggen + Hauptstädte – jeder hat seinen Spielstand rechts neben der Flagge, Flagge nah an der Mitte, hochkant „Keine Ahnung“ + „Gleichz |
 | `v164js` | 7492 | v164js (Block 14) |
-| `v165` | 7540 | v165 CSS (Block 15) |
-| `v165js` | 7542 | v165js (Block 15) |
-| `v166` | 7546 | v166 CSS (Block 16) |
-| `v166js` | 7548 | v166js (Block 16) |
-| `v167` | 7552 | v167 CSS (Block 17) |
-| `v167js` | 7554 | v167js (Block 17) |
-| `v168` | 7558 | v168 CSS (Block 18) |
-| `v168js` | 7560 | v168js (Block 18) |
-| `v169` | 7564 | v169 CSS (Block 19) |
-| `v169js` | 7566 | v169js (Block 19) |
-| `v170` | 7570 | v170 CSS (Block 20) |
-| `v170js` | 7572 | v170js (Block 20) |
-| `v171` | 7576 | v171 CSS (Block 21) |
-| `v171js` | 7578 | v171js (Block 21) |
+| `v165` | 7540 | v165 CSS (Block 15): Old Nick + Ass ziehen |
+| `v165js` | 7562 | v165js (Block 15): Old Nick + Ass ziehen |
+| `v166` | 7592 | v166 CSS (Block 16) |
+| `v166js` | 7594 | v166js (Block 16) |
+| `v167` | 7598 | v167 CSS (Block 17) |
+| `v167js` | 7600 | v167js (Block 17) |
+| `v168` | 7604 | v168 CSS (Block 18) |
+| `v168js` | 7606 | v168js (Block 18) |
+| `v169` | 7610 | v169 CSS (Block 19) |
+| `v169js` | 7612 | v169js (Block 19) |
+| `v170` | 7616 | v170 CSS (Block 20) |
+| `v170js` | 7618 | v170js (Block 20) |
+| `v171` | 7622 | v171 CSS (Block 21) |
+| `v171js` | 7624 | v171js (Block 21) |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `xL()` 4870 (21×) · `c()` 5451 (20×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
+`skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)

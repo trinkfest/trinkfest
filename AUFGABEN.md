@@ -96,16 +96,16 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 
 ## Block 15 – Old Nick + Ass ziehen (8 Punkte)
 **Old Nick**
-- [ ] „Abgeben“ → „Weitergeben“, Button kleiner
-- [ ] Rauslaufen-Option: „Exen + Weitergeben“ statt „großer Schluck“
-- [ ] Innerhalb/Außerhalb-Buttons: schwarzer Hintergrund, goldene Umrandung (nur in Old Nick, nicht Busfahren)
-- [ ] Spielfeld nicht mehr scrollbar
+- [x] „Abgeben“ → „Weitergeben“, Button kleiner
+- [x] Rauslaufen-Option: „Exen + Weitergeben“ statt „großer Schluck“
+- [x] Innerhalb/Außerhalb-Buttons: schwarzer Hintergrund, goldene Umrandung (nur in Old Nick, nicht Busfahren)
+- [x] Spielfeld nicht mehr scrollbar
 
 **Ass ziehen**
-- [ ] Name des Spielers in einem richtigen Rechteck mit leicht runden Ecken
-- [ ] Dieser Name genau mittig zwischen Karte und Überschrift „Ass ziehen“
-- [ ] Gezogene Asse von links nach rechts nebeneinander ablegen
-- [ ] Karten-Umrandung leuchtet in der Farbe des Spielers, der dran ist (Neon/Shiny)
+- [x] Name des Spielers in einem richtigen Rechteck mit leicht runden Ecken
+- [x] Dieser Name genau mittig zwischen Karte und Überschrift „Ass ziehen“
+- [x] Gezogene Asse von links nach rechts nebeneinander ablegen
+- [x] Karten-Umrandung leuchtet in der Farbe des Spielers, der dran ist (Neon/Shiny)
 
 ## Block 16 – Busfahren: Ablauf (4 Punkte)
 - [ ] Beim Merken der 2 Karten unten kleine Legende, welches Symbol wie heißt

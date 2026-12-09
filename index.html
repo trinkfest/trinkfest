@@ -7537,9 +7537,55 @@ if(!window.WHUSED&&typeof WHP!='undefined'){const K='tf_whused',arr=[];
 </script>
 <!-- ===== Ende Block 14 ===== -->
 <!-- ===== Platz fuer Block 15 (v165): nur hier dran arbeiten ===== -->
-<style id="v165">/* v165 CSS (Block 15) */
+<style id="v165">/* v165 CSS (Block 15): Old Nick + Ass ziehen */
+/* Old Nick: Weitergeben-Knopf kleiner */
+#gm3 #bctr .bt2{margin:8px auto 0;padding:5px 14px;border-width:2px;font-size:12px;box-shadow:0 3px 0 #1b6b2c,0 0 10px rgba(80,255,120,.45);animation:v165ab 1.4s ease-in-out infinite}
+@keyframes v165ab{50%{transform:scale(1.04)}}
+/* Old Nick: Innerhalb/Außerhalb schwarz mit goldenem Rand (Busfahren bleibt unverändert) */
+#gm3 .hb2 button[onclick*="'in'"],#gm3 .hb2 button[onclick*="'out'"]{background:#0b0b0b!important;color:#fff;border:2px solid #e6b422;box-shadow:0 0 0 1px rgba(255,215,90,.25),0 0 10px rgba(230,180,34,.45)}
+/* Old Nick: Spielfeld scrollt nicht; bei vielen Spielern kompaktere Namens-Chips */
+#gm3 #b-pl{overflow:hidden;overscroll-behavior:none}
+#gm3 #bch:has(.ch:nth-child(7)){gap:3px;padding:5px 8px 6px}
+#gm3 #bch:has(.ch:nth-child(7)) .ch{padding:2px 6px}
+/* Ass ziehen: Name im Rechteck, mittig zwischen Überschrift und Karte */
+#a-pl #atn{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;margin-top:-8px;padding:4px 12px}
+#a-pl .stg{flex:none;padding:0 0 4px}
+#a-pl #arm{flex:1 1 0;min-height:36px}
+#atn .v165nb{display:inline-flex;flex-direction:column;align-items:center;max-width:250px;padding:5px 18px 7px;border-radius:10px;border:2px solid var(--v165c,#ffe066);background:rgba(0,0,0,.28);box-shadow:0 0 12px -2px var(--v165c,#ffe066),inset 0 0 10px rgba(0,0,0,.25)}
+#atn .v165nb small{font-size:10px;letter-spacing:3px;opacity:.9}
+#atn .v165nb b{font-size:32px;line-height:1.1;max-width:214px;overflow-wrap:anywhere;animation:none}
+#atn .v165nb{animation:v142nm .45s cubic-bezier(.3,1.6,.5,1)}
+/* Ass ziehen: Ziehstapel leuchtet in der Farbe des Spielers, der dran ist */
+#a-pl #apk{outline:3px solid var(--v165c,#ffe066);outline-offset:2px;animation:v165neon 1.6s ease-in-out infinite}
+@keyframes v165neon{0%,100%{box-shadow:0 0 8px 2px var(--v165c,#ffe066),0 0 22px 6px var(--v165c,#ffe066)}50%{box-shadow:0 0 14px 4px var(--v165c,#ffe066),0 0 34px 12px var(--v165c,#ffe066)}}
 </style>
-<script id="v165js">/* v165js (Block 15) */
+<script id="v165js">/* v165js (Block 15): Old Nick + Ass ziehen */
+(function(){try{
+/* ---- Old Nick ---- */
+var BX=[];
+/* "Abgeben" heißt jetzt "Weitergeben" */
+var _bp=window.bpanel;window.bpanel=function(){var r=_bp.apply(this,arguments);try{var b=bctr.querySelector('.bt2');if(b)b.textContent='✋ Weitergeben'}catch(e){}return r};
+var _bs=window.bstart;window.bstart=function(){BX=[];return _bs.apply(this,arguments)};
+/* Rauskaufen: Exen + Weitergeben statt großer Schluck (man bleibt im Spiel) */
+var _bm=window.bmodal;window.bmodal=function(){var r=_bm.apply(this,arguments);try{b3e.textContent='Exen + Weitergeben'}catch(e){}return r};
+window.bexit=function(){md3.classList.remove('on');var who=BP[bcur];btally[bcur]-=blast;BX[bcur]=(BX[bcur]||0)+1;bredeal();bcur=bnextP();brm.textContent=who+' hat geext und gibt weiter.';bpanel();bbusy=false};
+window.bend=function(){if(!btally.length)return;tfRound(1);md3.classList.remove('on');var t=BP.map(function(n,i){return [n,btally[i],BX[i]||0]}).sort(function(a,b){return b[1]-a[1]});
+ bwt.innerHTML=t.map(function(x){return '<b>'+x[0]+'</b>: '+x[1]+' Schlücke'+(x[2]?' <small>'+x[2]+'× geext</small>':'')}).join('<br>')+'<br><br>Die meisten Schlücke: <b>'+t[0][0]+'</b>';view3('en')};
+/* ---- Ass ziehen ---- */
+var AORD=[],ACOL=[];
+function acols(){ACOL=[];try{var pc=dlAssignCols(PLY.length);AP.forEach(function(n,i){var k=PLY.indexOf(n);ACOL[i]=k>=0&&pc[k]?pc[k]:DLPAL[i%DLPAL.length][0]})}catch(e){}}
+window.atnr=function(){var c=ACOL[acur]||'#ffe066';gm4.style.setProperty('--v165c',c);
+ atn.innerHTML='<div class="v165nb"><small>AM ZUG</small><b>'+AP[acur]+'</b></div>';
+ ach.innerHTML=AP.map(function(n,i){return '<span class="ch'+(i==acur?' on':'')+'">'+n+' <b>'+(aex[i]?aex[i]+'× 🍺':'–')+'</b></span>'}).join('')};
+/* gezogene Asse von links nach rechts in Zieh-Reihenfolge */
+window.aasr=function(){if(!aaces.some(Boolean))AORD=[];aaces.forEach(function(v,k){if(v&&AORD.indexOf(k)<0)AORD.push(k)});
+ var h=AORD.map(function(k){return '<span class="on '+SY[k][1]+'">A<br>'+SY[k][0]+'</span>'});while(h.length<4)h.push('<span>?</span>');aas.innerHTML=h.join('')};
+var _as=window.astart;window.astart=function(){AORD=[];AP=AP.map(function(x){return x.trim()}).filter(Boolean);acols();return _as.apply(this,arguments)};
+/* Englisch */
+try{i18D.set('▼ Niedriger','▼ Lower');i18D.set('✋ Weitergeben','✋ Pass on');i18D.set('Exen + Weitergeben','Chug + pass on');i18D.set('AM ZUG',i18D.get('AM ZUG')||'YOUR TURN');
+ i18F.push([/^(.+) hat geext und gibt weiter\.$/,function(m){return m[1]+' chugged and passes on.'}]);
+ i18F.push([/^(\d+)× geext$/,function(m){return 'chugged '+m[1]+'×'}])}catch(e){}
+}catch(e){console.warn('v165',e)}})();
 </script>
 <!-- ===== Ende Block 15 ===== -->
 <!-- ===== Platz fuer Block 16 (v166): nur hier dran arbeiten ===== -->
