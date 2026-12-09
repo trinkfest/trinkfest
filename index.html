@@ -7044,9 +7044,116 @@ html .hub .htb button svg{width:14px;height:14px}
 if(typeof LANG!='undefined'&&LANG=='en'&&typeof hmList=='function')hmList()}catch(e){console.error('v158',e)}})();
 </script>
 <!-- ===== Platz fuer Block 9 (v159): nur hier dran arbeiten ===== -->
-<style id="v159">/* v159 CSS (Block 9) */
+<style id="v159">/* v159 CSS (Block 9, 10.12.): Duelle – Countdown weiss mit Umrandung in Spielerfarbe, ohne "Spiel startet in"; Minispiel-Auswahl ohne Scrollen */
+/* Countdown auf jeder Spielerseite (die meisten Minispiele) */
+#gm15 .dcn .dxst small{display:none}
+#gm15 .dcn .dxst b,#gm15 .dcn .dxst b.go{color:#fff;-webkit-text-stroke:7px var(--pc,#8b3dff);paint-order:stroke fill;text-shadow:0 0 22px var(--pc,#8b3dff),0 5px 14px rgba(0,0,0,.6)}
+/* Vollbild-Countdown (Armdruecken, Trink-Duell, ...) – nicht Zeitgefuehl (.v159no, macht Block 13) */
+#gm15 .dxfs:not(.v159no) .dxfn{--pc:var(--v159b,#8b3dff)}
+#gm15 .dxfs:not(.v159no) .dxfn.rt{--pc:var(--v159t,#8b3dff)}
+#gm15 .dxfs:not(.v159no) .dxfn small{display:none}
+#gm15 .dxfs:not(.v159no) .dxfn b,#gm15 .dxfs:not(.v159no) .dxfn.go b{color:#fff;-webkit-text-stroke:9px var(--pc);paint-order:stroke fill;text-shadow:0 0 30px var(--pc),0 6px 16px rgba(0,0,0,.6)}
+/* Minispiel-Auswahl: kompakter, Symbole werden per JS so verkleinert, dass nichts scrollt */
+#dgPop .dgg{row-gap:6px}
+#dgPop .dgc{margin-bottom:8px}
+#dgPop .dgr{margin-top:10px}
+#dgPop .dgb.v159f .dgt>svg{width:var(--dgic);height:var(--dgic);margin-left:auto;margin-right:auto}
 </style>
-<script id="v159js">/* v159js (Block 9) */
+<script id="v159js">/* v159js (Block 9, 10.12.): Werbung nur in ruhigen Momenten, Trink-Duell oefter, Countdown-Farben, Auswahl ohne Scrollen, Runden-Bildschirm aufgeraeumt */
+(function(){
+/* ===== (1) Werbung: gleiche Menge wie bisher, aber nie, solange jemand etwas tun kann =====
+   Bisher: tfRound zaehlt Runden und zeigt 700 ms spaeter Werbung (bei AdMob erst nach dem Laden, also oft mitten im Spiel).
+   Jetzt: faellige Werbung wird gemerkt (DUE) und nur gezeigt, wenn gerade Ruhe ist:
+   - direkt beim Tippen auf Weiter/Ergebnis (bevor die naechste Aktion startet), aber nicht in Sekundenschaetzen (dort startet damit die Zeit),
+   - auf Ergebnis-Bildschirmen (Siegerpodest), beim Zurueck ins Menue.
+   AdMob-Werbung wird vorher geladen, damit sie sofort erscheint. Wurde seit dem ruhigen Moment schon wieder getippt, wartet sie auf den naechsten. */
+var pro=function(){try{return typeof PRO!=='undefined'&&!!PRO}catch(e){return false}};
+var trial=function(){try{return !!(window.TF_TRIAL&&TF_TRIAL.active())&&!pro()}catch(e){return false}};
+var DUE=false,ready=0,prepP=null,lastTap=0,listen=false;
+document.addEventListener('pointerdown',function(){lastTap=Date.now()},true);
+var AMf=function(){try{return (!TFA.demo&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.AdMob)||null}catch(e){return null}};
+var adId=function(){var and=!!(window.Capacitor&&Capacitor.getPlatform&&Capacitor.getPlatform()=='android');
+ return TFA.test?(and?'ca-app-pub-3940256099942544/1033173712':'ca-app-pub-3940256099942544/4411468910'):(and?TFA.admob.android:TFA.admob.ios)};
+var lg=function(s){try{adLg(s)}catch(e){}};
+var errT=function(e){return String((e&&(e.message||e.code))||e)};
+/* Sekundenschaetzen: tfRound kommt dort beim Start (Zeit laeuft) -> nie sofort zeigen */
+var hold=function(){var g=document.getElementById('gm7');return !!(g&&g.classList.contains('on'))};
+function pre(){var AM=AMf();if(!AM||!adInit)return Promise.resolve();
+ if(ready&&Date.now()-ready<50*60000)return Promise.resolve();ready=0;
+ if(prepP)return prepP;
+ prepP=AM.prepareInterstitial({adId:adId()}).then(function(){ready=Date.now();lg('vorgeladen')},function(e){lg('Laden fehlgeschlagen: '+errT(e))}).then(function(){prepP=null});
+ return prepP}
+async function initAM(AM){adBusy=true;try{await adConsent();await AM.initialize(TFA.test?{initializeForTesting:true}:{});adInit=true;lg('init ok'+(TFA.test?' (Test-Anzeigen)':' (echte ID)'))}catch(e){lg('Fehler: '+errT(e))}
+ if(adInit&&!listen){listen=true;try{['interstitialAdFailedToLoad','interstitialAdShowed','interstitialAdFailedToShow','interstitialAdDismissed'].forEach(function(n){AM.addListener(n,function(e){lg(n.replace('interstitialAd','')+(e&&(e.message||e.code!=null)?': '+(e.message||e.code):''))})})}catch(e){}}
+ adBusy=false}
+async function nshow(t0){var AM=AMf();if(!AM||adBusy)return;
+ if(!adInit){await initAM(AM);if(!adInit)return}
+ await pre();
+ if(!ready||!DUE||adBusy)return;
+ if(lastTap>t0)return; /* inzwischen geht es weiter -> naechster ruhiger Moment */
+ DUE=false;ready=0;adBusy=true;adLast=Date.now();lg('Start (ruhiger Moment)');
+ try{await AM.showInterstitial()}catch(e){lg('Fehler: '+errT(e))}
+ adBusy=false}
+var demoShow=window.adShow;
+function quiet(force){if(!DUE||adBusy||pro()||trial())return;if(!force&&hold())return;
+ if(AMf()){nshow(Date.now());return}
+ if(!TFA.demo){lg('AdMob-Plugin nicht gefunden');DUE=false;return}
+ DUE=false;var l=adLast;adLast=0;try{demoShow()}catch(e){adLast=l}}
+window.tfAdQuiet=quiet;
+window.tfRound=function tfRound(w){if(pro()||trial())return;if(!TFA.on)return;
+ adN+=(w==null?1:w);try{localStorage.setItem('tf_adn',String(adN))}catch(e){}
+ if(adN>=TFA.every-1e-9){adN=0;try{localStorage.setItem('tf_adn','0')}catch(e){}
+  if(!DUE&&!adBusy&&Date.now()-adLast>=TFA.cool)DUE=true} /* in der Pause nach einer Werbung verfaellt sie, wie bisher */
+ if(DUE||adN>=TFA.every-1-1e-9)pre(); /* bald faellig -> schon laden */
+ if(DUE)quiet(false)};
+/* Ergebnis-Bildschirme (Siegerpodest) */
+var _pod=window.tfPodium;
+if(typeof _pod=='function')window.tfPodium=function tfPodium(){var r=_pod.apply(this,arguments);setTimeout(function(){quiet(true)},400);return r};
+/* Zurueck ins Menue: ein Spiel-Panel geht zu */
+try{var mo=new MutationObserver(function(ms){ms.forEach(function(m){var el=m.target;
+ if(m.oldValue&&/(^|\s)on(\s|$)/.test(m.oldValue)&&!el.classList.contains('on'))setTimeout(function(){quiet(true)},450)})});
+ document.querySelectorAll('[id^=gm]').forEach(function(el){if(/^gm\d*$/.test(el.id))mo.observe(el,{attributes:true,attributeFilter:['class'],attributeOldValue:true})})}catch(e){}
+
+/* ===== (2) Trink-Duell deutlich oefter: ca. jede 4. Runde (vorher 1,5 % je Platz = ca. jede 23. Runde), nie zwei Runden hintereinander ===== */
+window.dlDraw=function dlDraw(){var ids=dlAct().map(function(g){return g.id}),all=ids.filter(function(id){return id!='exen'}),out=[];
+ var ex=ids.indexOf('exen')>=0&&!DLS.v159ex&&Math.random()<.25,pos=ex?Math.floor(Math.random()*DLG):-1;
+ while(out.length<DLG){if(out.length==pos){out.push('exen');continue}
+  var pool=all.filter(function(id){return DLS.used.indexOf(id)<0&&out.indexOf(id)<0});
+  if(!pool.length){DLS.used=[];pool=all.filter(function(id){return out.indexOf(id)<0})}
+  var id=dlPk(pool);out.push(id);DLS.used.push(id)}
+ DLS.v159ex=ex;return out};
+
+/* ===== (3) Vollbild-Countdown: Spielerfarben fuer die Umrandung, Zeitgefuehl ausgenommen ===== */
+try{var g15=document.getElementById('gm15');
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){
+  if(!n.classList||!n.classList.contains('dxfs'))return;
+  var g=null;try{g=dlG(DLS.gi)}catch(e){}
+  if(g&&g.id=='stop'){n.classList.add('v159no');return}
+  var t=document.getElementById('dlTop'),b=document.getElementById('dlBot');
+  try{if(t)n.style.setProperty('--v159t',getComputedStyle(t).getPropertyValue('--pc').trim());
+   if(b)n.style.setProperty('--v159b',getComputedStyle(b).getPropertyValue('--pc').trim())}catch(e){}})})})
+ .observe(g15,{childList:true,subtree:true})}catch(e){}
+
+/* ===== (4) Minispiel-Auswahl ohne Scrollen: Symbole verkleinern, bis alles passt ===== */
+function dgFit(){var b=document.querySelector('#dgPop .dgb');if(!b)return;
+ b.classList.remove('v159f');b.style.removeProperty('--dgic');
+ if(b.scrollHeight<=b.clientHeight+1)return;
+ var s=b.querySelector('.dgt>svg');if(!s)return;
+ var w=s.getBoundingClientRect().width,sc=w/(s.offsetWidth||s.clientWidth||w)||1,px=Math.round(w/sc);
+ b.classList.add('v159f');
+ for(var i=px-2;i>=24;i-=2){b.style.setProperty('--dgic',i+'px');if(b.scrollHeight<=b.clientHeight){b.style.setProperty('--dgic',Math.max(24,i-2)+'px');break}}}
+['dlGames','dlGrid'].forEach(function(n){var o=window[n];if(typeof o!='function')return;
+ window[n]=function(){var r=o.apply(this,arguments);try{dgFit()}catch(e){}setTimeout(function(){try{dgFit()}catch(e){}},350);return r}});
+window.addEventListener('resize',function(){try{dgFit()}catch(e){}});
+
+/* ===== (5) Runden-Bildschirm: oben kein Erklaertext mehr, unten nur "Sind insgesamt X Minispiele" ===== */
+var _rn=window.dlRn;
+if(typeof _rn=='function')window.dlRn=function dlRn(){var r=_rn.apply(this,arguments);
+ try{var el=dlEl('rn'),n=DLRN*DLG;
+  el.querySelectorAll(':scope>p').forEach(function(p){if(!p.classList.contains('dmd'))p.remove()});
+  var d=el.querySelector('.dmd');if(d)d.textContent=dlT('Sind insgesamt '+n+' Minispiele',n+' minigames in total')}catch(e){}
+ return r};
+})();
 </script>
 <!-- ===== Ende Block 9 ===== -->
 <!-- ===== Platz fuer Block 10 (v160): nur hier dran arbeiten ===== -->

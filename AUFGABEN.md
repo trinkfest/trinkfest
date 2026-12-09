@@ -26,14 +26,14 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 ---
 
 ## Block 9 – Duelle allgemein: Texte, Countdown, Werbung (8 Punkte)
-- [ ] **Nie Werbung, solange man etwas tun kann** (Menge bleibt gleich, siehe „Geklärt“ unten) – *dieser Block ist der einzige, der die Werbung anfasst*
-- [ ] Trink-Duell kommt als Minispiel deutlich öfter (gerade fast nie)
-- [ ] Countdown bei allen Minispielen **weiß statt gelb**, mit auffälliger Umrandung (**außer Zeitgefühl**, das macht Block 13)
-- [ ] „Spiel startet in“ weg, nur noch die Countdown-Zahl
-- [ ] Bei allen Echt-Spielen den Tag „in echt“ wie bei Armdrücken
-- [ ] Minispiel-Auswahl: darf nicht scrollbar sein
-- [ ] Nach „Weiter“: oben „Gleiche zwei Spieler: Mindestens 1, damit jeder drankommt“ weg
-- [ ] Unten nur noch „Sind insgesamt X Minispiele“, sonst nichts
+- [x] **Nie Werbung, solange man etwas tun kann** (Menge bleibt gleich, siehe „Geklärt“ unten) – *dieser Block ist der einzige, der die Werbung anfasst*
+- [x] Trink-Duell kommt als Minispiel deutlich öfter (gerade fast nie)
+- [x] Countdown bei allen Minispielen **weiß statt gelb**, mit auffälliger Umrandung (**außer Zeitgefühl**, das macht Block 13)
+- [x] „Spiel startet in“ weg, nur noch die Countdown-Zahl
+- [x] Bei allen Echt-Spielen den Tag „in echt“ wie bei Armdrücken *(war schon bei allen drei, Timon: passt so)*
+- [x] Minispiel-Auswahl: darf nicht scrollbar sein
+- [x] Nach „Weiter“: oben „Gleiche zwei Spieler: Mindestens 1, damit jeder drankommt“ weg
+- [x] Unten nur noch „Sind insgesamt X Minispiele“, sonst nichts
 
 *Grenzen:* Erklärungs-Bildschirm, VS-Anzeige und Siegeranzeige gehören Block 10. Länge des Armdrück-Countdowns gehört Block 13.
 
