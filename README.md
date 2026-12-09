@@ -416,3 +416,6 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Old Nick (Exen + Weitergeben), Ass ziehen, Busfahren (Glücksrad bei Gleichstand, Stufen ohne Weiter-Knopf).
 - Pferderennen: neue Hinderniskarten und Online-Modus.
 - Party-Spiele und Boom: Texte passen; Emoji raten und Sekunden schätzen: Raum erstellen, neue Hinweise, Bereit-Knopf.
+
+### v172 – Block 23 (Einstellungen schicker)
+- Nur Optik: Profil-Karte mit Farbverlauf und Blasen, Premium in Gold mit Glanz, gelbe Schalter mit Plopp, Icons mit Glanz, Glas-Look, farbige Überschriften, Einblenden beim Öffnen, neue Fußzeile.

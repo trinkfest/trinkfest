@@ -8147,4 +8147,80 @@ if(window.visualViewport){visualViewport.addEventListener('scroll',em20Pin);visu
  new MutationObserver(set).observe(b,{attributes:true,attributeFilter:['class'],childList:true});set()}catch(e){}})();
 </script>
 <!-- ===== Ende Block 21 ===== -->
+<!-- ===== Block 23: Einstellungen schicker (nur Optik) ===== -->
+<style id="v172">
+/* v172 (Block 23): Einstellungen – Profil-Karte mit Verlauf+Blasen, Premium in Gold mit Glanz, gelbe Schalter mit Plopp, Icons mit Glanz+Hüpfen, Glas-Look, farbige Überschriften, gestaffeltes Einblenden, neue Fußzeile */
+/* Glas-Look: langsam treibende Farbflecken hinter den Kästen */
+#gm11::before{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(30% 22% at 22% 30%,rgba(124,58,237,.42),transparent 70%),radial-gradient(28% 20% at 80% 52%,rgba(236,72,153,.32),transparent 70%),radial-gradient(32% 22% at 32% 78%,rgba(245,158,11,.26),transparent 70%);animation:bg172 28s ease-in-out infinite alternate}
+@keyframes bg172{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-7%,5%,0) rotate(10deg)}}
+#gm11 .xg{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+/* 1 Profil-Karte */
+#s11-main>.xg:first-child{position:relative;border:0;background:linear-gradient(135deg,#6d28d9,#c026d3 52%,#f97316);box-shadow:0 14px 28px -14px rgba(192,38,211,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+#s11-main>.xg:first-child::before,#s11-main>.xg:first-child::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 90px);pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.5) 0 1.3px,rgba(255,255,255,.16) 1.6px 2.6px,transparent 3px),radial-gradient(circle,rgba(255,255,255,.45) 0 .9px,rgba(255,255,255,.14) 1.2px 1.9px,transparent 2.2px);background-size:90px 90px,60px 90px;background-position:12px 20px,40px 64px;animation:bb172 7s linear infinite}
+#s11-main>.xg:first-child::after{background-size:110px 90px,75px 90px;background-position:70px 5px,20px 48px;opacity:.7;animation-duration:11s}
+@keyframes bb172{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-90px,0)}}
+#s11-main .xr.pfr{position:relative;z-index:1}
+#s11-main .xr.pfr small{color:rgba(255,255,255,.82)}
+#s11-main .xr.pfr span{color:rgba(255,255,255,.8)}
+#s11-main .xr.pfr.pz{background:rgba(0,0,0,.12)}
+#prAv{background:rgba(0,0,0,.28);color:rgba(255,255,255,.75);box-shadow:0 0 0 2px #ffd23f,0 0 0 4px rgba(255,255,255,.2),0 0 16px 2px rgba(255,210,63,.5);animation:av172 3.2s ease-in-out infinite}
+@keyframes av172{50%{box-shadow:0 0 0 2px #ffd23f,0 0 0 4px rgba(255,255,255,.28),0 0 24px 5px rgba(255,210,63,.7)}}
+/* 2 Premium in Gold */
+#mbH+.xg{position:relative;border:1px solid transparent;background:linear-gradient(rgba(28,22,6,.82),rgba(28,22,6,.82)) padding-box,linear-gradient(135deg,#fff3b0,#ffd23f 30%,#a8740a 62%,#ffe680) border-box;box-shadow:0 10px 24px -14px rgba(255,194,26,.7)}
+#mbH+.xg::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,236,150,.22) 42%,rgba(255,255,255,.42) 50%,rgba(255,236,150,.22) 58%,transparent);transform:translateX(-120%);animation:sh172 4.8s cubic-bezier(.45,0,.2,1) 1.2s infinite}
+@keyframes sh172{0%{transform:translateX(-120%)}32%,100%{transform:translateX(330%)}}
+#mbH+.xg .xi{background:linear-gradient(135deg,#fff0a0,#ffc21a 50%,#d97706)!important;color:#4a2c00}
+#mbB{width:fit-content;background:linear-gradient(90deg,#fff3b0,#ffd23f 60%,#ffb703);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 3 Schalter in TrinkFest-Gelb, Plopp beim Umschalten */
+#gm11 .xr[role=switch][aria-checked=true] .hsw{background:#ffd23f;box-shadow:0 0 12px -2px rgba(255,210,63,.6)}
+#gm11 .hsw.pop172{animation:sw172 .38s cubic-bezier(.22,1.4,.36,1)}
+#gm11 .hsw.pop172::after{animation:kn172 .38s cubic-bezier(.22,1.4,.36,1)}
+@keyframes sw172{40%{scale:1.08}}
+@keyframes kn172{0%{scale:1}35%{scale:1.3 .82}100%{scale:1}}
+#hapRow .xi.wig172{animation:wg172 .5s ease-in-out}
+@keyframes wg172{15%{rotate:-14deg}30%{rotate:12deg}45%{rotate:-10deg}60%{rotate:7deg}75%{rotate:-4deg}}
+#sndRow .xi.wav172::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #a5b4fc;pointer-events:none;animation:wv172 .7s ease-out both}
+#sndRow .xi.wav172{animation:sp172 .35s cubic-bezier(.22,1.4,.36,1)}
+@keyframes wv172{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+@keyframes sp172{40%{scale:1.12}}
+/* 4 Symbole wie App-Icons: Glanz oben, Schatten, Hüpfen beim Antippen */
+#gm11 .xr .xi{position:relative;box-shadow:inset 0 -6px 10px -5px rgba(0,0,0,.3),0 3px 8px -3px rgba(0,0,0,.65)}
+#gm11 .xr .xi:not([style*="none"])::after{content:"";position:absolute;left:0;right:0;top:0;height:50%;border-radius:9px 9px 40% 40%/9px 9px 20% 20%;background:linear-gradient(rgba(255,255,255,.36),rgba(255,255,255,.04));pointer-events:none}
+#gm11 .xr .xi[style*="none"]{box-shadow:none}
+#gm11 .xi.hop172{animation:hp172 .42s cubic-bezier(.22,1.4,.36,1)}
+@keyframes hp172{35%{translate:0 -4px;scale:1.1}}
+/* 6 Überschriften in Farbe mit Emoji */
+#gm11 .xh{color:#ffd23f;opacity:.92}
+#mbH::before{content:"👑";margin-right:5px;font-size:11px}
+#s11-main>.xh:not(#mbH)::before{content:"✨";margin-right:5px;font-size:11px}
+/* 7 Gestaffeltes Einblenden beim Öffnen */
+#s11-main.in172>*{animation:in172 .55s cubic-bezier(.22,1,.36,1) backwards}
+#s11-main.in172>:nth-child(2){animation-delay:.05s}#s11-main.in172>:nth-child(3){animation-delay:.09s}#s11-main.in172>:nth-child(4){animation-delay:.13s}#s11-main.in172>:nth-child(5){animation-delay:.17s}#s11-main.in172>:nth-child(n+6){animation-delay:.21s}
+@keyframes in172{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* 8 Fußzeile */
+#gm11 .xf{margin:22px 0 10px;line-height:1.35}
+#gm11 .xf .xfl{display:block;width:fit-content;margin:0 auto 3px;font:900 17px var(--fn);font-style:normal;letter-spacing:-.02em;background:linear-gradient(90deg,#ffd23f,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent;rotate:-3deg}
+#gm11 .xf small{display:block;font:700 10px var(--fn);color:rgba(255,255,255,.5);margin-top:2px}
+@media (prefers-reduced-motion:reduce){
+ #gm11::before,#s11-main>.xg:first-child::before,#s11-main>.xg:first-child::after,#prAv,#mbH+.xg::after{animation:none}
+ #mbH+.xg::after{display:none}
+ #s11-main.in172>*,#gm11 .hsw.pop172,#gm11 .hsw.pop172::after,#gm11 .xi.hop172,#hapRow .xi.wig172,#sndRow .xi.wav172,#sndRow .xi.wav172::before{animation:none}
+}
+</style>
+<script id="v172js">/* v172js (Block 23): Einstellungen – Fußzeile, Einblenden beim Öffnen, Hüpfen/Wackeln/Wellen beim Antippen, Plopp der Schalter */
+(function(){try{var g=document.getElementById('gm11'),m=document.getElementById('s11-main');if(!g||!m)return;
+ var T=function(d,e){return typeof LANG!='undefined'&&LANG=='en'?e:d};
+ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var xf=g.querySelector('.xf'),ver=xf?xf.textContent.replace(/^\s*TrinkFest\s*·?\s*/,'').trim():'';
+ var foot=function(){if(!xf)return;xf.innerHTML='<i class="xfl">TrinkFest</i>'+T('Version ','Version ')+ver+'<small>'+T('Prost aus Wiesbaden 🍻','Cheers from Wiesbaden 🍻')+'</small>'};
+ foot();
+ var fx=function(el,c){if(!el||rm)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(function(){el.classList.remove(c)},800)};
+ var was=g.classList.contains('on');
+ new MutationObserver(function(){var on=g.classList.contains('on');if(on&&!was){foot();if(!rm){m.classList.remove('in172');void m.offsetWidth;m.classList.add('in172');setTimeout(function(){m.classList.remove('in172')},1100)}}was=on}).observe(g,{attributes:true,attributeFilter:['class']});
+ g.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('.xr');if(!r||!g.contains(r))return;var i=r.querySelector('.xi');
+  if(r.id=='hapRow')fx(i,'wig172');else if(r.id=='sndRow')fx(i,'wav172');else fx(i,'hop172')},true);
+ g.querySelectorAll('.xr[role=switch]').forEach(function(r){new MutationObserver(function(){fx(r.querySelector('.hsw'),'pop172')}).observe(r,{attributes:true,attributeFilter:['aria-checked']})});
+}catch(e){}})();
+</script>
+<!-- ===== Ende Block 23 ===== -->
 </body></html>
