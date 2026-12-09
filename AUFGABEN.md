@@ -162,10 +162,10 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* gemeinsamen Online-Raum-Code nicht umbauen.
 
 ## Block 21 – Sekunden schätzen (4 Punkte, online)
-- [ ] Warte-Lobby: schöner und sauberer über den Bildschirm verteilt
-- [ ] Satz unter „Auflösung“ weg
-- [ ] „Bereit“: nächste Runde erst, wenn alle bereit sind **und** der Admin startet
-- [ ] Button: „Start“ wenn grün, „Stopp“ wenn rot
+- [x] Warte-Lobby: schöner und sauberer über den Bildschirm verteilt
+- [x] Satz unter „Auflösung“ weg
+- [x] „Bereit“: nächste Runde erst, wenn alle bereit sind **und** der Admin startet
+- [x] Button: „Start“ wenn grün, „Stopp“ wenn rot
 
 *Grenzen:* Text „Raum erstellen“ macht Block 20, Werbung macht Block 9.
 
