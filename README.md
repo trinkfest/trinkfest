@@ -404,3 +404,8 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 ### v157 – Drei gewinnt, Wo liegt das
 - Drei gewinnt: Tippen aufs Brett funktioniert wieder, große Anzeige, wer dran ist.
 - Wo liegt das: dasselbe Land (auch als Stadt oder Gebäude) kommt nicht doppelt dran.
+
+### v158 – Untere Leiste, Boom, englische Cover
+- Untere Leiste (Spiele/Favoriten) dicker, breiter und weiter oben, damit man nicht den iOS-Home-Balken erwischt.
+- Boom: Kategorienamen passen ganz in ihre Kästchen (DE und EN).
+- Englisch zeigt vorerst die neuen deutschen Cover.

@@ -134,6 +134,8 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v156` | 7007 | v156 (27.11.): Profil-Koepfe exakt mittig, auch in Safari/WebKit (Bild absolut auf den Kreis gelegt statt im Knopf-Inhalt) |
 | `v157` | 7011 | v157: Drei gewinnt - grosse Anzeige, wer dran ist |
 | `v157js` | 7016 | ===== v157: Drei gewinnt (Tippen auf das Brett klappt, grosse Anzeige) + Wo liegt (nie dasselbe Land) ===== |
+| `v158` | 7036 | v158 (09.12.): untere Leiste dicker, breiter und hoeher (weg vom iOS-Home-Balken); Boom-Kategorien passen in ihre Box |
+| `v158js` | 7042 | v158: Englisch zeigt vorerst die deutschen Cover (neue englische folgen) |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` ? (47×) · `dlT()` ? (45×) · `toast()` ? (27×) · `xL()` 2168 (21×) · `c()` ? (20×) · `bpL()` ? (19×) · `dlLater()` ? (17×) · `bpBc()` ? (15×) · `dlBuzz()` ? (14×) · `plBtn()` ? (12×) · `plNames()` ? (12×) · `sqSet()` ? (12×) · `tfRound()` ? (11×) · `sqNetInit()` ? (11×) · `hBc()` ? (11×)
+`skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `xL()` 4870 (21×) · `c()` 5451 (20×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
