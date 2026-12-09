@@ -7098,9 +7098,225 @@ if(typeof LANG!='undefined'&&LANG=='en'&&typeof hmList=='function')hmList()}catc
 </script>
 <!-- ===== Ende Block 17 ===== -->
 <!-- ===== Platz fuer Block 18 (v168): nur hier dran arbeiten ===== -->
-<style id="v168">/* v168 CSS (Block 18) */
+<style id="v168">/* v168 (Block 18, 09.12.): Pferderennen – Hinderniskarten mit Abstand + Farbwechsel-Rand, Karten leuchten bunt, Online-Modus */
+/* 1) Hinderniskarten: schmaler (Abstand dazwischen), Farbwechsel-Rand wie Old Nick, jede Karte zeitversetzt */
+#gm2 .or>div{height:60px}
+#gm2 .ob{width:29px;height:41px}#gm2 .ob .ff{font-size:13px}
+#gm2 .ob .fb,#gm2 .ob .ff{border-radius:6px;outline:2px solid #ffd23f;outline-offset:1px;animation:v168gl 2.4s linear infinite}
+#gm2 .or>div:nth-child(3) .ob :is(.fb,.ff){animation-delay:-.48s}
+#gm2 .or>div:nth-child(4) .ob :is(.fb,.ff){animation-delay:-.96s}
+#gm2 .or>div:nth-child(5) .ob :is(.fb,.ff){animation-delay:-1.44s}
+#gm2 .or>div:nth-child(6) .ob :is(.fb,.ff){animation-delay:-1.92s}
+@keyframes v168gl{0%,100%{outline-color:#ffd23f;box-shadow:0 0 9px 2px #ffd23f}25%{outline-color:#ff4d8d;box-shadow:0 0 9px 2px #ff4d8d}50%{outline-color:#35e0ff;box-shadow:0 0 9px 2px #35e0ff}75%{outline-color:#7dff6a;box-shadow:0 0 9px 2px #7dff6a}}
+/* 2) Stapel und aufgedeckte Karte leuchten auch bunt */
+#gm2 .pile{outline:3px solid #ffd23f;outline-offset:2px;animation:pul 1.4s ease-in-out infinite,v168pg 2.4s linear infinite}
+#gm2 .dr.f{outline:3px solid #35e0ff;outline-offset:2px;animation:fl .4s ease-out,v168gl 2.4s linear -1.2s infinite}
+@keyframes v168pg{0%,100%{outline-color:#ffd23f;box-shadow:2px 2px 0 #8a5a1f,4px 4px 0 #4a2800,0 0 16px 4px #ffd23f}25%{outline-color:#ff4d8d;box-shadow:2px 2px 0 #8a5a1f,4px 4px 0 #4a2800,0 0 16px 4px #ff4d8d}50%{outline-color:#35e0ff;box-shadow:2px 2px 0 #8a5a1f,4px 4px 0 #4a2800,0 0 16px 4px #35e0ff}75%{outline-color:#7dff6a;box-shadow:2px 2px 0 #8a5a1f,4px 4px 0 #4a2800,0 0 16px 4px #7dff6a}}
+@media (prefers-reduced-motion:reduce){#gm2 .ob .fb,#gm2 .ob .ff,#gm2 .dr.f{animation:none;box-shadow:0 0 8px 2px #ffd23f}#gm2 .pile{animation:none;box-shadow:2px 2px 0 #8a5a1f,4px 4px 0 #4a2800,0 0 14px 3px #ffd23f}}
+/* 3) Online-Modus */
+#gm2 #hrOnB{margin-top:6px}
+#gm2 #r-om .rw,#gm2 #r-oj .rw{margin-bottom:6px}
+#gm2 #r-om>p.one,#gm2 #r-oj>p.one,#gm2 #r-ob>p.one{margin:6px 4px 12px}
+#gm2 .hrmy{padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.25);border:1.5px solid rgba(255,255,255,.2);margin-bottom:8px}
+#gm2 .hrmy .sbr:first-child{margin-top:0}#gm2 .hrmy .sb{height:42px;font-size:22px}
+#gm2 .hrmy .sb:disabled{opacity:.55}#gm2 .hrmy .sb.on:disabled{opacity:1}
+#gm2 .hrmy .stp button:disabled{opacity:.35}
+#gm2 #hrRdy{margin-bottom:4px}
+#gm2 .hrbr{gap:8px;padding:6px 10px;margin-bottom:5px;background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.15);color:#fff}
+#gm2 .hrbr.on{border-color:#ffd84d}
+#gm2 .hrbr>span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+#gm2 .hrbr em{font-style:normal;opacity:.6;font-size:10px}
+#gm2 .hrbr .v144cd{flex:none!important;width:22px;height:29px;font-size:16px;border-width:1.5px}
+#gm2 .hrbr .hre{flex:none!important;white-space:nowrap;font:900 13px var(--fn);color:#ffcf3a;min-width:66px;text-align:right}
+#gm2 .hrbr .hrw{flex:none!important}
+#gm2 .hrbr .hrw{font-size:11px;opacity:.7}
+#gm2 .hrTn{display:none}
+#gm2.hron .hrTn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:24px;margin:8px 10px 0;font:800 13px/1.3 var(--fn);text-align:center;flex:none}
+#gm2 .hrTn b{color:#ffcf3a}#gm2 .hrTn.sh{animation:v144ht .5s ease-in-out}
+#gm2.hron:not(.hrmy) .pile{animation:none;outline-color:rgba(255,255,255,.3);box-shadow:2px 2px 0 #8a5a1f,4px 4px 0 #4a2800;filter:brightness(.7)}
+#gm2.hron #r-en>.bt{display:none}#gm2:not(.hron) #hrEn{display:none}
+#gm2 #hrEn .bxn{margin:4px 0 8px}
 </style>
-<script id="v168js">/* v168js (Block 18) */
+<script id="v168js">/* ===== v168 (Block 18, 09.12.): Pferderennen – Online-Modus (Raum erstellen/beitreten, jeder setzt am eigenen Handy, reihum aufdecken) ===== */
+(function(){try{
+var L=function(d,e){return LANG=='en'?e:d},g=document.getElementById('gm2'),$=function(i){return document.getElementById(i)},
+ hap=function(k){try{TFH(k)}catch(e){}},esc=function(s){return skEsc(String(s==null?'':s))},
+ sips=function(n){return n+L(n>1?' Schlücke':' Schluck',n>1?' sips':' sip')},
+ BOTS=['Lena','Max','Tom','Mia','Ben','Emma','Paul','Nina','Finn'],rdeck0=window.rdeck;
+var HR={mode:'',code:'',me:null,isH:false,net:null,S:null,joined:false,t0:0,seen:0,tk:0,pt:null,H:null,rid:-1,ap:0,br:-1,my:{s:0,b:2,r:0},inner:0,wt:0,sent:'',blk:0};
+window.HR168=HR;
+
+/* --- Ansichten einbauen (nur im Pferderennen-Panel) --- */
+function add(h,par,before){var t=document.createElement('div');t.innerHTML=h;var e=t.firstElementChild;(par||g).insertBefore(e,before||null);return e}
+var su=$('r-su');add('<button class="bt g" id="hrOnB"></button>',su,$('rgo').nextSibling);
+add('<div class="vw su" id="r-om"><p class="one v144bd" id="hrOmT"></p><div class="bxh" id="hrNmH"></div><div class="rw"><input id="hrNm" maxlength="12" autocomplete="off"></div><button class="bt" id="hrHostB"></button><button class="bt g" id="hrJoinB"></button><button class="bt g" id="hrOmBk"></button><div class="bxn" id="hrNote"></div></div>');
+add('<div class="vw su" id="r-oj"><p class="one v144bd" id="hrOjT"></p><div class="bxh" id="hrNjH"></div><div class="rw"><input id="hrNj" maxlength="12" autocomplete="off"></div><div class="bxh" id="hrCdH"></div><div class="rw"><input id="hrCd" class="sqcd" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters"></div><div class="auerr" id="hrErr"></div><button class="bt" id="hrJgo"></button><button class="bt g" id="hrOjBk"></button></div>');
+add('<div class="vw su" id="r-ol"><div id="hrTop"></div><div class="bxh"><span id="hrPlH"></span> <span id="hrPc"></span></div><div class="sqpl" id="hrPl"></div><div class="bxn" id="hrLn"></div><button class="bt g" id="hrBot"></button><button class="bt" id="hrGo"></button><button class="bt g" id="hrLvB"></button></div>');
+add('<div class="vw su" id="r-ob"><p class="one v144bd" id="hrObT"></p><div class="hrmy"><div class="sbr" id="hrSu"></div><div class="sbr" style="justify-content:space-between"><span id="hrEsL"></span><span class="stp"><button id="hrM">−</button><b id="hrB"></b><button id="hrP">+</button></span></div></div><button class="bt" id="hrRdy"></button><div class="bxh" id="hrBlH"></div><div id="hrBl"></div><button class="bt" id="hrStart"></button><div class="bxn" id="hrBn"></div></div>');
+add('<div class="hrTn" id="hrTn"></div>',$('r-pl'));
+add('<div id="hrEn"></div>',$('r-en'));
+add('<div class="md" id="hrLv"><div class="mb"><h4 id="hrLvH"></h4><p id="hrLvX"></p><button class="bt" id="hrLvOk"></button><button class="bt g" id="hrLvNo"></button></div></div>');
+
+function texts(){$('hrOnB').textContent=L('🌐 Online spielen','🌐 Play online');
+ $('hrOmT').textContent=L('Jeder spielt am eigenen Handy: Pferd und Einsatz wählen, dann deckt ihr reihum auf.','Everyone plays on their own phone: pick a horse and a bet, then take turns drawing.');
+ $('hrNmH').textContent=$('hrNjH').textContent=L('DEIN NAME','YOUR NAME');$('hrNm').placeholder=$('hrNj').placeholder=L('Dein Name','Your name');
+ $('hrHostB').textContent=L('Raum erstellen','Create room');$('hrJoinB').textContent=L('Raum beitreten','Join room');$('hrOmBk').textContent=L('Zurück','Back');
+ $('hrOjT').textContent=L('Gib den Code ein, den dir der Host zeigt. Oder scanne seinen QR-Code mit der Kamera.','Enter the code the host shows you. Or scan their QR code with your camera.');
+ $('hrCdH').textContent=L('RAUMCODE','ROOM CODE');$('hrJgo').textContent=L('Beitreten','Join');$('hrOjBk').textContent=L('Zurück','Back');
+ $('hrBot').textContent=L('+ Testspieler','+ Test player');$('hrGo').textContent=L('Spiel starten','Start game');$('hrLvB').textContent=L('Raum verlassen','Leave room');
+ $('hrLvH').textContent=L('Spiel verlassen?','Leave the game?');$('hrLvOk').textContent=L('Raum verlassen','Leave room');$('hrLvNo').textContent=L('Weiter spielen','Keep playing')}
+
+/* --- Verbindung (gleiche Bausteine wie Busfahren: sqNetInit/sqConnect) --- */
+function err(t){$('hrErr').textContent=t}
+function open(){texts();view2('om');var n=$('hrNm');if(!n.value){var d='';try{d=sqLS('tf_sqn')||(PF&&PF.n)||(PLY.find(function(x){return x})||'')}catch(e){}n.value=String(d||'').slice(0,12)}
+ $('hrNote').textContent=L('Verbinde …','Connecting …');sqNetInit().then(function(k){if(!HR.mode)$('hrNote').textContent=k?'':L('Online-Räume sind hier noch nicht verbunden.','Online rooms are not connected here yet.')})}
+function toJoin(){texts();view2('oj');err('');var nj=$('hrNj');if(!nj.value)nj.value=$('hrNm').value||sqLS('tf_sqn')||'';(nj.value?$('hrCd'):nj).focus()}
+async function hostGo(){var n=sqNameGet($('hrNm'));if(!n)return;if(!(await sqNetInit())){toast(L('Online-Räume sind hier noch nicht verbunden','Online rooms are not connected here yet'));return}
+ var code=sqGenCode(),nt;try{nt=await sqConnect(code,'hr',recv)}catch(e){toast(L('Verbindung fehlgeschlagen','Connection failed'));return}begin('host',code,n,nt)}
+async function joinGo(){var n=sqNameGet($('hrNj'));if(!n)return;$('hrNm').value=n;
+ var code=($('hrCd').value||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!=4){err(L('Der Code hat 4 Buchstaben.','The code has 4 letters.'));return}
+ if(!(await sqNetInit())){err(L('Online-Räume sind hier noch nicht verbunden.','Online rooms are not connected here yet.'));return}
+ err(L('Verbinde …','Connecting …'));var nt;try{nt=await sqConnect(code,'hr',recv)}catch(e){err(L('Verbindung fehlgeschlagen.','Connection failed.'));return}begin('join',code,n,nt)}
+function begin(mode,code,n,net){stop();HR.net=net||null;HR.mode=mode;HR.code=code;HR.me={id:sqRid(),n:n};HR.isH=mode=='host';HR.S=null;HR.joined=false;HR.rid=-1;HR.ap=0;HR.br=-1;HR.my={s:0,b:2,r:0};HR.sent='';HR.t0=HR.seen=Date.now();HR.tk=0;$('hrTop').dataset.k='';g.classList.add('hron');texts();
+ if(HR.isH){HR.H={code:code,host:HR.me.id,pl:[],ph:'lobby',rid:0,br:0,obs:[],deck:[],cs:[],ord:[],t:0,w:-1,tm:[],bt:0};addP(HR.me.id,n);HR.joined=true;HR.H.loop=setInterval(bc,2000)}
+ HR.pt=setInterval(pulse,1000);view2('ol');lobby();if(HR.isH)bc()}
+function stop(){var H=HR.H;if(HR.pt){clearInterval(HR.pt);HR.pt=null}if(HR.wt){clearTimeout(HR.wt);HR.wt=0}
+ if(H){clearInterval(H.loop);H.tm.forEach(clearTimeout);clearTimeout(H.bt);HR.H=null}
+ if(HR.net){var nt=HR.net,me=HR.me;try{if(!HR.isH)nt.send({k:'bye',f:me.id});else if(H)nt.send({k:'st',f:H.host,code:H.code,ph:'closed',pl:[]})}catch(e){}setTimeout(function(){try{nt.close()}catch(e){}},400);HR.net=null}
+ if(HR.mode&&g.dataset.v=='pl')HR.blk=1;HR.mode='';HR.S=null;HR.joined=false;HR.isH=false;g.classList.remove('hron','hrmy');$('hrLv').classList.remove('on')}
+function leaveJoin(m){stop();texts();view2('oj');err(m)}
+function leave(){stop();open()}
+function askLeave(){$('hrLvX').textContent=HR.isH?L('Als Host schließt du den Raum für alle.','As the host you close the room for everyone.'):L('Du bist dann nicht mehr im Raum.','You will no longer be in the room.');$('hrLv').classList.add('on')}
+function back(){if(HR.mode&&!HR.isH&&HR.S&&HR.S.ph=='lobby'){leave();return}if(HR.mode)askLeave();else open()}
+function send(d){d.f=HR.me.id;if(HR.isH)msg(d);else if(HR.net)HR.net.send(d)}
+function recv(d){if(!d||typeof d!='object'||!HR.me||d.f===HR.me.id)return;if(HR.isH)msg(d);else if(d.k=='st'&&d.code==HR.code)got(d)}
+function pulse(){if(!HR.mode)return;HR.tk++;
+ if(HR.isH){var p=HR.H&&HR.H.pl.find(function(x){return x.id==HR.me.id});if(p)p.seen=Date.now();return}
+ if(!HR.net)return;
+ if(!HR.joined){send({k:'join',n:HR.me.n,a:myAv()});if(Date.now()-HR.t0>9000&&!HR.S)leaveJoin(L('Raum nicht gefunden. Prüfe den Code.','Room not found. Check the code.'));return}
+ if(HR.tk%4==0)send({k:'hi'});
+ var S=HR.S,me=meS();if(S&&S.ph=='bet'&&me&&HR.tk%2==0&&(me.s!=HR.my.s||me.e!=HR.my.b||me.r!=HR.my.r))sendBet();
+ if(Date.now()-HR.seen>9000)leaveJoin(L('Die Verbindung zum Host ist weg.','The connection to the host is lost.'))}
+
+/* --- Host: Spielzustand --- */
+function pres(p){return p.bot||p.id==HR.H.host||Date.now()-p.seen<10000}
+function addP(id,n,bot){var H=HR.H,p=H.pl.find(function(x){return x.id==id});if(p){p.seen=Date.now();return p}if(H.pl.length>=10)return null;
+ var nm=n||L('Spieler','Player'),b=nm,i=2;while(H.pl.some(function(x){return x.n.toLowerCase()==nm.toLowerCase()}))nm=b.slice(0,10)+' '+i++;
+ p={id:id,n:nm,seen:Date.now(),bot:!!bot,s:H.pl.length%4,b:2,r:bot?1:0};H.pl.push(p);return p}
+function addBot(){var H=HR.H;if(!H||H.ph!='lobby'||H.pl.length>=10)return;var used=H.pl.map(function(p){return p.n}),nm=BOTS.map(function(x){return 'Bot '+x}).find(function(x){return used.indexOf(x)<0});if(!nm)return;
+ var p=addP('bot'+sqRid(),nm,true);if(p){p.s=Math.floor(Math.random()*4);p.b=1+Math.floor(Math.random()*4)}bc()}
+function st(){var H=HR.H;return{k:'st',f:H.host,code:H.code,ph:H.ph,lk:H.ph=='race'||H.ph=='end'?1:0,fl:H.pl.length>=10?1:0,rid:H.rid,br:H.br,
+ pl:H.pl.map(function(p){return{i:p.id,n:p.n,o:pres(p)?1:0,b:p.bot?1:0,s:p.s,e:p.b,r:p.r}}),obs:H.obs,cs:H.cs,ord:H.ord,t:H.ord[H.t]||'',w:H.w,av:avMap(H.host)}}
+function bc(){var H=HR.H;if(!H)return;if(H.ph=='lobby'||H.ph=='bet')H.pl=H.pl.filter(pres);
+ if(H.ph=='race'&&H.w<0){fixTurn();botTurn()}
+ var s=st();got(s);if(HR.net)HR.net.send(s)}
+function msg(m){var H=HR.H;if(!H||!m||typeof m!='object')return;var f=String(m.f||'');
+ if(m.k=='join'){if(typeof m.n=='string'){var kn=H.pl.some(function(p){return p.id==f});if(kn||H.ph=='lobby'||H.ph=='bet'){avIn(f,m.a);addP(f,m.n.slice(0,12));bc()}}return}
+ var p=H.pl.find(function(x){return x.id==f});if(!p)return;p.seen=Date.now();
+ if(m.k=='bye'){if(H.ph=='lobby'||H.ph=='bet')H.pl=H.pl.filter(function(x){return x.id!=f});else p.seen=0;bc();return}
+ if(m.k=='bet'&&H.ph=='bet'){var s=+m.s,b=+m.b;if(s>=0&&s<4)p.s=s;if(b>=1&&b<=10)p.b=b;p.r=m.r?1:0;bc();return}
+ if(m.k=='dr'&&H.ph=='race'&&H.w<0&&m.rid==H.rid&&m.n==H.cs.length&&H.ord[H.t]==f){draw();return}}
+function hBet(){var H=HR.H;if(!H)return;var ok=H.ph=='lobby'||H.ph=='end'||(H.ph=='race'&&H.w>=0);if(!ok||H.pl.filter(pres).length<2)return;
+ H.tm.forEach(clearTimeout);H.tm=[];H.pl=H.pl.filter(pres);H.ph='bet';H.br++;H.w=-1;
+ H.pl.forEach(function(p){p.r=p.bot?1:0;if(p.bot){p.s=Math.floor(Math.random()*4);p.b=1+Math.floor(Math.random()*4)}});bc()}
+function hRace(){var H=HR.H;if(!H||H.ph!='bet')return;var ps=H.pl.filter(pres);if(ps.length<2||!ps.every(function(p){return p.r}))return;
+ var d=rdeck0().map(function(c){return[c.r,c.s]});H.pl=ps;H.obs=d.splice(0,5);H.deck=d;H.cs=[];H.ord=ps.map(function(p){return p.id});H.t=Math.floor(Math.random()*ps.length);H.w=-1;H.rid++;H.ph='race';bc()}
+/* gleiche Regeln wie v144 rdraw: vor, Ziel bei 6, Hindernis k fällt, wenn alle Pferde mindestens k+1 erreicht haben */
+function sim(obs,cs){var pos=[0,0,0,0],nx=0;for(var i=0;i<cs.length;i++){var s=cs[i][1];pos[s]++;if(pos[s]>=6)return s;var m=Math.min.apply(null,pos);if(nx<5&&m>=nx+1){var o=obs[nx++];pos[o[1]]=Math.max(0,pos[o[1]]-1)}}return -1}
+function draw(){var H=HR.H;if(!H.deck.length)H.deck=rdeck0().map(function(c){return[c.r,c.s]});H.cs.push(H.deck.pop());var w=sim(H.obs,H.cs);
+ if(w>=0){H.w=w;H.tm.push(setTimeout(function(){if(HR.H===H&&H.ph=='race'){H.ph='end';bc()}},1600))}else nextTurn();bc()}
+function nextTurn(){var H=HR.H,n=H.ord.length;for(var k=1;k<=n;k++){var j=(H.t+k)%n,p=H.pl.find(function(x){return x.id==H.ord[j]});if(p&&pres(p)){H.t=j;return}}}
+function fixTurn(){var H=HR.H,p=H.pl.find(function(x){return x.id==H.ord[H.t]});if(!p||!pres(p))nextTurn()}
+function botTurn(){var H=HR.H;if(H.bt||H.ph!='race'||H.w>=0)return;var p=H.pl.find(function(x){return x.id==H.ord[H.t]});if(!p||!p.bot)return;var n=H.cs.length;
+ H.bt=setTimeout(function(){H.bt=0;if(HR.H===H&&H.ph=='race'&&H.w<0&&H.cs.length==n&&H.ord[H.t]==p.id)draw()},1300)}
+
+/* --- Alle Handys: Anzeige aus dem Zustand des Hosts --- */
+function meS(){var S=HR.S;return S&&HR.me?S.pl.find(function(p){return p.i==HR.me.id}):null}
+function col(id){var i=HR.S?HR.S.pl.findIndex(function(p){return p.i==id}):-1;return SQC[(i<0?0:i)%SQC.length]}
+function dot(id,n){return avDot(id,col(id),esc(String(n||'?').replace(/^Bot /,'').charAt(0).toUpperCase()))}
+function got(s){if(s.ph=='closed'){if(!HR.isH)leaveJoin(L('Der Host hat den Raum geschlossen.','The host closed the room.'));return}
+ HR.S=s;AVM=s.av||AVM;HR.seen=Date.now();var inl=s.pl.some(function(p){return p.i==HR.me.id});
+ if(inl)HR.joined=true;else if(HR.joined&&!HR.isH&&(s.ph=='lobby'||s.ph=='bet'))HR.joined=false;render()}
+function render(){var s=HR.S;if(!s||!HR.mode)return;
+ if(!HR.joined){if(s.lk)leaveJoin(L('Das Rennen läuft schon. Versuch es zur nächsten Runde nochmal.','The race is already running. Try again for the next round.'));else if(s.fl)leaveJoin(L('Der Raum ist voll.','The room is full.'));return}
+ if(s.ph=='lobby'){if(g.dataset.v!='ol')view2('ol');lobby()}
+ else if(s.ph=='bet'){if(s.br!=HR.br){HR.br=s.br;var me=meS();HR.my={s:me?me.s:0,b:me?me.e:2,r:0}}if(g.dataset.v!='ob')view2('ob');bet()}
+ else race(s);
+ enDraw()}
+function lobby(){var s=HR.S,pl=s?s.pl.filter(function(p){return p.o!==0}):[{i:HR.me.id,n:HR.me.n}],base=sqBase(),
+ top='<div class="sqcode"><small>'+L('RAUMCODE','ROOM CODE')+'</small><b>'+HR.code+'</b></div>';
+ if(HR.isH)top+=base?'<div class="sqqr" id="hrQr"></div><div class="sqhint">'+L('Die anderen scannen den QR-Code mit der Kamera oder geben den Code ein.','The others scan the QR code with their camera or enter the code.')+'</div>':'<div class="sqhint">'+L('Die anderen tippen auf „Online spielen“ → „Raum beitreten“ und geben diesen Code ein.','The others tap “Play online” → “Join room” and enter this code.')+'</div>';
+ else top+='<div class="sqhint">'+(HR.joined?L('Du bist dabei. Warte, bis der Host das Spiel startet.','You are in. Wait for the host to start the game.'):L('Verbinde mit dem Raum …','Connecting to the room …'))+'</div>';
+ var t=$('hrTop');if(t.dataset.k!=top){t.innerHTML=top;t.dataset.k=top;var q=$('hrQr');if(q){try{q.innerHTML=sqQrSvg(base+'?hroom='+HR.code,150)}catch(e){}if(!q.innerHTML)q.remove()}}
+ $('hrPlH').textContent=L('SPIELER','PLAYERS');$('hrPc').textContent='('+pl.length+')';
+ sqSet($('hrPl'),pl.map(function(p){return '<span>'+dot(p.i,p.n)+esc(p.n)+(p.i==HR.me.id?' <em>('+L('du','you')+')</em>':'')+'</span>'}).join(''));
+ var ok=pl.length>=2;$('hrBot').style.display=HR.isH&&pl.length<10?'':'none';$('hrGo').style.display=HR.isH?'':'none';$('hrGo').disabled=!ok;
+ $('hrLn').textContent=HR.isH?(ok?L('Jeder setzt am eigenen Handy. Bis zu 10 Spieler.','Everyone bets on their own phone. Up to 10 players.'):L('Warte auf Mitspieler (mindestens 2).','Waiting for players (at least 2).')):''}
+function bet(){var s=HR.S,my=HR.my,ps=s.pl.filter(function(p){return p.o!==0||p.i==HR.me.id});
+ $('hrObT').textContent=my.r?L('Bereit! Warte auf die anderen …','Ready! Waiting for the others …'):L('Wähle dein Pferd und deinen Einsatz. Trink den Einsatz und tippe dann auf „Getrunken“.','Pick your horse and your bet. Drink your bet, then tap “Drunk”.');
+ sqSet($('hrSu'),SY.map(function(y,k){return '<button class="sb '+y[1]+(my.s==k?' on':'')+'" data-s="'+k+'"'+(my.r?' disabled':'')+'>'+y[0]+'</button>'}).join(''));
+ $('hrEsL').textContent=L('Einsatz','Bet');sqSet($('hrB'),my.b+'<small>🍺</small>');$('hrM').disabled=!!my.r||my.b<=1;$('hrP').disabled=!!my.r||my.b>=10;
+ $('hrRdy').textContent=my.r?L('Getrunken ✓ (ändern)','Drunk ✓ (change)'):L('Getrunken – bereit','Drunk – ready');$('hrRdy').classList.toggle('g',!!my.r);
+ $('hrBlH').textContent=L('WER SETZT WAS','WHO BETS WHAT');
+ sqSet($('hrBl'),ps.map(function(p){var me=p.i==HR.me.id,r=me?my.r:p.r,su=me?my.s:p.s,e=me?my.b:p.e;
+  return '<div class="pyr hrbr'+(r?' on':'')+'">'+dot(p.i,p.n)+'<span><b>'+esc(p.n)+'</b>'+(me?' <em>('+L('du','you')+')</em>':'')+'</span>'+(r?'<span class="v144cd '+SY[su][1]+'">'+SY[su][0]+'</span><span class="hre">'+sips(e)+'</span>':'<span class="hrw">'+L('wählt …','choosing …')+'</span>')+'</div>'}).join(''));
+ var all=ps.length>=2&&ps.every(function(p){return p.i==HR.me.id?my.r:p.r});
+ $('hrStart').style.display=HR.isH?'':'none';$('hrStart').disabled=!all;$('hrStart').textContent=L('Rennen starten','Start race');
+ $('hrBn').textContent=HR.isH?(all?'':L('Das Rennen kann starten, wenn alle bereit sind.','The race can start when everyone is ready.')):L('Der Host startet das Rennen, wenn alle bereit sind.','The host starts the race when everyone is ready.')}
+function sendBet(){send({k:'bet',s:HR.my.s,b:HR.my.b,r:HR.my.r})}
+function myBet(f){if(!HR.S||HR.S.ph!='bet')return;f(HR.my);bet();sendBet();hap('light')}
+/* Rennen: gleiche Anzeige wie vor Ort – jede vom Host gezogene Karte wird auf jedem Handy mit v144-rdraw nachgespielt */
+var _rd=window.rdraw;
+function build(s){HR.rid=s.rid;HR.ap=0;HR.sent='';
+ RP=s.ord.map(function(id){var p=s.pl.find(function(x){return x.i==id});return p?{n:p.n,s:p.s,b:p.e}:null}).filter(Boolean);
+ var obs=s.obs.map(function(c){return{r:c[0],s:c[1]}}),o=window.rdeck;window.rdeck=function(){return obs.concat(rdeck0())};
+ try{rstart()}finally{window.rdeck=o}rpile=[]}
+function apply(c){HR.inner=1;try{rbusy=false;rpile=[{r:c[0],s:c[1]}];_rd()}finally{HR.inner=0}}
+function race(s){if(s.rid!=HR.rid||s.cs.length<HR.ap)build(s);
+ while(HR.ap<s.cs.length){apply(s.cs[HR.ap]);HR.ap++}
+ turn(s);
+ if(s.ph=='end'&&g.dataset.v!='en'&&!HR.wt)HR.wt=setTimeout(function(){HR.wt=0;var S=HR.S;if(HR.mode&&S&&S.ph=='end'&&S.w>=0&&g.dataset.v!='en')rwin(S.w)},1800)}
+function turn(s){var el=$('hrTn'),me=s.t==HR.me.id,on=s.ph=='race'&&s.w<0,p=s.pl.find(function(x){return x.i==s.t}),k=[s.rid,s.cs.length,s.t,on,LANG].join(':');
+ g.classList.toggle('hrmy',me&&on);if(el.dataset.k==k)return;var first=!el.dataset.k||el.dataset.k.split(':')[2]!=s.t;el.dataset.k=k;
+ if(!on){el.innerHTML='';return}
+ el.innerHTML=me?'<b>'+L('Du bist dran!','Your turn!')+'</b> '+L('Tippe auf den Stapel.','Tap the pile.'):(p?dot(p.i,p.n)+'<span><b>'+esc(p.n)+'</b> '+L('ist dran …','is drawing …')+'</span>':'');
+ if(me&&first)hap('ok')}
+function tap(){var s=HR.S;if(!s||s.ph!='race'||s.w>=0)return;
+ if(s.t!=HR.me.id){var el=$('hrTn');el.classList.remove('sh');void el.offsetWidth;el.classList.add('sh');hap('warn');return}
+ var k=s.rid+':'+s.cs.length,now=Date.now();if(HR.sent&&HR.sent.k==k&&now-HR.sent.t<1500)return;HR.sent={k:k,t:now};send({k:'dr',rid:s.rid,n:s.cs.length})}
+function enDraw(){var s=HR.S;if(!s)return;
+ var h=HR.isH?'<button class="bt" data-a="again">'+L('Neue Runde','New round')+'</button>':'<div class="bxn">'+L('Warte, bis der Host eine neue Runde startet …','Wait for the host to start a new round …')+'</div>';
+ sqSet($('hrEn'),h+'<button class="bt g" data-a="leave">'+L('Raum verlassen','Leave room')+'</button>')}
+
+/* --- Bestehende Funktionen ergänzen --- */
+window.rdraw=function rdraw(){if(HR.mode&&!HR.inner){tap();return}return _rd.apply(this,arguments)};
+var _rw=window.rwin;window.rwin=function rwin(){if(HR.blk)return;return _rw.apply(this,arguments)};
+var _rs=window.rstart;window.rstart=function rstart(){HR.blk=0;return _rs.apply(this,arguments)};
+var _cr=window.closeR;window.closeR=function closeR(){var v=g.dataset.v;
+ if(!HR.mode){if(v=='om'){view2('su');rrows();return}if(v=='oj'){open();return}}
+ else{back();return}
+ return _cr.apply(this,arguments)};
+var _or=window.openR;window.openR=function openR(){var r=_or.apply(this,arguments);texts();if(HR.mode){var s=HR.S;HR.rid=-1;$('hrTn').dataset.k='';if(s)render();else view2('ol')}return r};
+texts();
+
+/* Bedienung */
+$('hrOnB').onclick=open;$('hrHostB').onclick=hostGo;$('hrJoinB').onclick=toJoin;$('hrOmBk').onclick=function(){view2('su');rrows()};
+$('hrJgo').onclick=joinGo;$('hrOjBk').onclick=open;
+$('hrNm').onkeydown=function(e){if(e.key=='Enter')hostGo()};$('hrNj').onkeydown=function(e){if(e.key=='Enter')$('hrCd').focus()};$('hrCd').onkeydown=function(e){if(e.key=='Enter')joinGo()};
+$('hrBot').onclick=addBot;$('hrGo').onclick=hBet;$('hrLvB').onclick=back;
+$('hrLvOk').onclick=leave;$('hrLvNo').onclick=function(){$('hrLv').classList.remove('on')};
+$('hrSu').onclick=function(e){var b=e.target.closest('[data-s]');if(b&&!HR.my.r)myBet(function(m){m.s=+b.dataset.s})};
+$('hrM').onclick=function(){myBet(function(m){if(!m.r)m.b=Math.max(1,m.b-1)})};$('hrP').onclick=function(){myBet(function(m){if(!m.r)m.b=Math.min(10,m.b+1)})};
+$('hrRdy').onclick=function(){myBet(function(m){m.r=m.r?0:1})};
+$('hrStart').onclick=hRace;
+$('hrEn').onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a=='again')hBet();else back()};
+
+/* QR-Code: ?hroom=ABCD öffnet direkt „Raum beitreten“ */
+setTimeout(function(){try{var r=new URLSearchParams(location.search).get('hroom');if(r&&/^[A-Za-z]{4}$/.test(r)){openR();toJoin();$('hrCd').value=r.toUpperCase()}}catch(e){}},90);
+
+/* Für Tests: Host-Zustand und Nachrichten von außen einspeisen */
+HR.msg=msg;HR.got=got;HR.begin=begin;HR.st=function(){return HR.H?st():null};
+}catch(e){console.error('v168',e)}})();
 </script>
 <!-- ===== Ende Block 18 ===== -->
 <!-- ===== Platz fuer Block 19 (v169): nur hier dran arbeiten ===== -->
