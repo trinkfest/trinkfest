@@ -136,32 +136,31 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v157js` | 7016 | ===== v157: Drei gewinnt (Tippen auf das Brett klappt, grosse Anzeige) + Wo liegt (nie dasselbe Land) ===== |
 | `v158` | 7036 | v158 (09.12.): untere Leiste dicker, breiter und hoeher (weg vom iOS-Home-Balken); Boom-Kategorien passen in ihre Box |
 | `v158js` | 7042 | v158: Englisch zeigt vorerst die deutschen Cover (neue englische folgen) |
-| `v159` | 7047 | v159 CSS (Block 9) |
-| `v159js` | 7049 | v159js (Block 9) |
-| `v160` | 7053 | v160 CSS (Block 10) |
-| `v160js` | 7055 | v160js (Block 10) |
-| `v161` | 7059 | v161 CSS (Block 11) |
-| `v161js` | 7061 | v161js (Block 11) |
-| `v162` | 7065 | v162 CSS (Block 12) |
-| `v162js` | 7067 | v162js (Block 12) |
-| `v163` | 7071 | v163 CSS (Block 13) |
-| `v163js` | 7073 | v163js (Block 13) |
-| `v164` | 7077 | v164 CSS (Block 14) |
-| `v164js` | 7079 | v164js (Block 14) |
-| `v165` | 7083 | v165 CSS (Block 15) |
-| `v165js` | 7085 | v165js (Block 15) |
-| `v166` | 7089 | v166 CSS (Block 16) |
-| `v166js` | 7091 | v166js (Block 16) |
-| `v167` | 7095 | v167 CSS (Block 17) |
-| `v167js` | 7097 | v167js (Block 17) |
-| `v168` | 7101 | v168 CSS (Block 18) |
-| `v168js` | 7103 | v168js (Block 18) |
-| `v169` | 7107 | v169 CSS (Block 19) |
-| `v169js` | 7109 | v169js (Block 19) |
-| `v170` | 7113 | v170 CSS (Block 20) |
-| `v170js` | 7115 | v170js (Block 20) |
-| `v171` | 7119 | v171 CSS (Block 21) |
-| `v171js` | 7121 | v171js (Block 21) |
+| `v159` | 7047 | v159 CSS (Block 9, 10.12.): Duelle – Countdown weiss mit Umrandung in Spielerfarbe, ohne "Spiel startet in"; Minispiel-Auswahl ohne Scrollen |
+| `v159js` | 7062 | v159js (Block 9, 10.12.): Werbung nur in ruhigen Momenten, Trink-Duell oefter, Countdown-Farben, Auswahl ohne Scrollen, Runden-Bildschirm aufgeraeumt |
+| `v160` | 7160 | v160 CSS (Block 10) |
+| `v160js` | 7162 | v160js (Block 10) |
+| `v161` | 7166 | v161 CSS (Block 11) |
+| `v161js` | 7168 | v161js (Block 11) |
+| `v162` | 7172 | v162 CSS (Block 12) |
+| `v162js` | 7174 | v162js (Block 12) |
+| `v163` | 7178 | v163 CSS (Block 13) |
+| `v163js` | 7180 | v163js (Block 13) |
+| `v164` | 7184 | v164 CSS (Block 14) |
+| `v164js` | 7186 | v164js (Block 14) |
+| `v165` | 7190 | v165 CSS (Block 15) |
+| `v165js` | 7192 | v165js (Block 15) |
+| `v166` | 7196 | v166 CSS (Block 16) |
+| `v166js` | 7198 | v166js (Block 16) |
+| `v167` | 7202 | v167 CSS (Block 17) |
+| `v167js` | 7204 | v167js (Block 17) |
+| `v168` | 7208 | v168 CSS (Block 18) |
+| `v168js` | 7210 | v168js (Block 18) |
+| `v169` | 7214 | v169 CSS (Block 19) |
+| `v169js` | 7216 | v169js (Block 19) |
+| `v170` | 7220 | v170 CSS (Block 20) |
+| `v170js` | 7222 | v170js (Block 20) |
+| `v171` | 7226 | v171 CSS (Block 21) |
+| `v171js` | 7228 | v171js (Block 21) |
 
-## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `xL()` 4870 (21×) · `c()` 5451 (20×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
+_(Code-Karte fehlt – `graphify update analyse`)_
