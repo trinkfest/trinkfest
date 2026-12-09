@@ -46,9 +46,9 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* Nur Aufbau/Animation des Erklärungs-Bildschirms, **nicht die Erklärungstexte** einzelner Spiele (die ändern Block 12/13/14).
 
 ## Block 11 – Air Hockey: Power-ups (1 große Sache)
-- [ ] 3 Power-ups pro Runde, je eins jeder Sorte, zufällig mit ungefähr gleichem Abstand im gestrichelten Mittelfeld
-- [ ] Puck sammelt es ein → gilt für den **nächsten Schuss** dessen, der es eingesammelt hat; Stern in dessen Teamfarbe auf dem Puck
-- [ ] Nr. 1: Puck kleiner · Nr. 2: Puck schneller · Nr. 3: Gegnertor 5 s größer
+- [x] 3 Power-ups pro Runde, je eins jeder Sorte, zufällig mit ungefähr gleichem Abstand im gestrichelten Mittelfeld
+- [x] Puck sammelt es ein → gilt für den **nächsten Schuss** dessen, der es eingesammelt hat; Stern in dessen Teamfarbe auf dem Puck
+- [x] Nr. 1: Puck kleiner · Nr. 2: Puck schneller · Nr. 3: Gegnertor 5 s größer
 
 *Grenzen:* nur Air-Hockey-Code (`hockey` in `DLRUN`).
 
