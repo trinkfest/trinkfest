@@ -1,2 +1,0 @@
-# Block 14 (v164) – Flaggen, Hauptstädte, Wo liegt das
-Flaggen/Hauptstädte: eigene Kopie `dlQuiz164` in `v164js` ersetzt `DLRUN.flag/cap` (alte `dlQuiz` bleibt ungenutzt). „Lösung zeigen“/„Keiner weiß es“ weg; hochkant „Keine Ahnung“ + „Gleichzeitig“ rechts gegenüber vom Zurück-Knopf (beide = kein Punkt, Timon 10.12.). Jeder hat seinen Spielstand rechts neben der Flagge, Flagge nah an der Mitte, exakt mittig. Wo liegt das: gleiches falsches Land → km entscheiden (Zeile `const tie` in `DLRUN.where`); gespielte Orte in `localStorage` `tf_whused`. Test: `scripts/tf-quiz.js`.

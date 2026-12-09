@@ -170,13 +170,13 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* Text „Raum erstellen“ macht Block 20, Werbung macht Block 9.
 
 ## Block 22 – Zusammenführen (erst wenn 9–21 fertig sind, Sonnet)
-- [ ] Branches der Blöcke 9–21 nacheinander in `main` mergen (Reihenfolge egal)
-- [ ] Konflikte in `docs/CODEMAP.md` nicht von Hand lösen: `node scripts/graphify-prep.js && node scripts/codemap.js` und neu erzeugte Datei nehmen
-- [ ] Konflikte in `AUFGABEN.md`: einfach alle Häkchen übernehmen
-- [ ] Notizen aus `docs/block-notizen/` als Einträge in `docs/STAND.md` und `README.md` übernehmen, Ordner danach löschen
-- [ ] Leere Platzhalter (Blöcke, die nichts brauchten) drin lassen oder entfernen
-- [ ] Gesamttest: `npm run -s overflow`, ein paar Duell-Minispiele per `test-duel`, Konsole fehlerfrei (DE/EN)
-- [ ] Committen, pushen, Worktrees aufräumen; Timon sagen: `npm run ios`
+- [x] Branches der Blöcke 9–21 nacheinander in `main` mergen (Reihenfolge egal)
+- [x] Konflikte in `docs/CODEMAP.md` nicht von Hand lösen: `node scripts/graphify-prep.js && node scripts/codemap.js` und neu erzeugte Datei nehmen
+- [x] Konflikte in `AUFGABEN.md`: einfach alle Häkchen übernehmen
+- [x] Notizen aus `docs/block-notizen/` als Einträge in `docs/STAND.md` und `README.md` übernehmen, Ordner danach löschen
+- [x] Leere Platzhalter (Blöcke, die nichts brauchten) drin lassen oder entfernen
+- [x] Gesamttest: `npm run -s overflow`, ein paar Duell-Minispiele per `test-duel`, Konsole fehlerfrei (DE/EN)
+- [x] Committen, pushen, Worktrees aufräumen; Timon sagen: `npm run ios`
 
 ---
 

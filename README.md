@@ -409,3 +409,10 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Untere Leiste (Spiele/Favoriten) dicker, breiter und weiter oben, damit man nicht den iOS-Home-Balken erwischt.
 - Boom: Kategorienamen passen ganz in ihre Kästchen (DE und EN).
 - Englisch zeigt vorerst die neuen deutschen Cover.
+
+### v159–v171 – Blöcke 9–21 (Duelle, Busfahren, Pferderennen online u. a.)
+- Duelle: Werbung nur noch an ruhigen Stellen, neue VS-Animation (Split-Screen), neue Erklärungs-Ansicht, Air Hockey mit Power-ups.
+- Minispiele aufgeräumt: Linien, Schere Stein Papier, Perfekter Kreis, Zeitgefühl (roter Countdown), Drei gewinnt (Feld drehbar), Armdrücken, Flaggen/Hauptstädte/Wo liegt das.
+- Old Nick (Exen + Weitergeben), Ass ziehen, Busfahren (Glücksrad bei Gleichstand, Stufen ohne Weiter-Knopf).
+- Pferderennen: neue Hinderniskarten und Online-Modus.
+- Party-Spiele und Boom: Texte passen; Emoji raten und Sekunden schätzen: Raum erstellen, neue Hinweise, Bereit-Knopf.
