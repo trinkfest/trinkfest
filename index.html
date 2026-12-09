@@ -7092,9 +7092,60 @@ if(typeof LANG!='undefined'&&LANG=='en'&&typeof hmList=='function')hmList()}catc
 </script>
 <!-- ===== Ende Block 16 ===== -->
 <!-- ===== Platz fuer Block 17 (v167): nur hier dran arbeiten ===== -->
-<style id="v167">/* v167 CSS (Block 17) */
+<style id="v167">/* v167 CSS (Block 17): Busfahren-Stufen aufgeräumt */
+#bnBsB .v167q{text-align:center;font:900 18px/1.25 var(--fn);margin:18px 0 14px;flex:none}
+#bnBsB .bfa button{position:relative}
+/* Stufe 1: weiß, rote bzw. schwarze Schrift */
+#bnBsB .bfa.v167s0 button{background:#fff;border-color:#fff;color:#111;font-size:16px}
+#bnBsB .bfa.v167s0 button.red{color:#d0202a}
+/* Stufe 2: Höher grün, Tiefer rot */
+#bnBsB .bfa.v167s1 button{color:#fff;font-size:16px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+#bnBsB .bfa.v167s1 button.hi{background:#2fae4e;border-color:#2fae4e}
+#bnBsB .bfa.v167s1 button.lo{background:#d63a3a;border-color:#d63a3a}
+/* Stufe 3: Rand oben/unten unterbrochen, Pfeile in der Lücke */
+#bnBsB .bfa.v167s2 button{border-color:transparent;font-size:16px}
+#bnBsB .bfa.v167s2 button::before{content:'';position:absolute;inset:0;border:2px solid var(--ff);border-radius:14px;pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,#000 calc(50% - 17px),transparent 0 calc(50% + 17px),#000 0) top/100% 3px no-repeat,linear-gradient(90deg,#000 calc(50% - 17px),transparent 0 calc(50% + 17px),#000 0) bottom/100% 3px no-repeat,linear-gradient(#000 0 0) center/100% calc(100% - 6px) no-repeat;
+  mask:linear-gradient(90deg,#000 calc(50% - 17px),transparent 0 calc(50% + 17px),#000 0) top/100% 3px no-repeat,linear-gradient(90deg,#000 calc(50% - 17px),transparent 0 calc(50% + 17px),#000 0) bottom/100% 3px no-repeat,linear-gradient(#000 0 0) center/100% calc(100% - 6px) no-repeat}
+#bnBsB .v167ar{position:absolute;left:50%;transform:translate(-50%,-50%);font:900 13px/1 var(--fn);color:var(--ff);white-space:nowrap;pointer-events:none}
+#bnBsB .v167ar.t{top:1px}#bnBsB .v167ar.b{top:calc(100% - 1px)}
+#bnBsB .v167w{text-align:center;font:700 12px/1.4 var(--fn);opacity:.85;padding:4px 0 0;flex:none}
 </style>
-<script id="v167js">/* v167js (Block 17) */
+<script id="v167js">/* v167js (Block 17): Busfahren-Stufen aufgeräumt
+   Nur noch die Frage zwischen Karten und Buttons, neue Button-Farben, Stufe 3 mit Pfeilen,
+   nach richtiger Antwort (Stufe 1–3) geht es automatisch weiter (Host schaltet). */
+(function(){try{
+var auto={k:'',t:0};
+function autoNext(){/* nur der Host schaltet weiter, gilt damit für alle Handys */
+  if(!bpIsH)return;var H=BPH,b=H&&H.bus;if(!b||H.ph!='bus'||b.res!='ok'||b.stg>=3)return;
+  var k=b.try+'-'+b.stg;if(auto.k==k)return;auto.k=k;clearTimeout(auto.t);
+  auto.t=setTimeout(function(){var H=BPH,c=H&&H.bus;if(H&&H.ph=='bus'&&c&&c.res=='ok'&&c.stg<3&&c.try+'-'+c.stg==k){c.stg++;c.res='';bpBc()}},1500)}
+window.bpBusDraw=function(s){var b=s.bus;if(!b)return;var nm=bpPnm(b.p),en=LANG=='en';
+  var dp=s.pl.find(function(p){return p.i==b.p}),me=b.p==bpMe.id,ctl=me||(bpIsH&&dp&&dp.b);
+  var win=b.res=='ok'&&b.stg>=3;if(win){bnGs.textContent=bpL('GESCHAFFT!','MADE IT!');if(!bnBus.classList.contains('on'))bnBus.classList.add('on')}else bnBus.classList.remove('on');bnBsB.classList.toggle('l4',b.stg==3);
+  bnBsT.textContent=me?bpL('DU FÄHRST BUS','YOU RIDE THE BUS'):bpL('BUSFAHRT · ','BUS RIDE · ')+nm.toUpperCase();
+  bnBsS.textContent=bpL('Versuch '+b.try+' · Stufe '+(b.stg+1)+' von 4','Attempt '+b.try+' · Stage '+(b.stg+1)+' of 4');
+  var slots=[0,1,2,3].map(function(i){return b.cs[i]?(i==3&&b.stg==3?bcFlip(b.cs[i]):bcd(b.cs[i],i==b.cs.length-1?'in':'')):bbk()}).join('');
+  var ar=function(t){return'<span class="v167ar t">'+t+'</span><span class="v167ar b">'+t+'</span>'};
+  var Q=[[bpL('Rot oder Schwarz?','Red or black?'),[[bpL('Rot','Red'),'red'],[bpL('Schwarz','Black'),'']]],
+  [bpL('Höher oder tiefer?','Higher or lower?'),[[bpL('Höher ▲','Higher ▲'),'hi'],[bpL('Tiefer ▼','Lower ▼'),'lo']]],
+  [bpL('Innerhalb oder außerhalb?','Inside or outside?'),[[bpL('Innerhalb','Inside')+ar('→←'),'in'],[bpL('Außerhalb','Outside')+ar('←→'),'out']]],
+  [bpL('Symbol?','Suit?'),BPY.map(function(y,i){return[y[0]+' '+(en?BPS_EN[i]:BPS_DE[i]),y[1]]})]][b.stg];
+  var h='<div class="bfrow" style="margin:6px 0 4px">'+slots+'</div>';
+  if(!b.res){
+    h+='<div class="v167q">'+Q[0]+'</div>';
+    h+=ctl?'<div class="bfa v167s'+b.stg+'">'+Q[1].map(function(x,i){return'<button class="'+x[1]+'" onclick="bpBusAns('+i+')">'+x[0]+'</button>'}).join('')+'</div>'
+      :'<div class="v167w">🚌 '+bpL(skEsc(nm)+' antwortet …',skEsc(nm)+' is answering …')+'</div>'}
+  else{
+    var msg=b.res=='ok'?bpL('✓ Richtig!','✓ Correct!'):(me?bpL('✗ Falsch!<br>Trinke '+bpSc(b.n)+'.','✗ Wrong!<br>Drink '+bpSc(b.n)+'.'):bpL('✗ Falsch!<br>'+skEsc(nm)+' trinkt '+bpSc(b.n)+'.','✗ Wrong!<br>'+skEsc(nm)+' drinks '+bpSc(b.n)+'.'));
+    var go=b.res=='ok'&&b.stg<3;/* richtig in Stufe 1–3: kein Button, geht von selbst weiter */
+    h+='<div class="'+(b.stg>=3?'bfdl'+(b.res=='ok'?' win':''):'')+'"><div class="bfmsg '+b.res+'" style="margin-top:8px">'+msg+'</div>'
+      +(go?'':ctl?'<button class="bt" onclick="bpBusNext()">'+(b.res=='ok'?bpL('Zur Auswertung','Results'):bpL('Nochmal von vorn','Start over'))+'</button>'
+        :'<div class="bfmsg" style="min-height:0;padding:8px 0 0">'+bpL('Warte auf '+skEsc(nm)+' …','Waiting for '+skEsc(nm)+' …')+'</div>')+'</div>'}
+  h+='<div class="bfmsg" style="min-height:0;padding:10px 0 0">'+bpL('Bisher '+bpSc(b.sips)+' getrunken','So far '+bpSc(b.sips)+' drunk')+'</div>';
+  sqSet(bnBsB,h);
+  try{autoNext()}catch(e){}};
+}catch(e){console.warn('v167',e)}})();
 </script>
 <!-- ===== Ende Block 17 ===== -->
 <!-- ===== Platz fuer Block 18 (v168): nur hier dran arbeiten ===== -->

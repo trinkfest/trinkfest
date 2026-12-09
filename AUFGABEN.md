@@ -116,14 +116,14 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* Die Bildschirme der 4 Busfahr-Stufen gehören Block 17 – dort nichts ändern.
 
 ## Block 17 – Busfahren: Stufen aufräumen (8 Punkte)
-- [ ] Text „Falsch = Schluck trinken – Rate die Farbe der Karte“ weg
-- [ ] Stufe 1: zwischen Karten und Buttons nur „Rot oder Schwarz?“; Buttons weiß mit roter bzw. schwarzer Schrift, ohne Symbole
-- [ ] Stufe 2: „Weiter zu Stufe 2“ weg, automatisch weiter; nur „Höher oder tiefer?“; Höher-Button grün, Tiefer-Button rot
-- [ ] Stufe 3: nur „Innerhalb oder außerhalb?“
-- [ ] Stufe 3: Buttons bleiben, Umrandung oben/unten kurz unterbrochen mit Pfeilen (außerhalb: auseinander, innerhalb: zueinander)
-- [ ] Stufe 4: nur „Symbol?“ zwischen Karten und Auswahl
-- [ ] Gilt auch für das Handy des Busfahrers (online)
-- [ ] Ansicht der anderen genauso aufräumen, Name des Busfahrers bleibt stehen
+- [x] Text „Falsch = Schluck trinken – Rate die Farbe der Karte“ weg
+- [x] Stufe 1: zwischen Karten und Buttons nur „Rot oder Schwarz?“; Buttons weiß mit roter bzw. schwarzer Schrift, ohne Symbole
+- [x] Stufe 2: „Weiter zu Stufe 2“ weg, automatisch weiter; nur „Höher oder tiefer?“; Höher-Button grün, Tiefer-Button rot
+- [x] Stufe 3: nur „Innerhalb oder außerhalb?“
+- [x] Stufe 3: Buttons bleiben, Umrandung oben/unten kurz unterbrochen mit Pfeilen (außerhalb: auseinander, innerhalb: zueinander)
+- [x] Stufe 4: nur „Symbol?“ zwischen Karten und Auswahl
+- [x] Gilt auch für das Handy des Busfahrers (online)
+- [x] Ansicht der anderen genauso aufräumen, Name des Busfahrers bleibt stehen
 
 *Grenzen:* nur die Stufen-Bildschirme; Pyramide, Legende, Glücksrad, Schlücke verteilen gehören Block 16.
 
