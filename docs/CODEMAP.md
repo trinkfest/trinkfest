@@ -13,8 +13,8 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 |---|---|---|---|---|
 | `#gm` | Circle (Kingscup) | Kartenregeln R (Zeile 2356), flip, again | 1993 | `flip` 3513 · `again` 3519 |
 | `#gm2` | Pferderennen | r… | 1998 | `rstart` 3533, 6679, 6738 · `rdraw` 3538, 6685 · `rpay` 3529 |
-| `#gm3` | Old Nick | b… | 2003 | `bstart` 3559 · `bok` 3580, 6487 · `bend` 3583 |
-| `#gm4` | Ass ziehen | a… | 2008 | `astart` 2385 · `adraw` 2386, 6489 · `aok` 2390 |
+| `#gm3` | Old Nick | b… | 2003 | `bstart` 3559, 7111 · `bok` 3580, 6487 · `bend` 3583, 7115 |
+| `#gm4` | Ass ziehen | a… | 2008 | `astart` 2385, 7126 · `adraw` 2386, 6489 · `aok` 2390 |
 | `#gm5` | Zungenbrecher | z… | 2013 | `zstart` 2401, 6855 · `zgood` 2402 · `zbad` 2403 |
 | `#gm6` | Emoji-Raten (online) | em…, e… | 2034 | `estart` 2417 · `eflip` 2416 · `emHostGo` 2438 · `emJoinGo` 2440 |
 | `#gm7` | Sekundenschätzen | s…, sk… | 2048 | `sstart` 2534, 6029 |
@@ -148,20 +148,19 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v163js` | 7073 | v163js (Block 13) |
 | `v164` | 7077 | v164 CSS (Block 14) |
 | `v164js` | 7079 | v164js (Block 14) |
-| `v165` | 7083 | v165 CSS (Block 15) |
-| `v165js` | 7085 | v165js (Block 15) |
-| `v166` | 7089 | v166 CSS (Block 16) |
-| `v166js` | 7091 | v166js (Block 16) |
-| `v167` | 7095 | v167 CSS (Block 17) |
-| `v167js` | 7097 | v167js (Block 17) |
-| `v168` | 7101 | v168 CSS (Block 18) |
-| `v168js` | 7103 | v168js (Block 18) |
-| `v169` | 7107 | v169 CSS (Block 19) |
-| `v169js` | 7109 | v169js (Block 19) |
-| `v170` | 7113 | v170 CSS (Block 20) |
-| `v170js` | 7115 | v170js (Block 20) |
-| `v171` | 7119 | v171 CSS (Block 21) |
-| `v171js` | 7121 | v171js (Block 21) |
+| `v165` | 7083 | v165 CSS (Block 15): Old Nick + Ass ziehen |
+| `v165js` | 7105 | v165js (Block 15): Old Nick + Ass ziehen |
+| `v166` | 7135 | v166 CSS (Block 16) |
+| `v166js` | 7137 | v166js (Block 16) |
+| `v167` | 7141 | v167 CSS (Block 17) |
+| `v167js` | 7143 | v167js (Block 17) |
+| `v168` | 7147 | v168 CSS (Block 18) |
+| `v168js` | 7149 | v168js (Block 18) |
+| `v169` | 7153 | v169 CSS (Block 19) |
+| `v169js` | 7155 | v169js (Block 19) |
+| `v170` | 7159 | v170 CSS (Block 20) |
+| `v170js` | 7161 | v170js (Block 20) |
+| `v171` | 7165 | v171 CSS (Block 21) |
+| `v171js` | 7167 | v171js (Block 21) |
 
-## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `xL()` 4870 (21×) · `c()` 5451 (20×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
+_(Code-Karte fehlt – `graphify update analyse`)_
