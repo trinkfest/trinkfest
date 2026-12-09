@@ -23,13 +23,13 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm10` | Kartensaufen | ks… | 2066 | `ksstart` 2632 · `ksnext` 2633 |
 | `#gm13` | Schätzfragen (online/1 Handy) | sq…, h… | 2126 | `sqHostGo` 3031 · `sqJoinGo` 3034 · `sqLcGo` 3005 · `hStart` 3077 · `hNext` 3090 |
 | `#gm14` | Busfahren (online) | bp… | 2138 | `bpHostGo` 3166 · `bpJoinGo` 3169 · `bpStartO` 3215 · `bpBusDraw` 3353, 6563 |
-| `#gm15` | Duell (16 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4036, 6278 · `dlEnd` 4044 · `dlAfterGame` 4124 · `dlFsCount` 4052 · `dlResV` 1871, 6444 · `dlT` 4069 |
+| `#gm15` | Duell (16 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4036, 6278 · `dlEnd` 4044 · `dlAfterGame` 4124 · `dlFsCount` 4052, 7447 · `dlResV` 1871, 6444 · `dlT` 4069 |
 | `#gm16` | Würfelfieber | wf… | 2017 | `wfStart` 4883 · `wfRoll` 4908 |
 | `#gm17` | Kartenchaos (online) | kc… | 2025 | `kcHostGo` 4951 · `kcJoinGo` 4953 · `kcStartO` 4992 · `kcNext` 4990 · `kcTake` 4988 |
 | `#gm11` | Einstellungen |  | 2071 | `view11` 2644 · `hapToggle` 5319 · `sndToggle` 5424 · `pfSave` 3860 |
 | `#gm12` | Anmelden | au…, auth… | 2111 | `authEmail` 2672 · `authOAuth` 2668 · `auMode` 2666 |
 
-**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213, 7286 · `trace` 4326, 7410 · `simon` 4356 · `bomb` 4415, 6281 · `stop` 4434, 6294 · `circle` 4459, 6279 · `four` 4476, 6361, 7024 · `ttt` 4498 · `flag` 4681 · `cap` 4682 · `rps` 4690, 7418 · `arm` 4691, 6380 · `exen` 4695, 6422 · `where` 4785
+**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213, 7286 · `trace` 4326, 7410 · `simon` 4356 · `bomb` 4415, 6281 · `stop` 4434, 6294, 7448 · `circle` 4459, 6279 · `four` 4476, 6361, 7024, 7460 · `ttt` 4498 · `flag` 4681 · `cap` 4682 · `rps` 4690, 7418 · `arm` 4691, 6380, 7451 · `exen` 4695, 6422 · `where` 4785
 
 ## Globale Bausteine
 - **Startseite / Navigation:** `hub` 2322 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3080, 5505 · `openG` 3504 · `closeG` 3505 · `hSet` 2327 · `showHelp` 3386
@@ -144,24 +144,24 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v161js` | 7282 | v161js (Block 11): Air Hockey mit Power-ups. Ersetzt DLRUN.hockey (Original Zeile ~4213), Spiellogik sonst gleich. 3 Power-ups pro Spiel (je eins: kleiner Pu |
 | `v162` | 7390 | v162 CSS (Block 12, 09.12.): Linien nachfahren, Schere Stein Papier, Perfekter Kreis |
 | `v162js` | 7403 | v162js (Block 12, 09.12.) |
-| `v163` | 7423 | v163 CSS (Block 13) |
-| `v163js` | 7425 | v163js (Block 13) |
-| `v164` | 7429 | v164 CSS (Block 14) |
-| `v164js` | 7431 | v164js (Block 14) |
-| `v165` | 7435 | v165 CSS (Block 15) |
-| `v165js` | 7437 | v165js (Block 15) |
-| `v166` | 7441 | v166 CSS (Block 16) |
-| `v166js` | 7443 | v166js (Block 16) |
-| `v167` | 7447 | v167 CSS (Block 17) |
-| `v167js` | 7449 | v167js (Block 17) |
-| `v168` | 7453 | v168 CSS (Block 18) |
-| `v168js` | 7455 | v168js (Block 18) |
-| `v169` | 7459 | v169 CSS (Block 19) |
-| `v169js` | 7461 | v169js (Block 19) |
-| `v170` | 7465 | v170 CSS (Block 20) |
-| `v170js` | 7467 | v170js (Block 20) |
-| `v171` | 7471 | v171 CSS (Block 21) |
-| `v171js` | 7473 | v171js (Block 21) |
+| `v163` | 7423 | v163 CSS (Block 13): Zeitgefuehl roter Countdown, Drei gewinnt aufgeraeumt + Dreh-Knopf |
+| `v163js` | 7437 | v163js (Block 13): Zeitgefuehl, Drei gewinnt, Armdruecken |
+| `v164` | 7476 | v164 CSS (Block 14) |
+| `v164js` | 7478 | v164js (Block 14) |
+| `v165` | 7482 | v165 CSS (Block 15) |
+| `v165js` | 7484 | v165js (Block 15) |
+| `v166` | 7488 | v166 CSS (Block 16) |
+| `v166js` | 7490 | v166js (Block 16) |
+| `v167` | 7494 | v167 CSS (Block 17) |
+| `v167js` | 7496 | v167js (Block 17) |
+| `v168` | 7500 | v168 CSS (Block 18) |
+| `v168js` | 7502 | v168js (Block 18) |
+| `v169` | 7506 | v169 CSS (Block 19) |
+| `v169js` | 7508 | v169js (Block 19) |
+| `v170` | 7512 | v170 CSS (Block 20) |
+| `v170js` | 7514 | v170js (Block 20) |
+| `v171` | 7518 | v171 CSS (Block 21) |
+| `v171js` | 7520 | v171js (Block 21) |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `xL()` 4870 (21×) · `c()` 5451 (20×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
