@@ -7086,9 +7086,85 @@ if(typeof LANG!='undefined'&&LANG=='en'&&typeof hmList=='function')hmList()}catc
 </script>
 <!-- ===== Ende Block 15 ===== -->
 <!-- ===== Platz fuer Block 16 (v166): nur hier dran arbeiten ===== -->
-<style id="v166">/* v166 CSS (Block 16) */
+<style id="v166">/* v166 CSS (Block 16, 09.12.): Busfahren-Ablauf – Symbol-Legende, Pyramide gleitet rein, Gluecksrad bei Gleichstand, Schluecke-Zahl mittig */
+/* 1) Legende unter den Karten beim Merken */
+#gm14 .v166lg{display:flex;justify-content:center;flex-wrap:nowrap;gap:9px;margin:2px 0 6px;font:800 10.5px var(--fn);color:rgba(255,255,255,.8)}
+#gm14 .v166lg span{white-space:nowrap}#gm14 .v166lg i{font-style:normal;font-size:13px;margin-right:3px}
+#gm14 .v166lg i{color:#fff}#gm14 .v166lg i.red{color:#ff5b5b}
+/* 2) Pyramide gleitet beim Start von rechts herein */
+#gm14.v166sl{overflow:hidden}
+#gm14.gm #b-py.vw.on.v166sl{animation:v166sl .5s cubic-bezier(.2,.85,.25,1) both}
+@keyframes v166sl{0%{transform:translateX(100%);opacity:.4}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#gm14.gm #b-py.vw.on.v166sl{animation:vw114 .2s ease-out both}}
+/* 3) Gluecksrad bei Gleichstand */
+#gm14 .v166wh{display:none;position:relative;width:200px;height:212px;margin:0 auto 4px;flex:none}
+#gm14 #b-bd.v166t .v166wh{display:block}#gm14 #b-bd.v166t>.big{display:none}
+#gm14 .v166wh svg.w{position:absolute;left:0;top:12px;width:200px;height:200px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:rotate(0deg)}
+#gm14 .v166wh svg.w.go{transition:transform 4.6s cubic-bezier(.12,.62,.08,1)}
+#gm14 .v166wh text{font:900 12px var(--fn);fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:2.4px;dominant-baseline:central}
+#gm14 .v166wh path{stroke:rgba(255,255,255,.85);stroke-width:1.5;transition:opacity .4s}
+#gm14 .v166wh .dim{opacity:.35}
+#gm14 .v166wh .pt{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-11px;border:11px solid transparent;border-top:24px solid #ffe066;border-bottom:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));z-index:2}
+#gm14 .v166wh .hub{position:absolute;left:50%;top:112px;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#ffe066;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;font-size:14px}
+#gm14 #b-bd .v166h{display:none}#gm14 #b-bd.v166s .v166h{display:block}#gm14 #b-bd.v166s>h3:not(.v166h){display:none}
+#gm14 #b-bd.v166s #bnBdN,#gm14 #b-bd.v166s #bnBdT,#gm14 #b-bd.v166s #bnBdG,#gm14 #b-bd.v166s #bnBdW{visibility:hidden}
+/* 4) Schluecke verteilen: Zahl genau mittig zwischen − und + (allgemeiner Knopf-Abstand oben aufgehoben) */
+#bnGvL .bnrw button{margin:0}
+#bnGvL .bnrw b{min-width:24px;line-height:28px;text-align:center}
 </style>
-<script id="v166js">/* v166js (Block 16) */
+<script id="v166js">/* v166js (Block 16, 09.12.): Busfahren-Ablauf */
+(function(){try{
+var en=function(){return LANG=='en'};
+/* 1) Legende: welches Symbol wie heisst (beim Merken unter den Karten) */
+var lg=document.createElement('div');lg.className='v166lg';bnPk.insertAdjacentElement('afterend',lg);
+function lgDraw(){var k=LANG;if(lg.dataset.k==k)return;lg.dataset.k=k;
+  lg.innerHTML=BPY.map(function(y,i){return'<span><i class="'+y[1]+'">'+y[0]+'</i>'+(en()?BPS_EN[i]:BPS_DE[i])+'</span>'}).join('')}
+var _pk=window.bpPeekDraw;window.bpPeekDraw=function bpPeekDraw(s){var r=_pk.apply(this,arguments);try{lgDraw()}catch(e){}return r};
+
+/* 2) Beim Start der Pyramide fuer alle zur Pyramiden-Seite gleiten */
+var lastPh=null,py=document.getElementById('b-py');
+py.addEventListener('animationend',function(e){if(e.animationName=='v166sl'){py.classList.remove('v166sl');gm14.classList.remove('v166sl')}});
+var _rd=window.bpRender;window.bpRender=function bpRender(){var s=bpS,ph=s&&bpMode?s.ph:null,sl=false;
+  if(ph=='pyr'&&lastPh&&lastPh!='pyr'){bpTab='p';sl=true}
+  var r=_rd.apply(this,arguments);if(ph)lastPh=ph;
+  if(sl){gm14.classList.add('v166sl');py.classList.remove('v166sl');void py.offsetWidth;py.classList.add('v166sl');setTimeout(function(){py.classList.remove('v166sl');gm14.classList.remove('v166sl')},700)}
+  return r};
+var _st=window.bpStop;window.bpStop=function bpStop(){lastPh=null;return _st.apply(this,arguments)};
+
+/* 3) Mehrere Busfahrer moeglich -> Gluecksrad mit den Namen entscheidet.
+   Host waehlt wie bisher per Zufall, schickt Kandidaten (c) und Lage im Feld (r) mit; alle Handys drehen das Rad gleich. */
+window.bpFinish=function bpFinish(){var H=BPH;if(!H)return;var cnt=H.pl.map(function(p){return p.c.filter(function(c){return!c.up}).length}),mx=Math.max.apply(null,cnt);
+  var c=H.pl.filter(function(p,i){return cnt[i]==mx}),w=c[Math.floor(Math.random()*c.length)];
+  H.bd={p:w.id,n:mx,t:c.length>1?c.length:0};if(c.length>1){H.bd.c=c.map(function(p){return p.id});H.bd.r=Math.round((Math.random()*.6-.3)*100)/100;H.bd.k=Date.now()}
+  H.ph='bd';bpBc()};
+var bd=document.getElementById('b-bd'),wh=document.createElement('div');wh.className='v166wh';
+bd.querySelector('.big').insertAdjacentElement('afterend',wh);
+var hs=document.createElement('h3');hs.className='v166h';bd.querySelector('h3').insertAdjacentElement('afterend',hs);var wk='',wDone=false,wT=null;
+function pt(a,r){a=a*Math.PI/180;return(r*Math.sin(a)).toFixed(2)+' '+(-r*Math.cos(a)).toFixed(2)}
+function wheel(b){var n=b.c.length,s=360/n,R=96,h='',wi=b.c.indexOf(b.p),rot=360*6-(wi+.5+(+b.r||0))*s;
+  b.c.forEach(function(id,i){var a0=i*s,a1=a0+s,m=a0+s/2,fa=((m+rot)%360+360)%360,nm=bpPnm(id),fs=Math.min(13,Math.max(8,66/(Math.max(nm.length,3)*.62)));
+    h+='<path data-i="'+id+'" fill="'+bpCol(id)+'" d="M0 0L'+pt(a0,R)+'A'+R+' '+R+' 0 0 1 '+pt(a1,R)+'Z"/>'
+      +(fa>180.5?'<g transform="rotate('+(m+90).toFixed(2)+')"><text x="-86" y="0" text-anchor="start"':'<g transform="rotate('+(m-90).toFixed(2)+')"><text x="86" y="0" text-anchor="end"')+' style="font-size:'+fs.toFixed(1)+'px">'+skEsc(nm)+'</text></g>'});
+  wh.innerHTML='<i class="pt"></i><svg class="w" viewBox="-100 -100 200 200"><circle r="99" fill="#fff"/>'+h+'</svg><b class="hub">🚌</b>';
+  var sv=wh.querySelector('svg');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){sv.style.transform='rotate('+rot+'deg)';return 300}
+  requestAnimationFrame(function(){requestAnimationFrame(function(){sv.classList.add('go');sv.style.transform='rotate('+rot+'deg)'})});
+  try{TFH('light')}catch(e){}return 4800}
+function wFin(b){wDone=true;bd.classList.remove('v166s');
+  wh.querySelectorAll('path').forEach(function(p){if(p.getAttribute('data-i')!=b.p)p.classList.add('dim')});
+  try{TFH('ok');TFSnd('ok')}catch(e){}}
+var _bd=window.bpBdDraw;window.bpBdDraw=function bpBdDraw(s){var r=_bd.apply(this,arguments);try{var b=s.bd;
+  var tie=!!(b&&b.c&&b.c.length>1);bd.classList.toggle('v166t',tie);
+  if(!tie){wk='';bd.classList.remove('v166s');clearTimeout(wT);return r}
+  bnBdT.textContent=bnBdT.textContent.replace('das Los hat entschieden','das Glücksrad hat entschieden').replace('the draw decided','the wheel decided');
+  var k=b.k+'|'+b.p+'|'+b.c.join(',');
+  if(k!=wk){wk=k;wDone=false;clearTimeout(wT);bd.classList.add('v166s');
+    hs.textContent=bpL('Gleichstand! Das Glücksrad entscheidet …','Tie! The wheel decides …');
+    var ms=wheel(b);wT=setTimeout(function(){if(wk==k)wFin(b)},ms)}
+  else if(!wDone)bd.classList.add('v166s');
+}catch(e){console.warn('v166 bd',e)}return r};
+var _ag=window.bpAgain;window.bpAgain=function bpAgain(){wk='';return _ag.apply(this,arguments)};
+}catch(e){console.warn('v166',e)}})();
 </script>
 <!-- ===== Ende Block 16 ===== -->
 <!-- ===== Platz fuer Block 17 (v167): nur hier dran arbeiten ===== -->

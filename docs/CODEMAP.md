@@ -150,18 +150,18 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v164js` | 7079 | v164js (Block 14) |
 | `v165` | 7083 | v165 CSS (Block 15) |
 | `v165js` | 7085 | v165js (Block 15) |
-| `v166` | 7089 | v166 CSS (Block 16) |
-| `v166js` | 7091 | v166js (Block 16) |
-| `v167` | 7095 | v167 CSS (Block 17) |
-| `v167js` | 7097 | v167js (Block 17) |
-| `v168` | 7101 | v168 CSS (Block 18) |
-| `v168js` | 7103 | v168js (Block 18) |
-| `v169` | 7107 | v169 CSS (Block 19) |
-| `v169js` | 7109 | v169js (Block 19) |
-| `v170` | 7113 | v170 CSS (Block 20) |
-| `v170js` | 7115 | v170js (Block 20) |
-| `v171` | 7119 | v171 CSS (Block 21) |
-| `v171js` | 7121 | v171js (Block 21) |
+| `v166` | 7089 | v166 CSS (Block 16, 09.12.): Busfahren-Ablauf – Symbol-Legende, Pyramide gleitet rein, Gluecksrad bei Gleichstand, Schluecke-Zahl mittig |
+| `v166js` | 7115 | v166js (Block 16, 09.12.): Busfahren-Ablauf |
+| `v167` | 7171 | v167 CSS (Block 17) |
+| `v167js` | 7173 | v167js (Block 17) |
+| `v168` | 7177 | v168 CSS (Block 18) |
+| `v168js` | 7179 | v168js (Block 18) |
+| `v169` | 7183 | v169 CSS (Block 19) |
+| `v169js` | 7185 | v169js (Block 19) |
+| `v170` | 7189 | v170 CSS (Block 20) |
+| `v170js` | 7191 | v170js (Block 20) |
+| `v171` | 7195 | v171 CSS (Block 21) |
+| `v171js` | 7197 | v171js (Block 21) |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `xL()` 4870 (21×) · `c()` 5451 (20×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
