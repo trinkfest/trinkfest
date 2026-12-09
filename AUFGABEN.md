@@ -1,22 +1,41 @@
 # TrinkFest – offene Aufgaben (Stand 09.12.2026)
 
-Jeder Block = **eine Sitzung**. Blöcke **nacheinander** abarbeiten (alle ändern `index.html`), nach jedem Block committen + pushen.
-Start einer Sitzung: „Mach Block N aus AUFGABEN.md“. Erledigtes hier abhaken.
+Die Blöcke 9–21 bauen **nicht aufeinander auf** und können **alle gleichzeitig** laufen (jeder in einer eigenen Sitzung mit eigenem Worktree/Branch). Danach führt **Block 22** alles zusammen.
 Die alten Blöcke 1–8 sind alle erledigt (stehen in der Git-Geschichte, Stand 19.11.2026).
 
-**Faustregel Blockgröße:** höchstens ca. 6–8 kleine Punkte **oder** 1 große Sache (neues Design, neue Spiellogik, Online) pro Sitzung.
+## Alle auf einmal starten
+In einem Claude-Code-Chat (Desktop-App) diese Nachricht schicken:
+
+> Starte Block 9 bis 21 aus AUFGABEN.md jeweils als eigene Sitzung im eigenen Worktree, Modell laut Tabelle unten. Jede Sitzung hält sich an „Regeln für parallele Blöcke“.
+
+Wenn alle fertig sind: „Mach Block 22 aus AUFGABEN.md“.
+Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls in 2–3 Wellen starten (Reihenfolge egal).
+
+## Regeln für parallele Blöcke (gilt für jede Sitzung 9–21)
+1. **Nur im eigenen Platzhalter arbeiten:** Am Ende von `index.html` hat jeder Block schon seinen leeren Platz (`<style id="vNNN">` + `<script id="vNNNjs">`, eingerahmt von `<!-- Platz fuer Block N -->` … `<!-- Ende Block N -->`). Neuen Code **nur dort hineinschreiben**, nicht mit `@END` anhängen. Versionen: Block 9 = v159, 10 = v160 … 21 = v171.
+2. **Altcode möglichst nicht anfassen.** Lieber im eigenen Block überschreiben (Funktion neu zuweisen, CSS mit `#gm…`-Präfix). Wenn eine Ersetzung im Altcode nötig ist: klein und nur in Code des eigenen Spiels.
+3. **CSS immer auf das eigene Spiel begrenzen** (z. B. `#gm15 …`, Panel-ID des Spiels), nie allgemeine Klassen umfärben.
+4. **Gemeinsame Bausteine nicht ändern** (Online-Raum/Supabase, `TFH`, `TFSnd`, `tfVoice`, Spielerliste, Werbung) – außer der Block ist genau dafür zuständig (steht dann dabei).
+5. **Nicht** in `docs/STAND.md` oder `README.md` schreiben. Stattdessen kurze Notiz (max. 600 Zeichen) in `docs/block-notizen/block-NN.md`.
+6. In `AUFGABEN.md` nur die Häkchen des eigenen Blocks setzen.
+7. Testen mit `npm run -s test-duel …` / Playwright (eigener Port, stört sich nicht). Kein `npx serve` auf festem Port.
+8. Am Ende im eigenen Branch committen, **nicht** in `main` mergen, nicht pushen. Im Abschluss den Branch-Namen nennen.
+
+**Faustregel Blockgröße:** höchstens ca. 6–8 kleine Punkte **oder** 1 große Sache.
 
 ---
 
-## Block 9 – Duelle allgemein: Texte & Kleinkram (8 Punkte, alle klein)
-- [ ] **Nie Werbung, solange man etwas tun kann** (Menge bleibt gleich, siehe „Geklärt“ unten)
+## Block 9 – Duelle allgemein: Texte, Countdown, Werbung (8 Punkte)
+- [ ] **Nie Werbung, solange man etwas tun kann** (Menge bleibt gleich, siehe „Geklärt“ unten) – *dieser Block ist der einzige, der die Werbung anfasst*
 - [ ] Trink-Duell kommt als Minispiel deutlich öfter (gerade fast nie)
-- [ ] Countdown bei allen Minispielen **weiß statt gelb**, mit auffälliger Umrandung
-- [ ] Bei allen Echt-Spielen den Tag „in echt“ wie bei Armdrücken
+- [ ] Countdown bei allen Minispielen **weiß statt gelb**, mit auffälliger Umrandung (**außer Zeitgefühl**, das macht Block 13)
 - [ ] „Spiel startet in“ weg, nur noch die Countdown-Zahl
+- [ ] Bei allen Echt-Spielen den Tag „in echt“ wie bei Armdrücken
 - [ ] Minispiel-Auswahl: darf nicht scrollbar sein
 - [ ] Nach „Weiter“: oben „Gleiche zwei Spieler: Mindestens 1, damit jeder drankommt“ weg
 - [ ] Unten nur noch „Sind insgesamt X Minispiele“, sonst nichts
+
+*Grenzen:* Erklärungs-Bildschirm, VS-Anzeige und Siegeranzeige gehören Block 10. Länge des Armdrück-Countdowns gehört Block 13.
 
 ## Block 10 – Duelle allgemein: Optik & Animationen (4 Punkte, Design)
 - [ ] VS-Animation neu (Variante A, siehe „Geklärt“ unten), „Runde 1/3“ in der VS-Anzeige weg
@@ -24,12 +43,16 @@ Die alten Blöcke 1–8 sind alle erledigt (stehen in der Git-Geschichte, Stand 
 - [ ] Siegeranzeige: Umrandung um die Blöcke oben (nicht nur Hintergrundfarbe)
 - [ ] Dreh-Symbol zwischen den Minispielen, damit der Gegenüber die Erklärung lesen kann
 
+*Grenzen:* Nur Aufbau/Animation des Erklärungs-Bildschirms, **nicht die Erklärungstexte** einzelner Spiele (die ändern Block 12/13/14).
+
 ## Block 11 – Air Hockey: Power-ups (1 große Sache)
 - [ ] 3 Power-ups pro Runde, je eins jeder Sorte, zufällig mit ungefähr gleichem Abstand im gestrichelten Mittelfeld
 - [ ] Puck sammelt es ein → gilt für den **nächsten Schuss** dessen, der es eingesammelt hat; Stern in dessen Teamfarbe auf dem Puck
 - [ ] Nr. 1: Puck kleiner · Nr. 2: Puck schneller · Nr. 3: Gegnertor 5 s größer
 
-## Block 12 – Duell-Minispiele Teil 1 (8 Punkte, klein)
+*Grenzen:* nur Air-Hockey-Code (`hockey` in `DLRUN`).
+
+## Block 12 – Linien nachfahren, Schere Stein Papier, Perfekter Kreis (7 Punkte)
 **Linien nachfahren**
 - [ ] 2 Sekunden mehr Zeit zum Zeichnen
 - [ ] Beschreibung: Sekunden zum Merken weglassen
@@ -43,12 +66,9 @@ Die alten Blöcke 1–8 sind alle erledigt (stehen in der Git-Geschichte, Stand 
 **Perfekter Kreis**
 - [ ] Erklärung nur „Zeichnet den rundesten Kreis“ („8s, in einem Strich“ weg)
 
-**Boom**
-- [ ] Größere Spanne bei den möglichen Zeiten
-
-## Block 13 – Duell-Minispiele Teil 2 (6 Punkte)
+## Block 13 – Zeitgefühl, Drei gewinnt, Armdrücken (7 Punkte)
 **Zeitgefühl**
-- [ ] Countdown 3-2-1 im roten Stil wie die „Jetzt“-Anzeige, „Jetzt“ weg, danach direkt Spielansicht
+- [ ] Countdown 3-2-1 im roten Stil wie die „Jetzt“-Anzeige, „Jetzt“ weg, danach direkt Spielansicht (eigener Countdown, unabhängig vom weißen aus Block 9)
 
 **Drei gewinnt**
 - [ ] Erklärung: Überschrift „Drei gewinnt“ weg, Text beginnt mit „Drei in einer Reihe gewinnt“
@@ -56,8 +76,9 @@ Die alten Blöcke 1–8 sind alle erledigt (stehen in der Git-Geschichte, Stand 
 - [ ] Dreh-Knopf: nur das Spielfeld dreht sich, Namen bleiben
 
 **Armdrücken**
-- [ ] Countdown ab 5 statt 3 (2 s länger nach „Bereit“)
+- [ ] Countdown ab 5 statt 3 (2 s länger nach „Bereit“) – nur die Länge, Farbe/Stil macht Block 9
 - [ ] Erklärung nur „Duelliert euch im Armdrücken“
+- [ ] (Tag „in echt“ bleibt, wie er ist)
 
 ## Block 14 – Flaggen, Hauptstädte, Wo liegt das (7 Punkte, Layout)
 **Flaggen raten**
@@ -73,11 +94,11 @@ Die alten Blöcke 1–8 sind alle erledigt (stehen in der Git-Geschichte, Stand 
 - [ ] Beide im falschen Land → Entfernung in km entscheidet, wer weiter weg ist, verliert
 - [ ] Kein Land doppelt
 
-## Block 15 – Old Nick + Ass ziehen (8 Punkte, klein)
+## Block 15 – Old Nick + Ass ziehen (8 Punkte)
 **Old Nick**
 - [ ] „Abgeben“ → „Weitergeben“, Button kleiner
 - [ ] Rauslaufen-Option: „Exen + Weitergeben“ statt „großer Schluck“
-- [ ] Innerhalb/Außerhalb-Buttons: schwarzer Hintergrund, goldene Umrandung
+- [ ] Innerhalb/Außerhalb-Buttons: schwarzer Hintergrund, goldene Umrandung (nur in Old Nick, nicht Busfahren)
 - [ ] Spielfeld nicht mehr scrollbar
 
 **Ass ziehen**
@@ -86,35 +107,41 @@ Die alten Blöcke 1–8 sind alle erledigt (stehen in der Git-Geschichte, Stand 
 - [ ] Gezogene Asse von links nach rechts nebeneinander ablegen
 - [ ] Karten-Umrandung leuchtet in der Farbe des Spielers, der dran ist (Neon/Shiny)
 
-## Block 16 – Busfahren Teil 1: Ablauf (5 Punkte)
+## Block 16 – Busfahren: Ablauf (4 Punkte)
 - [ ] Beim Merken der 2 Karten unten kleine Legende, welches Symbol wie heißt
 - [ ] Beim Spielstart direkt zur Pyramiden-Seite gleiten
 - [ ] Mehrere Busfahrer möglich → Glücksrad mit Namen entscheidet
 - [ ] Schlücke verteilen: Zahl zwischen Minus und Plus zentrieren
-- [ ] Text „Falsch = Schluck trinken – Rate die Farbe der Karte“ weg
 
-## Block 17 – Busfahren Teil 2: Stufen aufräumen (8 Punkte, klein)
+*Grenzen:* Die Bildschirme der 4 Busfahr-Stufen gehören Block 17 – dort nichts ändern.
+
+## Block 17 – Busfahren: Stufen aufräumen (8 Punkte)
+- [ ] Text „Falsch = Schluck trinken – Rate die Farbe der Karte“ weg
 - [ ] Stufe 1: zwischen Karten und Buttons nur „Rot oder Schwarz?“; Buttons weiß mit roter bzw. schwarzer Schrift, ohne Symbole
-- [ ] Stufe 2: „Weiter zu Stufe 2“ weg, automatisch weiter
-- [ ] Stufe 2: nur „Höher oder tiefer?“; Höher-Button grün, Tiefer-Button rot
+- [ ] Stufe 2: „Weiter zu Stufe 2“ weg, automatisch weiter; nur „Höher oder tiefer?“; Höher-Button grün, Tiefer-Button rot
 - [ ] Stufe 3: nur „Innerhalb oder außerhalb?“
 - [ ] Stufe 3: Buttons bleiben, Umrandung oben/unten kurz unterbrochen mit Pfeilen (außerhalb: auseinander, innerhalb: zueinander)
 - [ ] Stufe 4: nur „Symbol?“ zwischen Karten und Auswahl
-- [ ] Gilt für das Handy des Busfahrers (online)
+- [ ] Gilt auch für das Handy des Busfahrers (online)
 - [ ] Ansicht der anderen genauso aufräumen, Name des Busfahrers bleibt stehen
+
+*Grenzen:* nur die Stufen-Bildschirme; Pyramide, Legende, Glücksrad, Schlücke verteilen gehören Block 16.
 
 ## Block 18 – Pferderennen (3 Punkte, davon 1 groß)
 - [ ] Hinderniskarten weiter auseinander, mit Farbwechsel-Rand wie bei Old Nick, einzeln erkennbar
 - [ ] Normale Karten auch bunt leuchtend
 - [ ] **Online-Modus** wie bei Busfahren (Raum erstellen/beitreten)
 
-## Block 19 – Party-Spiele (7 Punkte, klein)
+*Grenzen:* Busfahren-/Online-Code nur **benutzen oder abschauen**, nicht ändern. Fehlt etwas, eigene Kopie im eigenen Block.
+
+## Block 19 – Party-Spiele + Boom (8 Punkte)
 **Wer würde eher**
 - [ ] Erste Person muss nicht trinken (sie startet ja)
 - [ ] Ab dem 2. Zug keine Lücke oben, Frage usw. hochziehen
 
-**Boom**
+**Boom (Party und Duell – beides hier)**
 - [ ] Jede Frage komplett in ihrem Kästchen, nichts daneben
+- [ ] Duell-Boom: größere Spanne bei den möglichen Zeiten
 
 **Circle**
 - [ ] Mittlere Karte oben liegt nicht hinter den anderen, sondern auch mit einer Seite oben
@@ -128,16 +155,28 @@ Die alten Blöcke 1–8 sind alle erledigt (stehen in der Git-Geschichte, Stand 
 
 ## Block 20 – Emoji raten (4 Punkte, online)
 - [ ] Spielbild: Rand sauber, die zwei Neon-Streifen weg
-- [ ] „Raum erstellen“ statt „Online-Raum erstellen“
+- [ ] „Raum erstellen“ statt „Online-Raum erstellen“ – **bei Emoji raten und Sekunden schätzen** (falls gemeinsamer Text: hier ändern)
 - [ ] Beim Eintippen bleiben die Emojis oben sichtbar
 - [ ] Hinweise: wenn nicht erraten, alle 3 s ein Hinweis (erst allgemein, dann genauer), 3 Stück, danach noch 5 s; Hinweise unter den Emojis; im Chat nur die letzten Rateversuche, damit nichts scrollt
 
-## Block 21 – Sekunden schätzen (5 Punkte, online)
-- [ ] „Raum erstellen“ statt „Online-Raum erstellen“
+*Grenzen:* gemeinsamen Online-Raum-Code nicht umbauen.
+
+## Block 21 – Sekunden schätzen (4 Punkte, online)
 - [ ] Warte-Lobby: schöner und sauberer über den Bildschirm verteilt
 - [ ] Satz unter „Auflösung“ weg
 - [ ] „Bereit“: nächste Runde erst, wenn alle bereit sind **und** der Admin startet
 - [ ] Button: „Start“ wenn grün, „Stopp“ wenn rot
+
+*Grenzen:* Text „Raum erstellen“ macht Block 20, Werbung macht Block 9.
+
+## Block 22 – Zusammenführen (erst wenn 9–21 fertig sind, Sonnet)
+- [ ] Branches der Blöcke 9–21 nacheinander in `main` mergen (Reihenfolge egal)
+- [ ] Konflikte in `docs/CODEMAP.md` nicht von Hand lösen: `node scripts/graphify-prep.js && node scripts/codemap.js` und neu erzeugte Datei nehmen
+- [ ] Konflikte in `AUFGABEN.md`: einfach alle Häkchen übernehmen
+- [ ] Notizen aus `docs/block-notizen/` als Einträge in `docs/STAND.md` und `README.md` übernehmen, Ordner danach löschen
+- [ ] Leere Platzhalter (Blöcke, die nichts brauchten) drin lassen oder entfernen
+- [ ] Gesamttest: `npm run -s overflow`, ein paar Duell-Minispiele per `test-duel`, Konsole fehlerfrei (DE/EN)
+- [ ] Committen, pushen, Worktrees aufräumen; Timon sagen: `npm run ios`
 
 ---
 
@@ -146,24 +185,22 @@ Die alten Blöcke 1–8 sind alle erledigt (stehen in der Git-Geschichte, Stand 
 - **VS-Animation (Block 10):** erstmal Variante **A – Split-Screen** umsetzen: Bildschirm schräg geteilt in beide Teamfarben, Namen fliegen von oben und unten rein (jeder für seine Handyseite lesbar), „VS“ knallt mit Blitz und Vibration (`TFH`) in die Mitte, ca. 1,5 s, kein „Runde 1/3“. Kann später noch geändert werden.
 
 ## Welches Modell für welchen Block
-Modell beim Start der Sitzung in der App wählen.
 
 | Block | Punkte | Modell | Warum |
 |---|---|---|---|
-| 9 Duelle Texte & Kleinkram | 8 | Sonnet | Texte, Farben, Wahrscheinlichkeit |
+| 9 Duelle Texte, Countdown, Werbung | 8 | Sonnet | Texte, Farben, Werbe-Regel |
 | 10 Duelle Optik | 4 | **Opus** | neue Animationen (VS, Kachel-Wandern) |
 | 11 Air Hockey Power-ups | 1 groß | **Opus** | neue Spiellogik |
-| 12 Minispiele Teil 1 | 8 | Sonnet | kleine Änderungen (SSP-Icon) |
-| 13 Minispiele Teil 2 | 6 | Sonnet | Drehen bei Drei gewinnt: bei Problemen Opus |
+| 12 Linien, SSP, Kreis | 7 | Sonnet | kleine Änderungen (SSP-Icon) |
+| 13 Zeitgefühl, Drei gewinnt, Armdrücken | 7 | Sonnet | Drehen bei Drei gewinnt: bei Problemen Opus |
 | 14 Flaggen/Hauptstädte/Wo liegt das | 7 | **Opus** | kniffliges Layout (gedrehte Buttons, exakt mittig) |
 | 15 Old Nick + Ass ziehen | 8 | Sonnet | klare Änderungen |
-| 16 Busfahren Ablauf | 5 | Sonnet | Glücksrad: bei Problemen Opus |
+| 16 Busfahren Ablauf | 4 | Sonnet | Glücksrad: bei Problemen Opus |
 | 17 Busfahren Stufen | 8 | Sonnet | aufräumen, Texte, Farben |
 | 18 Pferderennen | 3 | **Opus** | Online-Modus (Supabase) |
-| 19 Party-Spiele | 7 | Sonnet | klare Änderungen |
+| 19 Party-Spiele + Boom | 8 | Sonnet | klare Änderungen |
 | 20 Emoji raten | 4 | **Opus** | Online + neues Hinweis-System |
-| 21 Sekunden schätzen | 5 | **Opus** | Online-Ablauf (Bereit + Admin) |
+| 21 Sekunden schätzen | 4 | **Opus** | Online-Ablauf (Bereit + Admin) |
+| 22 Zusammenführen | – | Sonnet | Mergen, Test |
 
 Faustregel: neues Design oder Online/Mehrspieler → Opus; Texte, Größen, Regeln anpassen → Sonnet.
-
-**Tokens sparen:** Unklare Punkte vorher hier entscheiden. Wird ein Block zu groß, in a/b teilen (z. B. „Block 14a: Flaggen + Hauptstädte“, „14b: Wo liegt das“).
