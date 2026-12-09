@@ -29,7 +29,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm11` | Einstellungen |  | 2071 | `view11` 2644 · `hapToggle` 5319 · `sndToggle` 5424 · `pfSave` 3860 |
 | `#gm12` | Anmelden | au…, auth… | 2111 | `authEmail` 2672 · `authOAuth` 2668 · `auMode` 2666 |
 
-**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213 · `trace` 4326 · `simon` 4356 · `bomb` 4415, 6281 · `stop` 4434, 6294 · `circle` 4459, 6279 · `four` 4476, 6361, 7024 · `ttt` 4498 · `flag` 4681 · `cap` 4682 · `rps` 4690 · `arm` 4691, 6380 · `exen` 4695, 6422 · `where` 4785
+**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213, 7286 · `trace` 4326 · `simon` 4356 · `bomb` 4415, 6281 · `stop` 4434, 6294 · `circle` 4459, 6279 · `four` 4476, 6361, 7024 · `ttt` 4498 · `flag` 4681 · `cap` 4682 · `rps` 4690 · `arm` 4691, 6380 · `exen` 4695, 6422 · `where` 4785
 
 ## Globale Bausteine
 - **Startseite / Navigation:** `hub` 2322 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3080, 5505 · `openG` 3504 · `closeG` 3505 · `hSet` 2327 · `showHelp` 3386
@@ -141,27 +141,27 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v160` | 7160 | v160 (Block 10, 09.12.): Duelle Optik |
 | `v160js` | 7222 | v160js (Block 10, 09.12.): Duelle Optik – VS als Split-Screen, Erklaerung mit wandernder Kachel, Siegerbloecke mit Rahmen, Dreh-Knopf |
 | `v161` | 7280 | v161 CSS (Block 11) |
-| `v161js` | 7282 | v161js (Block 11) |
-| `v162` | 7286 | v162 CSS (Block 12) |
-| `v162js` | 7288 | v162js (Block 12) |
-| `v163` | 7292 | v163 CSS (Block 13) |
-| `v163js` | 7294 | v163js (Block 13) |
-| `v164` | 7298 | v164 CSS (Block 14) |
-| `v164js` | 7300 | v164js (Block 14) |
-| `v165` | 7304 | v165 CSS (Block 15) |
-| `v165js` | 7306 | v165js (Block 15) |
-| `v166` | 7310 | v166 CSS (Block 16) |
-| `v166js` | 7312 | v166js (Block 16) |
-| `v167` | 7316 | v167 CSS (Block 17) |
-| `v167js` | 7318 | v167js (Block 17) |
-| `v168` | 7322 | v168 CSS (Block 18) |
-| `v168js` | 7324 | v168js (Block 18) |
-| `v169` | 7328 | v169 CSS (Block 19) |
-| `v169js` | 7330 | v169js (Block 19) |
-| `v170` | 7334 | v170 CSS (Block 20) |
-| `v170js` | 7336 | v170js (Block 20) |
-| `v171` | 7340 | v171 CSS (Block 21) |
-| `v171js` | 7342 | v171js (Block 21) |
+| `v161js` | 7282 | v161js (Block 11): Air Hockey mit Power-ups. Ersetzt DLRUN.hockey (Original Zeile ~4213), Spiellogik sonst gleich. 3 Power-ups pro Spiel (je eins: kleiner Pu |
+| `v162` | 7390 | v162 CSS (Block 12) |
+| `v162js` | 7392 | v162js (Block 12) |
+| `v163` | 7396 | v163 CSS (Block 13) |
+| `v163js` | 7398 | v163js (Block 13) |
+| `v164` | 7402 | v164 CSS (Block 14) |
+| `v164js` | 7404 | v164js (Block 14) |
+| `v165` | 7408 | v165 CSS (Block 15) |
+| `v165js` | 7410 | v165js (Block 15) |
+| `v166` | 7414 | v166 CSS (Block 16) |
+| `v166js` | 7416 | v166js (Block 16) |
+| `v167` | 7420 | v167 CSS (Block 17) |
+| `v167js` | 7422 | v167js (Block 17) |
+| `v168` | 7426 | v168 CSS (Block 18) |
+| `v168js` | 7428 | v168js (Block 18) |
+| `v169` | 7432 | v169 CSS (Block 19) |
+| `v169js` | 7434 | v169js (Block 19) |
+| `v170` | 7438 | v170 CSS (Block 20) |
+| `v170js` | 7440 | v170js (Block 20) |
+| `v171` | 7444 | v171 CSS (Block 21) |
+| `v171js` | 7446 | v171js (Block 21) |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `xL()` 4870 (21×) · `c()` 5451 (20×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
