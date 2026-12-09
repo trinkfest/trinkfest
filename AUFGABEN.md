@@ -136,20 +136,20 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 
 ## Block 19 – Party-Spiele + Boom (8 Punkte)
 **Wer würde eher**
-- [ ] Erste Person muss nicht trinken (sie startet ja)
-- [ ] Ab dem 2. Zug keine Lücke oben, Frage usw. hochziehen
+- [x] Erste Person muss nicht trinken (sie startet ja)
+- [x] Ab dem 2. Zug keine Lücke oben, Frage usw. hochziehen
 
 **Boom (Party und Duell – beides hier)**
-- [ ] Jede Frage komplett in ihrem Kästchen, nichts daneben
-- [ ] Duell-Boom: größere Spanne bei den möglichen Zeiten
+- [x] Jede Frage komplett in ihrem Kästchen, nichts daneben
+- [x] Duell-Boom: größere Spanne bei den möglichen Zeiten
 
 **Circle**
-- [ ] Mittlere Karte oben liegt nicht hinter den anderen, sondern auch mit einer Seite oben
-- [ ] 7 Heaven: „Du darfst einmal die Arme hochreißen, bis du wieder dran bist. Wer als Letztes die Arme oben hat, trinkt.“
-- [ ] 9 Rhyme: „Finde einen Reim auf …“
+- [x] Mittlere Karte oben liegt nicht hinter den anderen, sondern auch mit einer Seite oben
+- [x] 7 Heaven: „Du darfst einmal die Arme hochreißen, bis du wieder dran bist. Wer als Letztes die Arme oben hat, trinkt.“
+- [x] 9 Rhyme: „Finde einen Reim auf …“
 
 **Schätzfragen**
-- [ ] Lösung größer anzeigen
+- [x] Lösung größer anzeigen
 
 *(Zungenbrecher: passt so)*
 

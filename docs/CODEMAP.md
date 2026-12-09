@@ -18,8 +18,8 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm5` | Zungenbrecher | z… | 2013 | `zstart` 2401, 6855 · `zgood` 2402 · `zbad` 2403 |
 | `#gm6` | Emoji-Raten (online) | em…, e… | 2034 | `estart` 2417 · `eflip` 2416 · `emHostGo` 2438 · `emJoinGo` 2440 |
 | `#gm7` | Sekundenschätzen | s…, sk… | 2048 | `sstart` 2534, 6029 |
-| `#gm8` | Tick Tac Boom | bx… | 2051 | `bxstart` 2566 · `bxnext` 2567 · `bxexp` 2595 · `bxend` 2602 |
-| `#gm9` | Wer würde eher? | wr… | 2062 | `wrstart` 2616 · `wrnext` 2617, 6823, 6838 |
+| `#gm8` | Tick Tac Boom | bx… | 2051 | `bxstart` 2566 · `bxnext` 2567, 7982 · `bxexp` 2595 · `bxend` 2602 |
+| `#gm9` | Wer würde eher? | wr… | 2062 | `wrstart` 2616 · `wrnext` 2617, 6823, 6838, 7974 |
 | `#gm10` | Kartensaufen | ks… | 2066 | `ksstart` 2632 · `ksnext` 2633 |
 | `#gm13` | Schätzfragen (online/1 Handy) | sq…, h… | 2126 | `sqHostGo` 3031 · `sqJoinGo` 3034 · `sqLcGo` 3005 · `hStart` 3077 · `hNext` 3090 |
 | `#gm14` | Busfahren (online) | bp… | 2138 | `bpHostGo` 3166 · `bpJoinGo` 3169 · `bpStartO` 3215 · `bpBusDraw` 3353, 6563, 7702 |
@@ -156,12 +156,12 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v167js` | 7693 | v167js (Block 17): Busfahren-Stufen aufgeräumt Nur noch die Frage zwischen Karten und Buttons, neue Button-Farben, Stufe 3 mit Pfeilen, nach richtiger Ant |
 | `v168` | 7731 | v168 (Block 18, 09.12.): Pferderennen – Hinderniskarten mit Abstand + Farbwechsel-Rand, Karten leuchten bunt, Online-Modus |
 | `v168js` | 7770 | ===== v168 (Block 18, 09.12.): Pferderennen – Online-Modus (Raum erstellen/beitreten, jeder setzt am eigenen Handy, reihum aufdecken) ===== |
-| `v169` | 7953 | v169 CSS (Block 19) |
-| `v169js` | 7955 | v169js (Block 19) |
-| `v170` | 7959 | v170 CSS (Block 20) |
-| `v170js` | 7961 | v170js (Block 20) |
-| `v171` | 7965 | v171 CSS (Block 21) |
-| `v171js` | 7967 | v171js (Block 21) |
+| `v169` | 7953 | v169 CSS (Block 19, 09.12.): Wer würde eher, Boom, Circle, Schätzfragen |
+| `v169js` | 7963 | v169js (Block 19, 09.12.) |
+| `v170` | 8029 | v170 CSS (Block 20) |
+| `v170js` | 8031 | v170js (Block 20) |
+| `v171` | 8035 | v171 CSS (Block 21) |
+| `v171js` | 8037 | v171js (Block 21) |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)

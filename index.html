@@ -4414,7 +4414,7 @@ const BOMBL=[
 function dlBombTopic(){if(Math.random()<.55){const t=dlPk(BOMBL),L=dlPk(t.L.split(''));return dlT(t.de,t.en).replace('{L}',L)}const t=dlPk(BOMBC);return dlT(t[0],t[1])}
 DLRUN.bomb=function(c){
  const a=c.a,b=c.b,name=dlBombTopic();
- let hold=Math.random()<.5?a:b,over=false;const FUSE=dlRand(15,34)*1000,t0=performance.now();let nextTick=0,hi=true;
+ let hold=Math.random()<.5?a:b,over=false;const FUSE=(window.dlBombFuse?dlBombFuse():dlRand(15,34)*1000),t0=performance.now();let nextTick=0,hi=true;
  [a,b].forEach(p=>{dlP(c,p).innerHTML=`<div class="dnt dxbt"><small>${dlT('THEMA','TOPIC')}</small><b>${skEsc(name)}</b></div><button class="dgo dxgo pe" id="dxbg${p}">${dlT('Weitergeben','Pass on')} ➜</button>`});
  dlMidSet(c,`<div class="dxbomb" id="dxbm">${DLBOMB}</div>`);
  const bm=document.getElementById('dxbm');
@@ -7950,9 +7950,79 @@ HR.msg=msg;HR.got=got;HR.begin=begin;HR.st=function(){return HR.H?st():null};
 </script>
 <!-- ===== Ende Block 18 ===== -->
 <!-- ===== Platz fuer Block 19 (v169): nur hier dran arbeiten ===== -->
-<style id="v169">/* v169 CSS (Block 19) */
+<style id="v169">/* v169 CSS (Block 19, 09.12.): Wer würde eher, Boom, Circle, Schätzfragen */
+/* Wer würde eher: ab dem 2. Zug kein leerer Kasten oben, Frage rückt hoch */
+#gm9 #w-pl.nf .wrtop{display:none}
+/* Boom: Aufgabe bleibt in ihrem Kästchen (Schrift schrumpft per JS, Umbruch nur als letzte Rettung) */
+#gm8 .bxcat b,#gm8 .bxcat small{overflow-wrap:break-word}
+/* Circle: oberste Karte liegt links auf ihrer Nachbarkarte, rechts darunter (Zuschnitt per JS) */
+#gm #cir #c0.v169top{z-index:3}
+/* Schätzfragen: Lösung groß */
+#gm13 .sqrt b{font-size:40px;line-height:1.1;margin-top:6px;white-space:nowrap}
 </style>
-<script id="v169js">/* v169js (Block 19) */
+<script id="v169js">/* v169js (Block 19, 09.12.) */
+(function(){try{
+var L=function(d,e){return LANG=='en'?e:d};
+var $=function(i){return document.getElementById(i)};
+/* Schrift verkleinern, bis der Text in seine Breite passt */
+function shrink(e,min,step){if(!e||!e.clientWidth)return;e.style.fontSize='';e.style.overflowWrap='normal';var f=parseFloat(getComputedStyle(e).fontSize)||20;
+ while(e.scrollWidth>e.clientWidth+1&&f>min){f-=step||.5;e.style.fontSize=f+'px'}e.style.overflowWrap=''}
+
+/* ---------- Wer würde eher: erste Person muss nicht trinken ---------- */
+/* Beim ersten Zug gibt es kein „Getrunken“, der Knopf heißt gleich „Weiter“. */
+var wFirst=false,_wn=window.wrnext;
+window.wrnext=function(first){wFirst=!!first;var r=_wn.apply(this,arguments);
+ if(first){var b=document.querySelector('#w-pl>.bt');if(b)b.textContent=L('Weiter','Next')}return r};
+var _wb=window.wrBtn;
+window.wrBtn=function(){if(wFirst){wFirst=false;try{TFH('tap')}catch(e){}return window.wrnext(false)}return _wb.apply(this,arguments)};
+
+/* ---------- Boom (Party): Aufgabe passt immer in ihr Kästchen ---------- */
+function bxFit(){shrink($('bxCt'),12);shrink($('bxCg'),7,.25)}
+var _bn=window.bxnext;
+window.bxnext=function(){var r=_bn.apply(this,arguments);try{bxFit();requestAnimationFrame(bxFit)}catch(e){}return r};
+window.bxFit=bxFit;
+
+/* ---------- Duell-Boom: größere Spanne bei der Zündzeit ---------- */
+/* vorher 15–34 s gleichverteilt; jetzt 30 % kurz (6–15 s), 50 % mittel (15–34 s), 20 % lang (34–55 s) */
+window.dlBombFuse=function(){var r=Math.random(),R=function(a,b){return a+Math.random()*(b-a)};
+ return 1000*(r<.3?R(6,15):r<.8?R(15,34):R(34,55))};
+
+/* ---------- Circle: oberste Karte mit einer Seite oben ---------- */
+/* Karten liegen der Reihe nach übereinander, Karte 0 (oben Mitte) lag deshalb unter beiden Nachbarn.
+   Jetzt liegt sie ganz oben und wird dort ausgeschnitten, wo ihre rechte Nachbarin (Karte 1) drüberliegt. */
+function cirClip(){var c0=$('c0'),c1=$('c1');if(!c0||!c1||!c0.offsetWidth)return;
+ var w=c0.offsetWidth,h=c0.offsetHeight,ox=w/2,oy=h/2,e=1,m=8;
+ var I=new DOMMatrix(getComputedStyle(c0).transform).inverse().multiply(new DOMMatrix(getComputedStyle(c1).transform));
+ var P=[[-e,-e],[w+e,-e],[w+e,h+e],[-e,h+e]].map(function(p){var q=I.transformPoint(new DOMPoint(p[0]-ox,p[1]-oy));return (q.x+ox).toFixed(2)+'px '+(q.y+oy).toFixed(2)+'px'});
+ var a=-m+'px '+(-m)+'px',poly='polygon(evenodd,'+a+','+(w+m)+'px '+(-m)+'px,'+(w+m)+'px '+(h+m)+'px,'+(-m)+'px '+(h+m)+'px,'+a+','+P.join(',')+','+P[0]+','+a+')';
+ c0.style.clipPath=poly;c0.style.webkitClipPath=poly;c0.classList.add('v169top')}
+var cir=$('cir');
+if(cir&&window.MutationObserver)new MutationObserver(function(){requestAnimationFrame(cirClip)}).observe(cir,{childList:true});
+addEventListener('resize',function(){setTimeout(cirClip,250)});
+window.cirClip=cirClip;
+
+/* ---------- Circle: neue Regeltexte für 7 und 9 ---------- */
+var RWD=['Haus','Bier','Nacht','Hand','Tisch','Glas','Zeit','Licht','Stein','Fest','Ball','Wein','Kuss','Bett','Hut','Maus','Baum','Fisch','Tag','Sonne','Katze','Kopf','Rose','Hose'],
+    RWE=['house','beer','night','hand','cat','ball','cake','drink','bed','car','fun','sun','rain','star','game','time','fish','cup','king','shot','day','light','red','bear'],rwLast='';
+function rhymeWord(){var a=LANG=='en'?RWE:RWD,w;do{w=a[Math.floor(Math.random()*a.length)]}while(w==rwLast&&a.length>1);rwLast=w;return w}
+var _md=window.modal;
+window.modal=function(c){var r=_md.apply(this,arguments);try{if(c&&(c.r=='7'||c.r=='9')){
+ var t=c.r=='7'?L('Du darfst einmal die Arme hochreißen, bis du wieder dran bist. Wer als Letztes die Arme oben hat, trinkt.','Once before your next turn, you may throw your arms up. The last one to get their arms up drinks.')
+  :(function(w){return L('Finde einen Reim auf „'+w+'“. Danach geht es reihum weiter: Wer stockt oder ein Wort wiederholt, trinkt.','Find a rhyme for “'+w+'”. Then the others take turns: whoever hesitates or repeats a word drinks.')})(rhymeWord());
+ if(typeof lastAll!='undefined'&&lastAll)t+=L(' Das war die allerletzte Karte: Du trinkst einen großen Schluck aus dem Kingscup!',' That was the very last card: You take a big sip from the Kingscup!');
+ $('mx').textContent=t}}catch(e){}return r};
+/* Spielregeln (?) passend dazu */
+function hRep(o,pairs){if(!o)return;Object.keys(o).forEach(function(k){if(typeof o[k]=='string')pairs.forEach(function(p){o[k]=o[k].split(p[0]).join(p[1])})})}
+try{hRep(HELP.circle,[['Alle heben die Hand. Der Letzte trinkt.','Du darfst einmal die Arme hochreißen, bis du wieder dran bist. Wer als Letztes die Arme oben hat, trinkt.'],
+ ['Du nennst ein Wort, reihum wird gereimt. Wer stockt oder sich wiederholt, trinkt.','Finde einen Reim auf das Wort auf der Karte, dann reihum weiter. Wer stockt oder sich wiederholt, trinkt.']])}catch(e){}
+try{hRep(I18N.help.circle,[['Everyone raises a hand. The last one drinks.','Once before your next turn, you may throw your arms up. The last one to get their arms up drinks.'],
+ ['You say a word, and everyone takes turns rhyming. Whoever hesitates or repeats a word drinks.','Find a rhyme for the word on the card, then keep going around. Whoever hesitates or repeats a word drinks.']])}catch(e){}
+
+/* ---------- Schätzfragen: Lösung groß, passt immer in die Breite ---------- */
+function sqFit(){var b=document.querySelector('#sqRv .sqrt b');if(!b)return;b.style.whiteSpace='';shrink(b,18,1);if(b.scrollWidth>b.clientWidth+1)b.style.whiteSpace='normal'}
+var _sr=window.sqRevDraw;
+window.sqRevDraw=function(){var r=_sr.apply(this,arguments);try{sqFit();requestAnimationFrame(sqFit)}catch(e){}return r};
+}catch(e){console.warn('v169',e)}})();
 </script>
 <!-- ===== Ende Block 19 ===== -->
 <!-- ===== Platz fuer Block 20 (v170): nur hier dran arbeiten ===== -->
