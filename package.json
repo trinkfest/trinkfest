@@ -21,7 +21,8 @@
     "replace": "node scripts/tf-replace.js",
     "horse": "node scripts/tf-horse.js",
     "horse-online": "node scripts/tf-horse-online.js",
-    "p8": "node scripts/tf-p8.js"
+    "p8": "node scripts/tf-p8.js",
+    "test-sek": "node scripts/tf-sek.js"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.3.0",

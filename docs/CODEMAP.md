@@ -12,24 +12,24 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | Panel | Spiel | Präfix | Zeile Panel | Einstieg (Funktion Zeile) |
 |---|---|---|---|---|
 | `#gm` | Circle (Kingscup) | Kartenregeln R (Zeile 2356), flip, again | 1993 | `flip` 3513 · `again` 3519 |
-| `#gm2` | Pferderennen | r… | 1998 | `rstart` 3533, 6679, 6738, 7924 · `rdraw` 3538, 6685, 7922 · `rpay` 3529 |
-| `#gm3` | Old Nick | b… | 2003 | `bstart` 3559, 7568 · `bok` 3580, 6487 · `bend` 3583, 7572 |
-| `#gm4` | Ass ziehen | a… | 2008 | `astart` 2385, 7583 · `adraw` 2386, 6489 · `aok` 2390 |
-| `#gm5` | Zungenbrecher | z… | 2013 | `zstart` 2401, 6855 · `zgood` 2402 · `zbad` 2403 |
+| `#gm2` | Pferderennen | r… | 1998 | `rstart` 3533, 6693, 6752, 7938 · `rdraw` 3538, 6699, 7936 · `rpay` 3529 |
+| `#gm3` | Old Nick | b… | 2003 | `bstart` 3559, 7582 · `bok` 3580, 6501 · `bend` 3583, 7586 |
+| `#gm4` | Ass ziehen | a… | 2008 | `astart` 2385, 7597 · `adraw` 2386, 6503 · `aok` 2390 |
+| `#gm5` | Zungenbrecher | z… | 2013 | `zstart` 2401, 6869 · `zgood` 2402 · `zbad` 2403 |
 | `#gm6` | Emoji-Raten (online) | em…, e… | 2034 | `estart` 2417 · `eflip` 2416 · `emHostGo` 2438 · `emJoinGo` 2440 |
 | `#gm7` | Sekundenschätzen | s…, sk… | 2048 | `sstart` 2534, 6029 |
-| `#gm8` | Tick Tac Boom | bx… | 2051 | `bxstart` 2566 · `bxnext` 2567, 7982 · `bxexp` 2595 · `bxend` 2602 |
-| `#gm9` | Wer würde eher? | wr… | 2062 | `wrstart` 2616 · `wrnext` 2617, 6823, 6838, 7974 |
+| `#gm8` | Tick Tac Boom | bx… | 2051 | `bxstart` 2566 · `bxnext` 2567, 7996 · `bxexp` 2595 · `bxend` 2602 |
+| `#gm9` | Wer würde eher? | wr… | 2062 | `wrstart` 2616 · `wrnext` 2617, 6837, 6852, 7988 |
 | `#gm10` | Kartensaufen | ks… | 2066 | `ksstart` 2632 · `ksnext` 2633 |
 | `#gm13` | Schätzfragen (online/1 Handy) | sq…, h… | 2126 | `sqHostGo` 3031 · `sqJoinGo` 3034 · `sqLcGo` 3005 · `hStart` 3077 · `hNext` 3090 |
-| `#gm14` | Busfahren (online) | bp… | 2138 | `bpHostGo` 3166 · `bpJoinGo` 3169 · `bpStartO` 3215 · `bpBusDraw` 3353, 6563, 7702 |
-| `#gm15` | Duell (16 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4036, 6278 · `dlEnd` 4044 · `dlAfterGame` 4124 · `dlFsCount` 4052, 7447 · `dlResV` 1871, 6444 · `dlT` 4069 |
+| `#gm14` | Busfahren (online) | bp… | 2138 | `bpHostGo` 3166 · `bpJoinGo` 3169 · `bpStartO` 3215 · `bpBusDraw` 3353, 6577, 7716 |
+| `#gm15` | Duell (16 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4036, 6292 · `dlEnd` 4044 · `dlAfterGame` 4124 · `dlFsCount` 4052, 7461 · `dlResV` 1871, 6458 · `dlT` 4069 |
 | `#gm16` | Würfelfieber | wf… | 2017 | `wfStart` 4883 · `wfRoll` 4908 |
 | `#gm17` | Kartenchaos (online) | kc… | 2025 | `kcHostGo` 4951 · `kcJoinGo` 4953 · `kcStartO` 4992 · `kcNext` 4990 · `kcTake` 4988 |
 | `#gm11` | Einstellungen |  | 2071 | `view11` 2644 · `hapToggle` 5319 · `sndToggle` 5424 · `pfSave` 3860 |
 | `#gm12` | Anmelden | au…, auth… | 2111 | `authEmail` 2672 · `authOAuth` 2668 · `auMode` 2666 |
 
-**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213, 7286 · `trace` 4326, 7410 · `simon` 4356 · `bomb` 4415, 6281 · `stop` 4434, 6294, 7448 · `circle` 4459, 6279 · `four` 4476, 6361, 7024, 7460 · `ttt` 4498 · `flag` 4681, 7528 · `cap` 4682, 7529 · `rps` 4690, 7418 · `arm` 4691, 6380, 7451 · `exen` 4695, 6422 · `where` 4785
+**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213, 7300 · `trace` 4326, 7424 · `simon` 4356 · `bomb` 4415, 6295 · `stop` 4434, 6308, 7462 · `circle` 4459, 6293 · `four` 4476, 6375, 7038, 7474 · `ttt` 4498 · `flag` 4681, 7542 · `cap` 4682, 7543 · `rps` 4690, 7432 · `arm` 4691, 6394, 7465 · `exen` 4695, 6436 · `where` 4785
 
 ## Globale Bausteine
 - **Startseite / Navigation:** `hub` 2322 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3080, 5505 · `openG` 3504 · `closeG` 3505 · `hSet` 2327 · `showHelp` 3386
@@ -37,7 +37,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 - **Sprache DE/EN:** `I18N` 3595 · `dlT` 4069
 - **Spieler (global):** `PLY` 4832 · `plBtn` 4840 · `plxH` 5224 · `plxOpen` 5237 · `plxBuild` 5227, 5724 · `plxClose` 5245
 - **Ton / Vibration / Stimme:** `TFSnd` 5412 · `TFS` 5421 · `TFH` 5314 · `tfVoice` 5458 · `tfVoiceN` 5459, 5605 · `tfBeep` 5604
-- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3587, 5155, 6731
+- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3587, 5155, 6745
 - **Premium / Werbung:** `openPW` 3400 · `proDraw` 3398, 5853
 
 ## Änderungsblöcke (vNNN, neueste unten)
@@ -101,67 +101,67 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v137js` | 5818 | ===== v137 (Block 2, 20.11.): Werbefrei 2,99 EUR, erste Woche gratis, etwas mehr Werbung ===== |
 | `v138` | 5877 | v138 (Block 3, 21.11.): Schaetzfragen, Sekundenschaetzen, Emoji-Raten |
 | `v138js` | 5929 | ===== v138 (Block 3, 21.11.): Schaetzfragen (Rang statt Abstand, krass daneben, Tastatur), Sekundenschaetzen (neue Regeln + online), Emoji-Raten (auch Trinkspie |
-| `v139` | 6169 | v139 (Block 4, 21.11.): Duelle Teil 1 – kurze Erklärungen mit Schlagwörtern, kein Scrollen, größere Zeichenfelder, Boom wie im normalen Boom, Zeitgefühl neu |
-| `v139js` | 6235 | ===== v139 (Block 4, 21.11.): Duelle Teil 1 ===== |
-| `v140` | 6335 | v140 (Block 5a, 21.11.): Duelle Teil 2 – Drei gewinnt (blau/rot, direkt tippen, Boden), Flaggen/Hauptstädte (feste Anordnung), Armdrücken (Bereit + Countdown) |
-| `v140js` | 6357 | ===== v140 (Block 5a, 21.11.): Duelle Teil 2 ===== |
-| `v141` | 6392 | v141 (Block 5b, 21.11.): Wo liegt das (Karte), Trink-Duell (Bereit-Screen, Rundenende, Wetten, Überspringen) |
-| `v141js` | 6415 | ===== v141 (Block 5b, 21.11.): Duelle Teil 2, zweite Hälfte ===== |
-| `v142` | 6447 | v142 (Block 6a, 21.11.): Old Nick + Ass ziehen |
-| `v142js` | 6478 | ===== v142 (Block 6a, 21.11.): Old Nick + Ass ziehen ===== |
-| `v143` | 6492 | v143 (Block 6b, 21.11.): Busfahren |
-| `v143js` | 6521 | ===== v143 (Block 6b, 21.11.): Busfahren ===== |
-| `v144` | 6590 | v144 (Block 7, 21.11.): Pferderennen im Rennbahn-Look |
-| `v144js` | 6651 | ===== v144 (Block 7, 21.11.): Pferderennen – Rennbahn-Look, Pferde, Tafel oben, kein Cooldown ===== |
-| `v145` | 6707 | v145 (Block 7 Nachtrag, 21.11.): Pferderennen ohne Scrollen |
-| `v145js` | 6726 | ===== v145 (Block 7 Nachtrag, 21.11.): Pferderennen ohne Scrollen – kompaktes Setup, Rennen passt sich der Höhe an ===== |
-| `v146` | 6745 | v146 (Block 7 Nachtrag 2, 21.11.): Karte mittig unter der Bahn, Namen immer einzeilig |
-| `v146js` | 6753 | ===== v146: Namen im Pferderennen passen die Schrift an, statt umzubrechen ===== |
-| `v147` | 6760 | v147 (21.11.): Duell-Wetten – Name des Tippenden sichtbar (statt nur Farbe) |
-| `v147js` | 6765 | ===== v147 (21.11.): Duell-Wetten – lange Namen verkleinern statt abschneiden ===== |
-| `v148` | 6769 | v148 (Block 8, 21.11.): Party-Spiele – Wer würde eher, Boom, Zungenbrecher |
-| `v148js` | 6813 | ===== v148 (Block 8, 21.11.): Wer würde eher (Getrunken → Weiter, Animation), Boom (Name, alle Kategorien, ohne Scrollen), Zungenbrecher (Karte umdrehen, 2 s, m |
-| `v157` | 6892 | – |
-| `v150` | 6893 | v150 (22.11.): Startseiten-Karten mit Neon-Rahmen in der Hintergrundfarbe des Covers; alter goldener Bildrand weggeschnitten |
-| `v150js` | 6901 | v150: Rahmenfarbe = Hintergrundfarbe des Covers (aus dem Bild gelesen, zwischengespeichert) |
-| `v151` | 6907 | v151 (26.11.): nur noch Party-Modus (Schalter weg), violetter Hintergrund mit Gold als Komplementaerfarbe, untere Leiste als schmale Pille |
-| `v151js` | 6926 | v151: Normal-Modus entfernt - App laeuft immer im Party-Modus |
-| `v152` | 6929 | v152 (26.11.): untere Leiste duenner, Knoepfe mittig (alte feste Hoehe 36px und margin-top 10px aufgehoben), kein Durchschimmern der Cover ueber der Leiste |
-| `v153` | 6936 | v153 (27.11.): Spieleliste unten per Maske ausblenden statt Overlay (iPhone zeigte duenne Linie mit Covern an der Kante); Leiste mittig zwischen Liste und Bilds |
-| `v154` | 6941 | v154 (27.11.): Profil-Koepfe ganz im Kreis; Start-Animation Bier fuellt den Bildschirm |
-| `v154js` | 6954 | v154 (27.11.): neue Start-Animation: Bier füllt den Bildschirm von unten nach oben, dann geht die App auf. Ersetzt v133js (dort per return abgeschaltet). Tippen |
-| `v155` | 7002 | v155 (27.11.): Hintergrund der Bier-Animation als eigene Ebene, damit der Schriftzug beim Ausblenden sichtbar bleibt |
-| `v156` | 7007 | v156 (27.11.): Profil-Koepfe exakt mittig, auch in Safari/WebKit (Bild absolut auf den Kreis gelegt statt im Knopf-Inhalt) |
-| `v157` | 7011 | v157: Drei gewinnt - grosse Anzeige, wer dran ist |
-| `v157js` | 7016 | ===== v157: Drei gewinnt (Tippen auf das Brett klappt, grosse Anzeige) + Wo liegt (nie dasselbe Land) ===== |
-| `v158` | 7036 | v158 (09.12.): untere Leiste dicker, breiter und hoeher (weg vom iOS-Home-Balken); Boom-Kategorien passen in ihre Box |
-| `v158js` | 7042 | v158: Englisch zeigt vorerst die deutschen Cover (neue englische folgen) |
-| `v159` | 7047 | v159 CSS (Block 9, 10.12.): Duelle – Countdown weiss mit Umrandung in Spielerfarbe, ohne "Spiel startet in"; Minispiel-Auswahl ohne Scrollen |
-| `v159js` | 7062 | v159js (Block 9, 10.12.): Werbung nur in ruhigen Momenten, Trink-Duell oefter, Countdown-Farben, Auswahl ohne Scrollen, Runden-Bildschirm aufgeraeumt |
-| `v160` | 7160 | v160 (Block 10, 09.12.): Duelle Optik |
-| `v160js` | 7222 | v160js (Block 10, 09.12.): Duelle Optik – VS als Split-Screen, Erklaerung mit wandernder Kachel, Siegerbloecke mit Rahmen, Dreh-Knopf |
-| `v161` | 7280 | v161 CSS (Block 11) |
-| `v161js` | 7282 | v161js (Block 11): Air Hockey mit Power-ups. Ersetzt DLRUN.hockey (Original Zeile ~4213), Spiellogik sonst gleich. 3 Power-ups pro Spiel (je eins: kleiner Pu |
-| `v162` | 7390 | v162 CSS (Block 12, 09.12.): Linien nachfahren, Schere Stein Papier, Perfekter Kreis |
-| `v162js` | 7403 | v162js (Block 12, 09.12.) |
-| `v163` | 7423 | v163 CSS (Block 13): Zeitgefuehl roter Countdown, Drei gewinnt aufgeraeumt + Dreh-Knopf |
-| `v163js` | 7437 | v163js (Block 13): Zeitgefuehl, Drei gewinnt, Armdruecken |
-| `v164` | 7476 | v164 CSS (Block 14): Flaggen + Hauptstädte – jeder hat seinen Spielstand rechts neben der Flagge, Flagge nah an der Mitte, hochkant „Keine Ahnung“ + „Gleichz |
-| `v164js` | 7492 | v164js (Block 14) |
-| `v165` | 7540 | v165 CSS (Block 15): Old Nick + Ass ziehen |
-| `v165js` | 7562 | v165js (Block 15): Old Nick + Ass ziehen |
-| `v166` | 7592 | v166 CSS (Block 16, 09.12.): Busfahren-Ablauf – Symbol-Legende, Pyramide gleitet rein, Gluecksrad bei Gleichstand, Schluecke-Zahl mittig |
-| `v166js` | 7618 | v166js (Block 16, 09.12.): Busfahren-Ablauf |
-| `v167` | 7674 | v167 CSS (Block 17): Busfahren-Stufen aufgeräumt |
-| `v167js` | 7693 | v167js (Block 17): Busfahren-Stufen aufgeräumt Nur noch die Frage zwischen Karten und Buttons, neue Button-Farben, Stufe 3 mit Pfeilen, nach richtiger Ant |
-| `v168` | 7731 | v168 (Block 18, 09.12.): Pferderennen – Hinderniskarten mit Abstand + Farbwechsel-Rand, Karten leuchten bunt, Online-Modus |
-| `v168js` | 7770 | ===== v168 (Block 18, 09.12.): Pferderennen – Online-Modus (Raum erstellen/beitreten, jeder setzt am eigenen Handy, reihum aufdecken) ===== |
-| `v169` | 7953 | v169 CSS (Block 19, 09.12.): Wer würde eher, Boom, Circle, Schätzfragen |
-| `v169js` | 7963 | v169js (Block 19, 09.12.) |
-| `v170` | 8029 | v170 CSS (Block 20): Emoji-Raten online – Hinweise unter den Emojis, kurzer Chat, Tastatur |
-| `v170js` | 8047 | v170js (Block 20): Emoji-Raten online - Text „Raum erstellen“ (Emoji-Raten + Sekunden schätzen) - Hinweise: erst 10 s nachdenken, dann alle 3 s ein Hinwei |
-| `v171` | 8111 | v171 CSS (Block 21) |
-| `v171js` | 8113 | v171js (Block 21) |
+| `v139` | 6183 | v139 (Block 4, 21.11.): Duelle Teil 1 – kurze Erklärungen mit Schlagwörtern, kein Scrollen, größere Zeichenfelder, Boom wie im normalen Boom, Zeitgefühl neu |
+| `v139js` | 6249 | ===== v139 (Block 4, 21.11.): Duelle Teil 1 ===== |
+| `v140` | 6349 | v140 (Block 5a, 21.11.): Duelle Teil 2 – Drei gewinnt (blau/rot, direkt tippen, Boden), Flaggen/Hauptstädte (feste Anordnung), Armdrücken (Bereit + Countdown) |
+| `v140js` | 6371 | ===== v140 (Block 5a, 21.11.): Duelle Teil 2 ===== |
+| `v141` | 6406 | v141 (Block 5b, 21.11.): Wo liegt das (Karte), Trink-Duell (Bereit-Screen, Rundenende, Wetten, Überspringen) |
+| `v141js` | 6429 | ===== v141 (Block 5b, 21.11.): Duelle Teil 2, zweite Hälfte ===== |
+| `v142` | 6461 | v142 (Block 6a, 21.11.): Old Nick + Ass ziehen |
+| `v142js` | 6492 | ===== v142 (Block 6a, 21.11.): Old Nick + Ass ziehen ===== |
+| `v143` | 6506 | v143 (Block 6b, 21.11.): Busfahren |
+| `v143js` | 6535 | ===== v143 (Block 6b, 21.11.): Busfahren ===== |
+| `v144` | 6604 | v144 (Block 7, 21.11.): Pferderennen im Rennbahn-Look |
+| `v144js` | 6665 | ===== v144 (Block 7, 21.11.): Pferderennen – Rennbahn-Look, Pferde, Tafel oben, kein Cooldown ===== |
+| `v145` | 6721 | v145 (Block 7 Nachtrag, 21.11.): Pferderennen ohne Scrollen |
+| `v145js` | 6740 | ===== v145 (Block 7 Nachtrag, 21.11.): Pferderennen ohne Scrollen – kompaktes Setup, Rennen passt sich der Höhe an ===== |
+| `v146` | 6759 | v146 (Block 7 Nachtrag 2, 21.11.): Karte mittig unter der Bahn, Namen immer einzeilig |
+| `v146js` | 6767 | ===== v146: Namen im Pferderennen passen die Schrift an, statt umzubrechen ===== |
+| `v147` | 6774 | v147 (21.11.): Duell-Wetten – Name des Tippenden sichtbar (statt nur Farbe) |
+| `v147js` | 6779 | ===== v147 (21.11.): Duell-Wetten – lange Namen verkleinern statt abschneiden ===== |
+| `v148` | 6783 | v148 (Block 8, 21.11.): Party-Spiele – Wer würde eher, Boom, Zungenbrecher |
+| `v148js` | 6827 | ===== v148 (Block 8, 21.11.): Wer würde eher (Getrunken → Weiter, Animation), Boom (Name, alle Kategorien, ohne Scrollen), Zungenbrecher (Karte umdrehen, 2 s, m |
+| `v157` | 6906 | – |
+| `v150` | 6907 | v150 (22.11.): Startseiten-Karten mit Neon-Rahmen in der Hintergrundfarbe des Covers; alter goldener Bildrand weggeschnitten |
+| `v150js` | 6915 | v150: Rahmenfarbe = Hintergrundfarbe des Covers (aus dem Bild gelesen, zwischengespeichert) |
+| `v151` | 6921 | v151 (26.11.): nur noch Party-Modus (Schalter weg), violetter Hintergrund mit Gold als Komplementaerfarbe, untere Leiste als schmale Pille |
+| `v151js` | 6940 | v151: Normal-Modus entfernt - App laeuft immer im Party-Modus |
+| `v152` | 6943 | v152 (26.11.): untere Leiste duenner, Knoepfe mittig (alte feste Hoehe 36px und margin-top 10px aufgehoben), kein Durchschimmern der Cover ueber der Leiste |
+| `v153` | 6950 | v153 (27.11.): Spieleliste unten per Maske ausblenden statt Overlay (iPhone zeigte duenne Linie mit Covern an der Kante); Leiste mittig zwischen Liste und Bilds |
+| `v154` | 6955 | v154 (27.11.): Profil-Koepfe ganz im Kreis; Start-Animation Bier fuellt den Bildschirm |
+| `v154js` | 6968 | v154 (27.11.): neue Start-Animation: Bier füllt den Bildschirm von unten nach oben, dann geht die App auf. Ersetzt v133js (dort per return abgeschaltet). Tippen |
+| `v155` | 7016 | v155 (27.11.): Hintergrund der Bier-Animation als eigene Ebene, damit der Schriftzug beim Ausblenden sichtbar bleibt |
+| `v156` | 7021 | v156 (27.11.): Profil-Koepfe exakt mittig, auch in Safari/WebKit (Bild absolut auf den Kreis gelegt statt im Knopf-Inhalt) |
+| `v157` | 7025 | v157: Drei gewinnt - grosse Anzeige, wer dran ist |
+| `v157js` | 7030 | ===== v157: Drei gewinnt (Tippen auf das Brett klappt, grosse Anzeige) + Wo liegt (nie dasselbe Land) ===== |
+| `v158` | 7050 | v158 (09.12.): untere Leiste dicker, breiter und hoeher (weg vom iOS-Home-Balken); Boom-Kategorien passen in ihre Box |
+| `v158js` | 7056 | v158: Englisch zeigt vorerst die deutschen Cover (neue englische folgen) |
+| `v159` | 7061 | v159 CSS (Block 9, 10.12.): Duelle – Countdown weiss mit Umrandung in Spielerfarbe, ohne "Spiel startet in"; Minispiel-Auswahl ohne Scrollen |
+| `v159js` | 7076 | v159js (Block 9, 10.12.): Werbung nur in ruhigen Momenten, Trink-Duell oefter, Countdown-Farben, Auswahl ohne Scrollen, Runden-Bildschirm aufgeraeumt |
+| `v160` | 7174 | v160 (Block 10, 09.12.): Duelle Optik |
+| `v160js` | 7236 | v160js (Block 10, 09.12.): Duelle Optik – VS als Split-Screen, Erklaerung mit wandernder Kachel, Siegerbloecke mit Rahmen, Dreh-Knopf |
+| `v161` | 7294 | v161 CSS (Block 11) |
+| `v161js` | 7296 | v161js (Block 11): Air Hockey mit Power-ups. Ersetzt DLRUN.hockey (Original Zeile ~4213), Spiellogik sonst gleich. 3 Power-ups pro Spiel (je eins: kleiner Pu |
+| `v162` | 7404 | v162 CSS (Block 12, 09.12.): Linien nachfahren, Schere Stein Papier, Perfekter Kreis |
+| `v162js` | 7417 | v162js (Block 12, 09.12.) |
+| `v163` | 7437 | v163 CSS (Block 13): Zeitgefuehl roter Countdown, Drei gewinnt aufgeraeumt + Dreh-Knopf |
+| `v163js` | 7451 | v163js (Block 13): Zeitgefuehl, Drei gewinnt, Armdruecken |
+| `v164` | 7490 | v164 CSS (Block 14): Flaggen + Hauptstädte – jeder hat seinen Spielstand rechts neben der Flagge, Flagge nah an der Mitte, hochkant „Keine Ahnung“ + „Gleichz |
+| `v164js` | 7506 | v164js (Block 14) |
+| `v165` | 7554 | v165 CSS (Block 15): Old Nick + Ass ziehen |
+| `v165js` | 7576 | v165js (Block 15): Old Nick + Ass ziehen |
+| `v166` | 7606 | v166 CSS (Block 16, 09.12.): Busfahren-Ablauf – Symbol-Legende, Pyramide gleitet rein, Gluecksrad bei Gleichstand, Schluecke-Zahl mittig |
+| `v166js` | 7632 | v166js (Block 16, 09.12.): Busfahren-Ablauf |
+| `v167` | 7688 | v167 CSS (Block 17): Busfahren-Stufen aufgeräumt |
+| `v167js` | 7707 | v167js (Block 17): Busfahren-Stufen aufgeräumt Nur noch die Frage zwischen Karten und Buttons, neue Button-Farben, Stufe 3 mit Pfeilen, nach richtiger Ant |
+| `v168` | 7745 | v168 (Block 18, 09.12.): Pferderennen – Hinderniskarten mit Abstand + Farbwechsel-Rand, Karten leuchten bunt, Online-Modus |
+| `v168js` | 7784 | ===== v168 (Block 18, 09.12.): Pferderennen – Online-Modus (Raum erstellen/beitreten, jeder setzt am eigenen Handy, reihum aufdecken) ===== |
+| `v169` | 7967 | v169 CSS (Block 19, 09.12.): Wer würde eher, Boom, Circle, Schätzfragen |
+| `v169js` | 7977 | v169js (Block 19, 09.12.) |
+| `v170` | 8043 | v170 CSS (Block 20): Emoji-Raten online – Hinweise unter den Emojis, kurzer Chat, Tastatur |
+| `v170js` | 8061 | v170js (Block 20): Emoji-Raten online - Text „Raum erstellen“ (Emoji-Raten + Sekunden schätzen) - Hinweise: erst 10 s nachdenken, dann alle 3 s ein Hinwei |
+| `v171` | 8125 | v171 CSS (Block 21): Sekunden schaetzen – Lobby, Ergebnis |
+| `v171js` | 8144 | v171js (Block 21): Sekunden schaetzen – grosser Knopf zeigt „Start“ (gruen) bzw. „Stopp“ (rot) |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)

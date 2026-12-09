@@ -6077,7 +6077,7 @@ async function skJoinGo(){var n=sqNameGet(skNj);if(!n)return;skNm.value=n;
  skErr.textContent=T('Verbinde …','Connecting …');var nt;try{nt=await sqConnect(code,'sk',skNetRecv)}catch(e){skErr.textContent=T('Verbindung fehlgeschlagen.','Connection failed.');return}skBegin('join',code,n,nt)}
 function skToJoin(){view7('jsu');skErr.textContent='';if(!skNj.value)skNj.value=skNm.value||sqLS('tf_sqn')||'';(skNj.value?skCd:skNj).focus()}
 function skBegin(mode,code,n,net){skLeave();SKO.net=net||null;SKO.mode=mode;SKO.code=code;SKO.me={id:sqRid(),n:n};SKO.isH=mode=='host';SKO.S=null;SKO.joined=false;SKO.t0=SKO.seen=Date.now();SKO.tk=0;SKO.run=null;SKO.resK='';skTop.dataset.k='';
- if(SKO.isH){SKO.H={code:code,host:SKO.me.id,pl:[],ph:'lobby',r:0,tg:0,act:[],res:{},tm:null};skHAdd(SKO.me.id,n);SKO.joined=true;SKO.H.loop=setInterval(skBc,2000);skBc()}
+ if(SKO.isH){SKO.H={code:code,host:SKO.me.id,pl:[],ph:'lobby',r:0,tg:0,act:[],res:{},rdy:{},tm:null};skHAdd(SKO.me.id,n);SKO.joined=true;SKO.H.loop=setInterval(skBc,2000);skBc()}
  SKO.pt=setInterval(skPulse,1000);view7('lsu');skLobby()}
 function skLeave(){var H=SKO.H;if(SKO.pt){clearInterval(SKO.pt);SKO.pt=null}if(H){clearInterval(H.loop);clearTimeout(H.tm)}
  if(SKO.net){var nt=SKO.net,me=SKO.me.id;try{if(!SKO.isH)nt.send({k:'bye',f:me});else if(H)nt.send({k:'st',f:H.host,code:H.code,ph:'closed',pl:[]})}catch(e){}setTimeout(function(){try{nt.close()}catch(e){}},400);SKO.net=null}
@@ -6089,7 +6089,7 @@ function skPulse(){if(!SKO.mode)return;SKO.tk++;
  if(!SKO.joined){SKO.net.send({k:'join',f:SKO.me.id,n:SKO.me.n});if(Date.now()-SKO.t0>9000)skLeaveJoin(T('Raum nicht gefunden. Prüfe den Code.','Room not found. Check the code.'));return}
  if(SKO.tk%4==0)SKO.net.send({k:'hi',f:SKO.me.id});
  if(Date.now()-SKO.seen>9000){skLeaveJoin(T('Die Verbindung zum Host ist weg.','Lost the connection to the host.'));return}
- var s=SKO.S,r=SKO.run;if(r&&r.t!=null&&s&&s.ph=='run'&&s.r==r.r&&(s.got||[]).indexOf(SKO.me.id)<0)SKO.net.send({k:'t',f:SKO.me.id,r:r.r,v:r.t})}
+ var s=SKO.S,r=SKO.run;if(r&&r.t!=null&&s&&s.ph=='run'&&s.r==r.r&&(s.got||[]).indexOf(SKO.me.id)<0)SKO.net.send({k:'t',f:SKO.me.id,r:r.r,v:r.t});if(s&&s.ph=='res'&&SKO.rdR===s.r&&(s.rd||[]).indexOf(SKO.me.id)<0)SKO.net.send({k:'rd',f:SKO.me.id,r:s.r})}
 /* Host */
 function skPres(p){return !!p&&(p.id==SKO.H.host||Date.now()-p.seen<10000)}
 function skHAdd(id,n){var H=SKO.H,p=H.pl.find(function(x){return x.id==id});if(p){p.seen=Date.now();return}if(H.pl.length>=12)return;
@@ -6098,14 +6098,15 @@ function skHMsg(m){var H=SKO.H;if(!H||!m||typeof m!='object')return;var f=String
  if(m.k=='join'){if(typeof m.n=='string'){skHAdd(f,m.n.slice(0,12));skBc()}return}
  var p=H.pl.find(function(x){return x.id==f});if(!p)return;p.seen=Date.now();
  if(m.k=='bye'){if(H.ph=='lobby')H.pl=H.pl.filter(function(x){return x.id!=f});else{p.seen=0;skHChk()}skBc();return}
+ if(m.k=='rd'){if(H.ph=='res'&&m.r===H.r&&!H.rdy[f]){H.rdy[f]=1;skBc()}return}
  if(m.k=='t'&&H.ph=='run'&&m.r===H.r&&H.act.indexOf(f)>=0&&!(f in H.res)&&typeof m.v=='number'&&isFinite(m.v)&&m.v>0&&m.v<300){H.res[f]=m.v;skHChk();skBc()}}
 function skHChk(){var H=SKO.H;if(!H||H.ph!='run')return;
  if(H.act.every(function(id){return (id in H.res)||!skPres(H.pl.find(function(p){return p.id==id}))}))skHEnd()}
-function skHStart(){var H=SKO.H;if(!H||(H.ph!='lobby'&&H.ph!='res'))return;var pl=H.pl.filter(skPres);if(pl.length<2){toast(T('Mindestens 2 Spieler','At least 2 players'));return}
- try{tfRound(.5)}catch(e){}H.r++;H.ph='run';H.tg=6+Math.floor(Math.random()*10);H.act=pl.map(function(p){return p.id});H.res={};clearTimeout(H.tm);
+function skHStart(){var H=SKO.H;if(!H||(H.ph!='lobby'&&H.ph!='res'))return;var pl=H.pl.filter(skPres);if(pl.length<2){toast(T('Mindestens 2 Spieler','At least 2 players'));return}if(H.ph=='res'&&!skAllRd()){toast(T('Noch nicht alle sind bereit','Not everyone is ready yet'));return}
+ try{tfRound(.5)}catch(e){}H.r++;H.ph='run';H.tg=6+Math.floor(Math.random()*10);H.act=pl.map(function(p){return p.id});H.res={};H.rdy={};clearTimeout(H.tm);
  var r0=H.r;H.tm=setTimeout(function(){if(SKO.H&&SKO.H.ph=='run'&&SKO.H.r==r0)skHEnd()},(H.tg+40)*1000);skBc()}
 function skHEnd(){var H=SKO.H;if(!H||H.ph!='run')return;clearTimeout(H.tm);H.ph='res';skBc()}
-function skSt(){var H=SKO.H,s={k:'st',f:H.host,code:H.code,ph:H.ph,pl:H.pl.map(function(p){return[p.id,p.n]}),fl:H.pl.length>=12?1:0,r:H.r,tg:H.tg,act:H.act,got:Object.keys(H.res)};if(H.ph=='res')s.res=H.res;return s}
+function skSt(){var H=SKO.H,s={k:'st',f:H.host,code:H.code,ph:H.ph,pl:H.pl.map(function(p){return[p.id,p.n]}),fl:H.pl.length>=12?1:0,r:H.r,tg:H.tg,act:H.act,got:Object.keys(H.res),rd:Object.keys(H.rdy||{}),nd:H.ph=='res'?H.pl.filter(function(p){return p.id!=H.host&&skPres(p)}).map(function(p){return p.id}):[]};if(H.ph=='res')s.res=H.res;return s}
 function skBc(){var H=SKO.H;if(!H)return;if(H.ph=='lobby')H.pl=H.pl.filter(skPres);var s=skSt();skGot(s);if(SKO.net)SKO.net.send(s)}
 /* Anzeige (Host und Gaeste) */
 function skCol(s,id){var i=s.pl.findIndex(function(p){return p[0]==id});return SQC[(i<0?0:i)%SQC.length]}
@@ -6115,7 +6116,7 @@ function skRender(){var s=SKO.S;if(!s||!SKO.mode)return;
  if(!SKO.joined){if(s.fl)skLeaveJoin(T('Der Raum ist voll.','The room is full.'));return}
  if(s.ph=='lobby'){if(gm7.dataset.v!='lsu')view7('lsu');skLobby()}
  else if(s.ph=='run'){if(!SKO.run||SKO.run.r!=s.r){SKO.run={r:s.r,ph:s.act.indexOf(SKO.me.id)>=0?'ready':'out',t:null,t0:0};skORun(s)}if(gm7.dataset.v!='pl')view7('pl');skOUp(s)}
- else if(s.ph=='res'){if(gm7.dataset.v!='pl')view7('pl');var k=String(s.r);if(SKO.resK!=k){SKO.resK=k;skORes(s)}}}
+ else if(s.ph=='res'){if(gm7.dataset.v!='pl')view7('pl');var k=String(s.r);if(SKO.resK!=k){SKO.resK=k;skORes(s)}skRdUp(s)}}
 function skLobby(){var s=SKO.S,pl=s?s.pl:[[SKO.me.id,SKO.me.n]],base=sqBase();
  var top='<div class="sqcode"><small>'+T('RAUMCODE','ROOM CODE')+'</small><b>'+SKO.code+'</b></div>';
  if(SKO.isH)top+=base?'<div class="sqqr" id="skQr"></div><div class="sqhint">'+T('Die anderen scannen den QR-Code mit der Kamera oder geben den Code ein.','The others scan the QR code with the camera or enter the code.')+'</div>'
@@ -6142,7 +6143,20 @@ function skOTap(){var me=SKO.run,s=SKO.S;if(!me||!s||s.ph!='run')return;
  skSend({k:'t',f:SKO.me.id,r:me.r,v:me.t});skOUp(SKO.S||s)}
 function skORes(s){var rows=s.act.map(function(id){var p=s.pl.find(function(x){return x[0]==id}),t=s.res&&s.res[id];return{id:id,n:p?p[1]:'?',tg:s.tg,t:t==null?null:t,c:skCol(s,id)}});
  skRank(rows);skBtn.disabled=true;skMsg.textContent=SKO.isH?'':T('Warte auf die nächste Runde …','Waiting for the next round …');
- skShow(rows,function(){if(SKO.isH)skHStart()},function(){skLeave();SKL=null;gm7.classList.remove('on');setTimeout(function(){if(!SKO.mode)view7('msu')},500)},SKO.isH?T('Nochmal','Again'):'OK',SKO.me.id)}
+ var w=skShow(rows,function(){if(SKO.isH)skHStart()},function(){skLeave();SKL=null;gm7.classList.remove('on');setTimeout(function(){if(!SKO.mode)view7('msu')},500)},SKO.isH?T('Nochmal','Again'):'OK',SKO.me.id);skRdB(w,s)}
+/* v171 (Block 21): naechste Runde erst, wenn alle bereit sind UND der Host startet */
+function skAllRd(){var H=SKO.H;return H.pl.filter(skPres).every(function(p){return p.id==H.host||H.rdy[p.id]})}
+function skRdB(w,s){var b=w&&w.querySelector('.tfbtns [data-a=n]');if(!b)return;b.removeAttribute('data-a');b.id='skRdB';
+ var st=document.createElement('p');st.className='sk171r';b.parentNode.parentNode.insertBefore(st,b.parentNode);
+ b.onclick=function(){var s=SKO.S;if(!s||s.ph!='res')return;if(SKO.isH){skHStart();return}if(SKO.rdR===s.r)return;SKO.rdR=s.r;hap('light');skSend({k:'rd',f:SKO.me.id,r:s.r});skRdUp(s)};skRdUp(s)}
+function skRdUp(s){var b=$('skRdB'),st=document.querySelector('#gm7 .sk171r');if(!b||!st||s.ph!='res')return;
+ var nd=s.nd||[],rd=s.rd||[],k=nd.filter(function(id){return rd.indexOf(id)>=0}).length,all=k>=nd.length,
+  wt=s.pl.filter(function(p){return nd.indexOf(p[0])>=0&&rd.indexOf(p[0])<0}).map(function(p){return esc(p[1])}).join(', ');
+ if(SKO.isH){b.textContent=T('Nächste Runde','Next round');b.disabled=!all;
+  st.innerHTML=all?T('Alle sind bereit ✓','Everyone is ready ✓'):T('Bereit','Ready')+' <b>'+k+'/'+nd.length+'</b> · '+T('warte auf ','waiting for ')+wt}
+ else{var ok=rd.indexOf(SKO.me.id)>=0||SKO.rdR===s.r;b.textContent=ok?T('Bereit ✓','Ready ✓'):T('Bereit','Ready');b.disabled=ok;
+  st.innerHTML=!ok?T('Tippe auf „Bereit“, wenn du weiterspielen willst.','Tap “Ready” when you want to play on.'):all?T('Alle sind bereit – der Host startet die nächste Runde.','Everyone is ready – the host starts the next round.'):T('Bereit','Ready')+' <b>'+k+'/'+nd.length+'</b> · '+T('warte auf die anderen …','waiting for the others …')}
+ st.classList.toggle('ok',all)}
 /* Knoepfe */
 try{skHb.onclick=skHostGo;skJb.onclick=skToJoin;skLb.onclick=function(){view7('su');srows()};
  skJg.onclick=skJoinGo;skJz.onclick=function(){view7('msu')};skGo.onclick=skHStart;skLv.onclick=function(){skLeave();view7('msu')};
@@ -8108,9 +8122,29 @@ if(window.visualViewport){visualViewport.addEventListener('scroll',em20Pin);visu
 </script>
 <!-- ===== Ende Block 20 ===== -->
 <!-- ===== Platz fuer Block 21 (v171): nur hier dran arbeiten ===== -->
-<style id="v171">/* v171 CSS (Block 21) */
+<style id="v171">/* v171 CSS (Block 21): Sekunden schaetzen – Lobby, Ergebnis */
+#gm7 .tfov .tfsub{display:none}
+#gm7 #s-lsu{padding-top:8px;padding-bottom:12px}
+#gm7 #s-lsu>#skTop{margin:auto 0 0;padding:14px 12px 12px;border-radius:20px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 26px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14)}
+#gm7 #skTop .sqcode{margin:0}
+#gm7 #skTop .sqqr{margin:10px auto 8px}
+#gm7 #skTop .sqhint{margin:8px 4px 0;opacity:.85;line-height:1.35}
+#gm7 #s-lsu>#skPh{margin:auto 0 8px;text-align:center}
+#gm7 #s-lsu>#skPl{justify-content:center;gap:6px}
+#gm7 #skPl span{padding:6px 12px 6px 6px;font-size:12px}
+#gm7 #skPl .sk138d{width:12px;height:12px}
+#gm7 #s-lsu>#skLn{margin:auto 6px 10px;opacity:.8;line-height:1.35}
+#gm7 #s-lsu>#skGo{margin:0 0 8px}
+#gm7 #s-lsu>#skLv{margin:0}
+#gm7 .sk171r{margin:10px 6px 0;text-align:center;font:700 11px/1.35 var(--fn);opacity:.9}
+#gm7 .sk171r b{font-weight:900}
+#gm7 .sk171r.ok{color:#7dffa0;opacity:1}
+#gm7 #skRdB:disabled{opacity:.65}
 </style>
-<script id="v171js">/* v171js (Block 21) */
+<script id="v171js">/* v171js (Block 21): Sekunden schaetzen – grosser Knopf zeigt „Start“ (gruen) bzw. „Stopp“ (rot) */
+(function(){try{var b=document.getElementById('skBtn');if(!b)return;var T=function(d,e){return typeof LANG!='undefined'&&LANG=='en'?e:d};
+ var set=function(){var t=b.classList.contains('run')?T('Stopp','Stop'):T('Start','Start');if(b.textContent!=t)b.textContent=t};
+ new MutationObserver(set).observe(b,{attributes:true,attributeFilter:['class'],childList:true});set()}catch(e){}})();
 </script>
 <!-- ===== Ende Block 21 ===== -->
 </body></html>
