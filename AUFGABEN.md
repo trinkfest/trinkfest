@@ -108,10 +108,10 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 - [x] Karten-Umrandung leuchtet in der Farbe des Spielers, der dran ist (Neon/Shiny)
 
 ## Block 16 – Busfahren: Ablauf (4 Punkte)
-- [ ] Beim Merken der 2 Karten unten kleine Legende, welches Symbol wie heißt
-- [ ] Beim Spielstart direkt zur Pyramiden-Seite gleiten
-- [ ] Mehrere Busfahrer möglich → Glücksrad mit Namen entscheidet
-- [ ] Schlücke verteilen: Zahl zwischen Minus und Plus zentrieren
+- [x] Beim Merken der 2 Karten unten kleine Legende, welches Symbol wie heißt
+- [x] Beim Spielstart direkt zur Pyramiden-Seite gleiten
+- [x] Mehrere Busfahrer möglich → Glücksrad mit Namen entscheidet
+- [x] Schlücke verteilen: Zahl zwischen Minus und Plus zentrieren
 
 *Grenzen:* Die Bildschirme der 4 Busfahr-Stufen gehören Block 17 – dort nichts ändern.
 
