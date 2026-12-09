@@ -4324,7 +4324,7 @@ function trScore(tpl,strokes){
  const T=dlNorm(dlRes(tpl,.011)).pts,U=dlNorm(up).pts,tol=.085,sc=(A,B)=>{let s=0;A.forEach(p=>{let m=9;B.forEach(q=>{const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<m)m=d});s+=Math.max(0,1-m/tol)});return s/A.length};
  const cov=sc(T,U),pre=sc(U,T);return Math.round(Math.sqrt(cov*pre)*1000)/10}
 DLRUN.trace=function(c){
- const a=c.a,b=c.b,WIN=3,SHOW=3,DRAW=3;const sc={[a]:0,[b]:0};let used=[],round=0,pads={};
+ const a=c.a,b=c.b,WIN=3,SHOW=3,DRAW=5;const sc={[a]:0,[b]:0};let used=[],round=0,pads={};
  const hostTxt=(p,html)=>{const e=dlP(c,p).querySelector('.dnt');if(e)e.innerHTML=html};
  const score=()=>`<div class="dsco sm"><b>${sc[a]}</b><span>:</span><b>${sc[b]}</b></div>`;
  function next(){
@@ -4341,7 +4341,7 @@ DLRUN.trace=function(c){
   function reveal(){
    [a,b].forEach(p=>{pads[p].locked=true;pads[p].on=false});
    const pc={};[a,b].forEach(p=>{pc[p]=trScore(sh.s,pads[p].strokes)});const wn=Math.abs(pc[a]-pc[b])>=.05?(pc[a]>pc[b]?a:b):null;
-   [a,b].forEach(p=>{const o=pads[p],B=dlNorm(dlRes(o.strokes.length?o.strokes:[[[.5,.5]]],.011));hostTxt(p,`<small>${wn==p?dlT('BESTE ÄHNLICHKEIT','BEST MATCH'):dlT('Ähnlichkeit','Similarity')}</small><b class="${wn==p?'trw':'trl'}">${dlFmt(pc[p],1)} %</b>`);c.side(p).classList.add(wn==null?'rtie':wn==p?'rwin':'rlose');
+   [a,b].forEach(p=>{const o=pads[p],B=dlNorm(dlRes(o.strokes.length?o.strokes:[[[.5,.5]]],.011));hostTxt(p,`<small>${wn==p?dlT('BESTE ÜBEREINSTIMMUNG','BEST MATCH'):dlT('Übereinstimmung','Match')}</small><b class="${wn==p?'trw':'trl'}">${dlFmt(pc[p],1)} %</b>`);c.side(p).classList.add(wn==null?'rtie':wn==p?'rwin':'rlose');
     o.over=(oo,g,S)=>{const u=dlRes(o.strokes,.011);if(u.length>=8){const bb=dlBox(u),s=Math.max(bb.w,bb.h)||1,cx=(bb.x0+bb.x1)/2,cy=(bb.y0+bb.y1)/2,tb=dlBox(dlRes(sh.s,.011)),ts=Math.max(tb.w,tb.h),tcx=(tb.x0+tb.x1)/2,tcy=(tb.y0+tb.y1)/2,k=s/ts;dlPoly(g,sh.s,S,'#ffd54a',S*.02,[S*.03,S*.03],cx-tcx*k,cy-tcy*k,k)}else dlPoly(g,sh.s,S,'#ffd54a',S*.02,[S*.03,S*.03],0,0,1)};o.redraw()});
    let w=null;if(Math.abs(pc[a]-pc[b])>=.05)w=pc[a]>pc[b]?a:b;
    if(w!=null)sc[w]++;
@@ -7062,9 +7062,36 @@ if(typeof LANG!='undefined'&&LANG=='en'&&typeof hmList=='function')hmList()}catc
 </script>
 <!-- ===== Ende Block 11 ===== -->
 <!-- ===== Platz fuer Block 12 (v162): nur hier dran arbeiten ===== -->
-<style id="v162">/* v162 CSS (Block 12) */
+<style id="v162">/* v162 CSS (Block 12, 09.12.): Linien nachfahren, Schere Stein Papier, Perfekter Kreis */
+/* Linien nachfahren: Spielstand auffaelliger (gleiche Schriftgroesse): Zahlen als Chips in Spielerfarben */
+#gm15 .dtrg .dsco.sm{gap:5px;animation:v162pop .45s ease-out}
+#gm15 .dtrg .dsco.sm b{display:inline-block;min-width:22px;text-align:center;padding:0 6px;line-height:1.2;border-radius:10px;color:#fff;border:2px solid rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#gm15 .dtrg .dsco.sm b:first-child{background:var(--ka,#555);box-shadow:0 0 12px var(--ka,#fff)}
+#gm15 .dtrg .dsco.sm b:last-child{background:var(--kb,#555);box-shadow:0 0 12px var(--kb,#fff)}
+#gm15 .dtrg .dsco.sm span{opacity:.9}
+@keyframes v162pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+/* Schere Stein Papier: nur Icon + Namen */
+#gm15 .drps .dic.big{width:104px;height:104px}
+#gm15 .drps .dxw{margin-top:14px}
+#gm15 .drps .dxr button{min-width:104px}
 </style>
-<script id="v162js">/* v162js (Block 12) */
+<script id="v162js">/* v162js (Block 12, 09.12.) */
+(function(){try{
+/* Erklaerungen: Linien ohne Merk-Sekunden, Kreis nur ein Satz */
+var D={trace:['Zeichnet die Form *aus dem Gedächtnis*!|*5 s* zum Zeichnen.|Genauer = Punkt, *3 Punkte* gewinnen.','Redraw the shape *from memory*!|*5 s* to draw.|More accurate = point, *3 points* win.'],
+ circle:['Zeichnet den *rundesten Kreis*!','Draw the *roundest circle*!']};
+DLM.forEach(function(g){var x=D[g.id];if(x){g.d=x[0];g.den=x[1]}});
+/* Linien nachfahren: Mitte markieren, Spielerfarben fuer den Spielstand */
+var tr0=DLRUN.trace;DLRUN.trace=function(c){try{c.mid.classList.add('dtrg');c.mid.style.setProperty('--ka',c.col(c.a));c.mid.style.setProperty('--kb',c.col(c.b))}catch(e){}return tr0.apply(this,arguments)};
+/* Schere Stein Papier: neues Icon, Stein/Papier/Schere ohne Ueberlappung */
+DLIC.rps='<defs><linearGradient id="dkrp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13a08c"/><stop offset="1" stop-color="#06483f"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#dkrp)"/>'
+ +'<path d="M7 50l4-10 10-4 7 7-2 10-13 3z" fill="#aab4c0" stroke="#4b5563" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 43l8-3 4 4" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>'
+ +'<g transform="rotate(7 46 46)"><rect x="36" y="34" width="20" height="24" rx="3" fill="#fff" stroke="#9ca3af" stroke-width="1.8"/><path d="M40 40h12M40 45h12M40 50h8" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/></g>'
+ +'<path d="M27.5 20.5L39 5M36.5 20.5L25 5" stroke="#e5e7eb" stroke-width="4.2" stroke-linecap="round"/><path d="M27.5 20.5L39 5M36.5 20.5L25 5" stroke="#9ca3af" stroke-width="1.1" stroke-linecap="round"/><circle cx="32" cy="14.3" r="1.5" fill="#4b5563"/>'
+ +'<circle cx="25.5" cy="24.5" r="3.9" fill="none" stroke="#ef4444" stroke-width="3"/><circle cx="38.5" cy="24.5" r="3.9" fill="none" stroke="#ef4444" stroke-width="3"/>';
+/* Schere Stein Papier: keine Schrift, nur Icon sehen und Gewinner antippen */
+DLRUN.rps=function(c){dlIrlWho(c,{ico:'rps',title:''});var w=c.mid.querySelector('.dirp');if(w){w.classList.add('drps');w.querySelectorAll('h4,.dxq').forEach(function(e){e.remove()})}};
+}catch(e){console.warn('v162',e)}})();
 </script>
 <!-- ===== Ende Block 12 ===== -->
 <!-- ===== Platz fuer Block 13 (v163): nur hier dran arbeiten ===== -->

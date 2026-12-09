@@ -54,17 +54,17 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 
 ## Block 12 – Linien nachfahren, Schere Stein Papier, Perfekter Kreis (7 Punkte)
 **Linien nachfahren**
-- [ ] 2 Sekunden mehr Zeit zum Zeichnen
-- [ ] Beschreibung: Sekunden zum Merken weglassen
-- [ ] „Ähnlichkeit“ → „Übereinstimmung“
-- [ ] Spielstand auffälliger (nicht größer)
+- [x] 2 Sekunden mehr Zeit zum Zeichnen
+- [x] Beschreibung: Sekunden zum Merken weglassen
+- [x] „Ähnlichkeit“ → „Übereinstimmung“
+- [x] Spielstand auffälliger (nicht größer)
 
 **Schere Stein Papier**
-- [ ] Neues Icon, nichts überlappt
-- [ ] Schrift und „Sieg“ am Ende weg: nur Icon sehen und antippen, wer gewonnen hat
+- [x] Neues Icon, nichts überlappt
+- [x] Schrift und „Sieg“ am Ende weg: nur Icon sehen und antippen, wer gewonnen hat
 
 **Perfekter Kreis**
-- [ ] Erklärung nur „Zeichnet den rundesten Kreis“ („8s, in einem Strich“ weg)
+- [x] Erklärung nur „Zeichnet den rundesten Kreis“ („8s, in einem Strich“ weg)
 
 ## Block 13 – Zeitgefühl, Drei gewinnt, Armdrücken (7 Punkte)
 **Zeitgefühl**
