@@ -128,9 +128,9 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* nur die Stufen-Bildschirme; Pyramide, Legende, Glücksrad, Schlücke verteilen gehören Block 16.
 
 ## Block 18 – Pferderennen (3 Punkte, davon 1 groß)
-- [ ] Hinderniskarten weiter auseinander, mit Farbwechsel-Rand wie bei Old Nick, einzeln erkennbar
-- [ ] Normale Karten auch bunt leuchtend
-- [ ] **Online-Modus** wie bei Busfahren (Raum erstellen/beitreten)
+- [x] Hinderniskarten weiter auseinander, mit Farbwechsel-Rand wie bei Old Nick, einzeln erkennbar
+- [x] Normale Karten auch bunt leuchtend
+- [x] **Online-Modus** wie bei Busfahren (Raum erstellen/beitreten)
 
 *Grenzen:* Busfahren-/Online-Code nur **benutzen oder abschauen**, nicht ändern. Fehlt etwas, eigene Kopie im eigenen Block.
 

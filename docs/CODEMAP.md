@@ -12,7 +12,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | Panel | Spiel | Präfix | Zeile Panel | Einstieg (Funktion Zeile) |
 |---|---|---|---|---|
 | `#gm` | Circle (Kingscup) | Kartenregeln R (Zeile 2356), flip, again | 1993 | `flip` 3513 · `again` 3519 |
-| `#gm2` | Pferderennen | r… | 1998 | `rstart` 3533, 6679, 6738 · `rdraw` 3538, 6685 · `rpay` 3529 |
+| `#gm2` | Pferderennen | r… | 1998 | `rstart` 3533, 6679, 6738, 7924 · `rdraw` 3538, 6685, 7922 · `rpay` 3529 |
 | `#gm3` | Old Nick | b… | 2003 | `bstart` 3559, 7568 · `bok` 3580, 6487 · `bend` 3583, 7572 |
 | `#gm4` | Ass ziehen | a… | 2008 | `astart` 2385, 7583 · `adraw` 2386, 6489 · `aok` 2390 |
 | `#gm5` | Zungenbrecher | z… | 2013 | `zstart` 2401, 6855 · `zgood` 2402 · `zbad` 2403 |
@@ -154,14 +154,14 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v166js` | 7618 | v166js (Block 16, 09.12.): Busfahren-Ablauf |
 | `v167` | 7674 | v167 CSS (Block 17): Busfahren-Stufen aufgeräumt |
 | `v167js` | 7693 | v167js (Block 17): Busfahren-Stufen aufgeräumt Nur noch die Frage zwischen Karten und Buttons, neue Button-Farben, Stufe 3 mit Pfeilen, nach richtiger Ant |
-| `v168` | 7731 | v168 CSS (Block 18) |
-| `v168js` | 7733 | v168js (Block 18) |
-| `v169` | 7737 | v169 CSS (Block 19) |
-| `v169js` | 7739 | v169js (Block 19) |
-| `v170` | 7743 | v170 CSS (Block 20) |
-| `v170js` | 7745 | v170js (Block 20) |
-| `v171` | 7749 | v171 CSS (Block 21) |
-| `v171js` | 7751 | v171js (Block 21) |
+| `v168` | 7731 | v168 (Block 18, 09.12.): Pferderennen – Hinderniskarten mit Abstand + Farbwechsel-Rand, Karten leuchten bunt, Online-Modus |
+| `v168js` | 7770 | ===== v168 (Block 18, 09.12.): Pferderennen – Online-Modus (Raum erstellen/beitreten, jeder setzt am eigenen Handy, reihum aufdecken) ===== |
+| `v169` | 7953 | v169 CSS (Block 19) |
+| `v169js` | 7955 | v169js (Block 19) |
+| `v170` | 7959 | v170 CSS (Block 20) |
+| `v170js` | 7961 | v170js (Block 20) |
+| `v171` | 7965 | v171 CSS (Block 21) |
+| `v171js` | 7967 | v171js (Block 21) |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
