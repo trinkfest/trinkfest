@@ -82,17 +82,17 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 
 ## Block 14 – Flaggen, Hauptstädte, Wo liegt das (7 Punkte, Layout)
 **Flaggen raten**
-- [ ] Buttons „Lösung anzeigen“ und „Keiner weiß es“ weg
-- [ ] Spielstand doppelt (jeder hat seinen); gegenüber vom Zurück-Button ein hochkant liegender „Keine Ahnung“-Button, Schrift-Unterkante zeigt zum Zurück-Button
-- [ ] Daneben ein Button „Gleichzeitig“; alle Buttons sauber mittig
-- [ ] Nach „Ich wusste es“: Ländername überlappt nicht mehr mit Richtig/Falsch; Spielstand rechts neben die Flagge, Flagge weiter hoch in die Mitte; alles exakt zentriert (Zurück-Button genau in der Mitte)
+- [x] Buttons „Lösung anzeigen“ und „Keiner weiß es“ weg
+- [x] Spielstand doppelt (jeder hat seinen); gegenüber vom Zurück-Button ein hochkant liegender „Keine Ahnung“-Button, Schrift-Unterkante zeigt zum Zurück-Button
+- [x] Daneben ein Button „Gleichzeitig“; alle Buttons sauber mittig
+- [x] Nach „Ich wusste es“: Ländername überlappt nicht mehr mit Richtig/Falsch; Spielstand rechts neben die Flagge, Flagge weiter hoch in die Mitte; alles exakt zentriert (Zurück-Button genau in der Mitte)
 
 **Hauptstädte raten**
-- [ ] Aufbau im Spiel genau wie Flaggen raten
+- [x] Aufbau im Spiel genau wie Flaggen raten
 
 **Wo liegt das**
-- [ ] Beide im falschen Land → Entfernung in km entscheidet, wer weiter weg ist, verliert
-- [ ] Kein Land doppelt
+- [x] Beide im falschen Land → Entfernung in km entscheidet, wer weiter weg ist, verliert
+- [x] Kein Land doppelt
 
 ## Block 15 – Old Nick + Ass ziehen (8 Punkte)
 **Old Nick**

@@ -4814,7 +4814,7 @@ DLRUN.where=function(c){
   const t={lat:pl[3],lon:pl[4]},nm=dlT(pl[0],pl[1]),d={},ca={};
   [a,b].forEach(p=>{d[p]=wmDist(pl,res[p]);ca[p]=wmAt(res[p])});
   /* Gleichstand: beide tippen im selben Land (oder exakt gleich weit weg) */
-  const tie=(ca[a]>=0&&ca[a]==ca[b])||Math.abs(d[a]-d[b])<1;
+  const tie=Math.abs(d[a]-d[b])<1;/* v164: beide im selben falschen Land → km entscheiden */
   const w=tie?null:d[a]<d[b]?a:b,cn=ca[a]>=0?dlT(wmDec()[ca[a]].de,wmDec()[ca[a]].en):'';
   const rows=[a,b].map(p=>`<div class="dmr${p==w?' w':''}"><i style="background:${c.col(p)}"></i><b>${c.nm(p)}</b><span>${pl[2]==0&&d[p]<.5?'✓ '+dlT('im Land','inside'):dlKmS(d[p])}</span>${p==w?`<em class="dmtr">${DLTROPHY}</em>`:''}</div>`).join('');
   shell(`<div class="dmh"><div class="dmq"><span>${dlT('So liegt','Here is')}</span></div><b>${skEsc(nm)}</b></div><div class="dmw"></div><div class="dmres">${tie?`<div class="dmtie">${dlT('Gleichstand','Tie')}${ca[a]>=0&&ca[a]==ca[b]?' · '+dlT('beide in ','both in ')+skEsc(cn):''} – ${dlT('kein Punkt','no point')}</div>`:''}${rows}<button class="bt" id="dmnx">${dlT('Weiter','Continue')}</button></div>`);
@@ -7074,9 +7074,67 @@ if(typeof LANG!='undefined'&&LANG=='en'&&typeof hmList=='function')hmList()}catc
 </script>
 <!-- ===== Ende Block 13 ===== -->
 <!-- ===== Platz fuer Block 14 (v164): nur hier dran arbeiten ===== -->
-<style id="v164">/* v164 CSS (Block 14) */
+<style id="v164">/* v164 CSS (Block 14): Flaggen + Hauptstädte – jeder hat seinen Spielstand rechts neben der Flagge,
+   Flagge nah an der Mitte, hochkant „Keine Ahnung“ + „Gleichzeitig“ gegenüber vom Zurück-Knopf */
+#gm15 #dlMid>.v164q{gap:4px;width:auto;align-self:stretch;margin:0 -38px}
+#gm15 .dqrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;min-height:80px}
+#gm15 .dqrow>.dqm{grid-column:2;display:flex;align-items:center;justify-content:center;max-width:128px}
+#gm15 .dqp{grid-column:3;justify-self:start;align-self:end;margin:0 0 6px 6px;display:flex;align-items:center;gap:3px;padding:4px 7px;border-radius:10px;background:rgba(0,0,0,.32);font:900 18px/1 var(--fn);color:#fff;white-space:nowrap}
+#gm15 .dqp span{opacity:.55;font-size:15px}
+#gm15 .v164q .dqc b{display:block;max-width:128px;font-size:30px;line-height:1.1;overflow-wrap:normal;word-break:normal;hyphens:manual}
+#gm15 .v164q .dqa{max-width:236px}
+#gm15 .v164q .dqm{align-self:stretch}#gm15 .v164q .dqm>.dqc{align-self:flex-end}
+#gm15 .v164s{height:30px;min-height:30px;justify-content:center}#gm15 .v164s .dqw{white-space:nowrap;max-width:184px;overflow:hidden;text-overflow:ellipsis}
+#gm15 .dqv{position:absolute;right:3px;top:50%;width:58px;height:108px;transform:translateY(-50%);z-index:12;pointer-events:none}
+#gm15 .dqvi{position:absolute;left:50%;top:50%;width:108px;display:flex;flex-direction:column;gap:4px;transform:translate(-50%,-50%) rotate(90deg)}
+#gm15 .dqvi button{height:27px;margin:0;padding:0 6px;border-radius:99px;border:2px solid rgba(255,255,255,.6);background:rgba(0,0,0,.45);color:#fff;font:800 11px var(--fn);white-space:nowrap}
+#gm15 .dqvi button:active{background:rgba(255,255,255,.2)}
 </style>
 <script id="v164js">/* v164js (Block 14) */
+(function(){try{
+/* (1) Flaggen + Hauptstädte: eigene Kopie von dlQuiz (index.html, DLRUN.flag/cap) mit neuem Aufbau.
+   Kein „Lösung zeigen“/„Keiner weiß es“ mehr; dafür hochkant „Keine Ahnung“ und „Gleichzeitig“ (beide: kein Punkt).
+   Jede Hälfte: Flagge mittig nah an der Mitte, eigener Spielstand rechts daneben, Lösung darunter. */
+function dlQuiz164(c,kind){
+ const a=c.a,b=c.b,WIN=3,sc={[a]:0,[b]:0};let used=[],cur=null,ph='ready',who=null,res=null,rd={},cd=0;
+ const nm=x=>skEsc(dlT(x.de,x.en)),cp=x=>skEsc(dlT(x.cd,x.ce));
+ const qh=()=>ph=='ready'?`<div class="dqr">${kind=='flag'?'🚩':'🏛️'}<small>${dlT('Bereit?','Ready?')}</small></div>`:ph=='cd'?`<div class="dqn">${cd}</div>`:kind=='flag'?`<div class="dqf">${dlFlag(cur.i)}</div>`:`<div class="dqc"><small>${dlT('Hauptstadt von','Capital of')}</small><b>${nm(cur)}</b></div>`;
+ const ah=()=>(ph=='claim'||ph=='res')?`<div class="dqa">${kind=='flag'?nm(cur):cp(cur)}</div>`:`<div class="dqa" style="visibility:hidden">·</div>`;
+ const score=p=>{const o=p==a?b:a;return `<div class="dqp"><b style="color:${c.col(p)}">${sc[p]}</b><span>:</span><b style="color:${c.col(o)}">${sc[o]}</b></div>`};
+ const half=(p,rot)=>`<div class="${rot?'r180 ':''}dqx v164q"><div class="dqrow"><div class="dqm">${qh()}</div>${score(p)}</div>${ah()}</div>`;
+ const strip=()=>ph!='res'?'':res.none?`<div class="dqw no">${dlT('Kein Punkt','No point')}</div>`:`<div class="dqw ${res.ok?'ok':'no'}">${res.ok?'✓':'✗'} ${c.nm(res.to)} +1</div>`;
+ const side=()=>ph=='ask'?`<div class="dqv"><div class="dqvi"><button class="pe" data-q="skip">${dlT('Keine Ahnung','No idea')}</button><button class="pe" data-q="same">${dlT('Gleichzeitig','Same time')}</button></div></div>`:'';
+ /* lange Ländernamen (Hauptstädte): Schrift so weit verkleinern, dass kein Wort übersteht und höchstens ca. 2 Zeilen */
+ function fitCap(){if(kind!='cap')return;c.mid.querySelectorAll('.v164q .dqc b').forEach(e=>{let f=30;e.style.fontSize=f+'px';while(f>14&&(e.scrollWidth>e.clientWidth+1||e.offsetHeight>68)){f--;e.style.fontSize=f+'px'}})}
+ function render(){dlMidSet(c,`${half(b,1)}<div class="dqs v164s">${strip()}</div>${half(a,0)}${side()}`);fitCap();sides()}
+ function sides(){[a,b].forEach(p=>{const h=dlP(c,p);
+  if(ph=='ready')h.innerHTML=rd[p]?`<button class="drb ok pe dxrdy is" disabled style="--k:${c.col(p)}">✓ ${dlT('Bereit','Ready')}</button>`:`<button class="drb ok pe dxrdy" data-q="rdy" data-p="${p}" style="--k:${c.col(p)}">${dlT('Bereit','Ready')}</button>`;
+  else if(ph=='ask')h.innerHTML=`<button class="drb ok pe" data-q="know" data-p="${p}">${dlT('Ich wusste es','I knew it')}</button>`;
+  else if(ph=='claim')h.innerHTML=p==who?`<div class="dnt"><small>${dlT('Hattest du recht?','Were you right?')}</small></div><div class="dqj"><button class="pe yes" data-q="yes" data-p="${p}">✓ ${dlT('Richtig','Right')}</button><button class="pe no" data-q="no" data-p="${p}">✗ ${dlT('Falsch','Wrong')}</button></div>`:`<div class="dnt"><small>${skEsc(c.name(who))} ${dlT('prüft die Lösung …','is checking …')}</small></div>`;
+  else h.innerHTML=''})}
+ function next(){let pool=CTY.map((_,i)=>i).filter(i=>!used.includes(i));if(!pool.length){used=[];pool=CTY.map((_,i)=>i)}const k=pool[Math.floor(Math.random()*pool.length)];used.push(k);cur=CTY[k];ph='ready';who=null;res=null;rd={};render()}
+ /* Beide tippen „Bereit“, dann kurzer Countdown, erst danach erscheint Flagge bzw. Land */
+ function startCd(){ph='cd';cd=3;const v=used.length<=1;const t=()=>{if(ph!='cd')return;if(cd>0){render();if(v)try{tfVoiceN(cd)}catch(e){}dlBuzz(cd==1?30:12);cd--;dlLater(t,750)}else{ph='ask';if(v)try{tfVoiceN(0)}catch(e){}dlBuzz(25);render()}};t()}
+ function settle(ok){if(ph!='claim')return;const to=ok?who:(who==a?b:a);sc[to]++;res={ok,to};ph='res';dlBuzz(ok?20:[30,30,30]);render();
+  dlLater(()=>{if(sc[to]>=WIN){dlMidSet(c,`<div class="dsco"><b>${sc[a]}</b><span>:</span><b>${sc[b]}</b></div>`);[a,b].forEach(p=>{dlP(c,p).innerHTML=''});dlFinish(c,to,1200);return}next()},2000)}
+ c.dar.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('[data-q]');if(!t)return;e.preventDefault();const q=t.dataset.q,p=+t.dataset.p;
+  if(q=='rdy'){if(ph!='ready'||rd[p])return;rd[p]=true;dlBuzz(15);render();if(rd[a]&&rd[b])dlLater(startCd,300)}
+  else if(q=='know'){if(ph!='ask')return;who=p;ph='claim';dlBuzz(15);render()}
+  else if(q=='skip'||q=='same'){if(ph!='ask')return;res={none:true,same:q=='same'};ph='res';dlBuzz([20,20]);render();dlLater(next,2600)}
+  else if(q=='yes'){if(p!==who)return;settle(true)}
+  else if(q=='no'){if(p!==who)return;settle(false)}});
+ next();
+}
+window.dlQuiz164=dlQuiz164;
+DLRUN.flag=c=>dlQuiz164(c,'flag');
+DLRUN.cap=c=>dlQuiz164(c,'cap');
+/* (2) Wo liegt das: schon gespielte Orte auch nach Neustart der App merken (kein Land doppelt, bis alle durch sind) */
+if(!window.WHUSED&&typeof WHP!='undefined'){const K='tf_whused',arr=[];
+ try{(JSON.parse(localStorage.getItem(K)||'[]')||[]).forEach(n=>{const i=WHP.findIndex(p=>p[0]==n);if(i>=0&&!arr.includes(i))arr.push(i)})}catch(e){}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(arr.map(i=>WHP[i]&&WHP[i][0])))}catch(e){}};
+ arr.push=function(){const r=Array.prototype.push.apply(this,arguments);save();return r};
+ window.WHUSED=arr}
+}catch(e){console.error('v164',e)}})();
 </script>
 <!-- ===== Ende Block 14 ===== -->
 <!-- ===== Platz fuer Block 15 (v165): nur hier dran arbeiten ===== -->
