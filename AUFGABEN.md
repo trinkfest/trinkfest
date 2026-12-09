@@ -38,10 +38,10 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* Erklärungs-Bildschirm, VS-Anzeige und Siegeranzeige gehören Block 10. Länge des Armdrück-Countdowns gehört Block 13.
 
 ## Block 10 – Duelle allgemein: Optik & Animationen (4 Punkte, Design)
-- [ ] VS-Animation neu (Variante A, siehe „Geklärt“ unten), „Runde 1/3“ in der VS-Anzeige weg
-- [ ] Spielerklärung: aktuelles Spiel wandert als Kachel nach unten und wird größer, die anderen zwei rücken zusammen und füllen die Breite; Kachel „wer gegen wen“ wandert über den Start-Button (keine doppelten Kacheln mehr)
-- [ ] Siegeranzeige: Umrandung um die Blöcke oben (nicht nur Hintergrundfarbe)
-- [ ] Dreh-Symbol zwischen den Minispielen, damit der Gegenüber die Erklärung lesen kann
+- [x] VS-Animation neu (Variante A, siehe „Geklärt“ unten), „Runde 1/3“ in der VS-Anzeige weg
+- [x] Spielerklärung: aktuelles Spiel wandert als Kachel nach unten und wird größer, die anderen zwei rücken zusammen und füllen die Breite; Kachel „wer gegen wen“ wandert über den Start-Button (keine doppelten Kacheln mehr)
+- [x] Siegeranzeige: Umrandung um die Blöcke oben (nicht nur Hintergrundfarbe)
+- [x] Dreh-Symbol zwischen den Minispielen, damit der Gegenüber die Erklärung lesen kann
 
 *Grenzen:* Nur Aufbau/Animation des Erklärungs-Bildschirms, **nicht die Erklärungstexte** einzelner Spiele (die ändern Block 12/13/14).
 

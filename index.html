@@ -7157,9 +7157,123 @@ if(typeof _rn=='function')window.dlRn=function dlRn(){var r=_rn.apply(this,argum
 </script>
 <!-- ===== Ende Block 9 ===== -->
 <!-- ===== Platz fuer Block 10 (v160): nur hier dran arbeiten ===== -->
-<style id="v160">/* v160 CSS (Block 10) */
+<style id="v160">/* v160 (Block 10, 09.12.): Duelle Optik */
+/* (1) VS als Split-Screen */
+#gm15 .v160vs{position:absolute;inset:0;z-index:40;overflow:hidden;background:#12081c;color:#fff;pointer-events:none;transition:opacity .25s ease-in}
+#gm15 .v160vs.out{opacity:0}
+#gm15 .v160vs.shk{animation:v160shk .42s cubic-bezier(.36,.07,.19,.97) both}
+#gm15 .v160h{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% var(--gy),var(--c),var(--cd) 85%)}
+#gm15 .v160h.top{--gy:20%;clip-path:polygon(0 0,100% 0,100% 44%,0 56%);animation:v160inT .34s cubic-bezier(.2,.8,.2,1) both}
+#gm15 .v160h.bot{--gy:80%;clip-path:polygon(0 56%,100% 44%,100% 100%,0 100%);animation:v160inB .34s cubic-bezier(.2,.8,.2,1) both}
+#gm15 .v160h::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-14deg,rgba(255,255,255,.07) 0 2px,transparent 2px 18px);mix-blend-mode:overlay}
+#gm15 .v160n{position:absolute;left:5%;right:5%;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);z-index:1}
+#gm15 .v160n b{display:block;max-width:100%;font:900 44px/1.05 var(--fn);letter-spacing:-.01em;overflow-wrap:anywhere;text-shadow:0 4px 0 rgba(0,0,0,.28),0 0 26px rgba(0,0,0,.3)}
+#gm15 .v160n small{font:900 11px/1 var(--fn);letter-spacing:.22em;opacity:.8;margin-bottom:6px}
+#gm15 .v160h.top .v160n{top:24%;transform:translateY(-50%) rotate(180deg);animation:v160nT .52s .14s cubic-bezier(.2,1.35,.4,1) both}
+#gm15 .v160h.bot .v160n{top:76%;transform:translateY(-50%);animation:v160nB .52s .14s cubic-bezier(.2,1.35,.4,1) both}
+#gm15 .v160bolt{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;animation:v160bolt .5s .56s steps(1,end) both}
+#gm15 .v160bolt polyline{fill:none;stroke:#fff;stroke-width:5px;stroke-linejoin:miter;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #ffe27a)}
+#gm15 .v160fl{position:absolute;inset:0;background:#fff;opacity:0;animation:v160fl .5s .56s ease-out both}
+#gm15 .v160burst{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border-radius:50%;opacity:0;
+ background:repeating-conic-gradient(from 3deg,rgba(255,226,122,.55) 0 5deg,transparent 5deg 15deg);
+ -webkit-mask:radial-gradient(closest-side,#000 18%,transparent 72%);mask:radial-gradient(closest-side,#000 18%,transparent 72%);animation:v160burst 1.1s .56s cubic-bezier(.2,.8,.3,1) both}
+#gm15 .v160x{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);font:900 104px/1 var(--fn);letter-spacing:-.04em;color:#ffd23f;
+ -webkit-text-stroke:4px #3a1400;paint-order:stroke fill;text-shadow:0 7px 0 #3a1400,0 0 34px rgba(255,210,63,.75);animation:v160slam .42s .5s cubic-bezier(.2,1.5,.45,1) both}
+@keyframes v160inT{from{transform:translateY(-100%)}to{transform:none}}
+@keyframes v160inB{from{transform:translateY(100%)}to{transform:none}}
+@keyframes v160nT{from{transform:translateY(-420%) rotate(180deg);opacity:0}to{transform:translateY(-50%) rotate(180deg);opacity:1}}
+@keyframes v160nB{from{transform:translateY(320%);opacity:0}to{transform:translateY(-50%);opacity:1}}
+@keyframes v160slam{0%{transform:translate(-50%,-50%) scale(4.2) rotate(-20deg);opacity:0}55%{opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(-8deg);opacity:1}}
+@keyframes v160fl{0%{opacity:0}12%{opacity:.85}100%{opacity:0}}
+@keyframes v160bolt{0%{opacity:1}12%{opacity:.2}24%{opacity:1}40%{opacity:.55}56%,100%{opacity:1}}
+@keyframes v160burst{0%{opacity:0;transform:scale(.2) rotate(0)}25%{opacity:1}100%{opacity:.55;transform:scale(1) rotate(25deg)}}
+@keyframes v160shk{0%,100%{transform:none}15%{transform:translate(-7px,5px)}30%{transform:translate(6px,-6px)}45%{transform:translate(-5px,-3px)}60%{transform:translate(4px,4px)}80%{transform:translate(-2px,1px)}}
+
+/* (2) Erklaerung: zwei Kacheln oben ueber die ganze Breite, grosse Kachel des aktuellen Spiels, VS ueber Start */
+#gm15 #d-gs{position:relative;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.45,1.25,.5,1)}
+#gm15 .v160row{display:flex;width:100%;margin:2px 0 6px}
+#gm15 .v160gap{flex:1 1 0;min-width:0}
+#gm15 .v160t{flex:1 1 0;min-width:0;margin:0 4px;height:58px;box-sizing:border-box;border-radius:14px;border:2px dashed rgba(255,255,255,.3);display:flex;align-items:center;gap:7px;padding:0 8px;opacity:.6;text-align:left}
+#gm15 #d-gs .v160t .dic{flex:none;width:30px;height:30px}
+#gm15 .v160t span{min-width:0;display:flex;flex-direction:column}
+#gm15 .v160t b{font:900 12px/1.12 var(--fn);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+#gm15 .v160t small{font:700 10px/1.2 var(--fn);opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gm15 .v160t.done{opacity:1;border:2px solid rgba(255,255,255,.92);background:var(--wc);color:var(--wi);box-shadow:0 0 0 2.5px var(--wc),0 0 16px 2px var(--wc)}
+#gm15 .v160big{position:relative;width:100%}
+#gm15 .v160bt,#gm15 .v160fly{width:118px;height:118px;box-sizing:border-box;border-radius:22px;border:2.5px solid #fff;background:rgba(255,255,255,.1);box-shadow:0 0 22px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.25);display:grid;place-items:center;margin-bottom:6px}
+#gm15 #d-gs .v160bt .dic.big,#gm15 #d-gs .v160fly .dic.big{width:74%;height:74%;max-height:none}
+#gm15 .v160fly{position:absolute;z-index:5;margin:0;pointer-events:none}
+#gm15 #d-gs .dbm{margin:0 0 10px}
+#gm15 .v160rot{position:absolute;right:0;top:0;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(0,0,0,.22);color:#fff;display:grid;place-items:center;padding:0;margin:0;cursor:pointer}
+#gm15 .v160rot::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 3.5V8h-4.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 3.5V8h-4.5'/%3E%3C/svg%3E") center/contain no-repeat}
+#gm15 .v160rot:active{transform:scale(.92)}
+#gm15 #d-gs.v160r{transform:rotate(180deg)}
+#d-gs.dlfit1 .v160t{height:50px}
+#d-gs.dlfit1 .v160bt{width:96px;height:96px}
+#d-gs.dlfit2 .v160t{height:42px}
+#d-gs.dlfit2 .v160t small{display:none}
+#d-gs.dlfit2 .v160bt{width:78px;height:78px}
+
+/* (3) Siegerbloecke oben (Runden-Ergebnis): Rahmen statt nur Hintergrundfarbe */
+#gm15 .dbo.done{border:2px solid rgba(255,255,255,.92)!important;box-shadow:0 0 0 2.5px var(--wc,rgba(255,255,255,.4)),0 0 16px 2px var(--wc,rgba(255,255,255,.3))}
+
+@media (prefers-reduced-motion:reduce){#gm15 .v160vs *,#gm15 .v160vs{animation:none!important}#gm15 .v160bolt{opacity:1}#gm15 #d-gs{transition:none}}
 </style>
-<script id="v160js">/* v160js (Block 10) */
+<script id="v160js">/* v160js (Block 10, 09.12.): Duelle Optik – VS als Split-Screen, Erklaerung mit wandernder Kachel, Siegerbloecke mit Rahmen, Dreh-Knopf */
+(function(){try{
+var hap=function(k){try{if(window.TFH)TFH(k);else if(navigator.vibrate)navigator.vibrate(40)}catch(e){}};
+var RM=function(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+
+/* (1) VS-Anzeige: Bildschirm schraeg geteilt in beide Spielerfarben, Namen fliegen von oben/unten rein
+   (oben fuer Spieler B um 180 Grad gedreht), VS knallt mit Blitz und Vibration in die Mitte. Keine Runde 1/3. */
+window.dlDuel=function dlDuel(){dlClr();view15('ro');var a=DLS.a,b=DLS.b,nm=DLS.pl;
+ var half=function(p,cls){var c=dlC(p);return '<div class="v160h '+cls+'" style="--c:'+c+';--cd:'+dlShade(c,-.45)+';--ink:'+dlInk(c)+'"><div class="v160n"><small>'+(cls=='top'?dlT('SPIELER 2','PLAYER 2'):dlT('SPIELER 1','PLAYER 1'))+'</small><b>'+skEsc(nm[p])+'</b></div></div>'};
+ dlEl('ro').innerHTML='<div class="v160vs" id="v160vs" aria-live="polite">'+half(b,'top')+half(a,'bot')
+  +'<svg class="v160bolt" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="-2,56.4 18,52.6 26,55 47,50.2 55,52.2 76,46.6 84,48.6 102,43.6"/></svg>'
+  +'<div class="v160fl"></div><div class="v160burst"></div><div class="v160x">VS</div></div>';
+ var root=document.getElementById('v160vs');
+ root.querySelectorAll('.v160n b').forEach(function(x){var n=x.textContent.length;if(n>7)x.style.fontSize=Math.max(24,Math.round(44*7/n))+'px'});
+ DLT.push(setTimeout(function(){hap('heavy');root.classList.add('shk')},RM()?0:560));
+ DLT.push(setTimeout(function(){root.classList.add('out')},1700));
+ DLT.push(setTimeout(dlAfterVs,1950));
+};
+
+/* (3) Siegerbloecke: zusaetzlich zur Hintergrundfarbe ein Rahmen (weiss innen, Spielerfarbe aussen mit Glanz) */
+var _bx=window.dlBoxes;window.dlBoxes=function dlBoxes(){var h=_bx.apply(this,arguments);
+ return h.replace(/background:(#[0-9a-fA-F]{3,8});border-color:\1;/g,'background:$1;border-color:$1;--wc:$1;')};
+
+/* (2)+(4) Erklaerung: aktuelles Spiel wandert als Kachel nach unten und wird gross, die anderen zwei ruecken
+   zusammen; "wer gegen wen" wandert ueber den Start-Knopf. Dreh-Knopf dreht die Erklaerung fuer den Gegenueber. */
+window.dlGs=function dlGs(){var gi=DLS.gi,g=dlG(gi),e=dlEl('gs');
+ e.style.transition='none';e.classList.remove('v160r');void e.offsetWidth;e.style.transition='';
+ var tile=function(i){var gg=dlG(i),r=DLS.res[i],c=r!=null?dlC(r):'';
+  return '<div class="v160t '+(r!=null?'done':'todo')+'"'+(r!=null?' style="--wc:'+c+';--wi:'+dlInk(c)+'"':'')+'>'+dlIco(gg.id,'sm')
+   +'<span><b>'+skEsc(dlGn(gg))+'</b>'+(r!=null?'<small>🏆 '+skEsc(DLS.pl[r])+'</small>':'<small>'+dlT('Spiel','Game')+' '+(i+1)+'</small>')+'</span></div>'};
+ e.innerHTML=dlHead()
+  +'<div class="v160row">'+DLS.gl.map(function(_,i){return i==gi?'<i class="v160gap"></i>':tile(i)}).join('')+'</div>'
+  +'<div class="dmg v160big"><div class="v160bt">'+dlIco(g.id,'big')+'</div><b>'+skEsc(dlGn(g))+'</b>'+(g.t=='irl'?'<span class="dirl">👊 '+dlT('In echt','For real')+'</span>':'')
+  +'<button class="v160rot" onclick="v160Rot()" aria-label="'+dlT('Erklärung drehen','Rotate explanation')+'"></button></div>'
+  +dlDesc(g)+dlLine()+'<button class="bt" onclick="dlPlay()">'+dlT('Start','Start')+'</button>';
+ if(!RM())requestAnimationFrame(function(){try{v160Fly(e,gi)}catch(x){}});
+};
+window.v160Rot=function(){var e=dlEl('gs');if(!e)return;e.classList.toggle('v160r');hap('light')};
+
+function v160Fly(e,gi){var row=e.querySelector('.v160row'),gap=row&&row.querySelector('.v160gap'),bt=e.querySelector('.v160bt'),line=e.querySelector('.dbm');if(!row||!bt)return;
+ var eR=e.getBoundingClientRect(),k=eR.width/(e.offsetWidth||eR.width)||1;
+ var rel=function(r){return{l:(r.left-eR.left)/k+e.scrollLeft,t:(r.top-eR.top)/k+e.scrollTop,w:r.width/k,h:r.height/k}};
+ var rw=rel(row.getBoundingClientRect()),n=DLS.gl.length,sw=rw.w/n,f=rel(bt.getBoundingClientRect());
+ var s={l:rw.l+gi*sw+4,t:rw.t,w:sw-8,h:rw.h};
+ /* fliegende Kopie der Kachel: Position und Groesse werden animiert, das Symbol waechst mit (keine Verzerrung) */
+ var fly=bt.cloneNode(true);fly.classList.add('v160fly');e.appendChild(fly);bt.style.visibility='hidden';
+ var px=function(o){return{left:o.l+'px',top:o.t+'px',width:o.w+'px',height:o.h+'px'}};
+ var an=fly.animate([Object.assign(px(s),{borderRadius:'14px'}),Object.assign(px(f),{borderRadius:'22px'})],{duration:640,delay:140,easing:'cubic-bezier(.34,1.18,.52,1)',fill:'both'});
+ var done=function(){if(fly.parentNode)fly.parentNode.removeChild(fly);bt.style.visibility=''};an.onfinish=done;an.oncancel=done;
+ if(gap)gap.animate([{flexGrow:1},{flexGrow:0}],{duration:460,delay:240,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
+ if(line){var lr=rel(line.getBoundingClientRect()),dy=(rw.t+rw.h+10)-lr.t;
+  line.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:620,delay:300,easing:'cubic-bezier(.34,1.12,.52,1)',fill:'both'})}
+ e.querySelectorAll('.v160big>b,.v160big>.dirl,.v160rot,.dex').forEach(function(x,i){x.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:360,delay:560+i*60,easing:'ease-out',fill:'both'})});
+}
+}catch(e){console.warn('v160',e)}})();
 </script>
 <!-- ===== Ende Block 10 ===== -->
 <!-- ===== Platz fuer Block 11 (v161): nur hier dran arbeiten ===== -->
