@@ -22,7 +22,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm9` | Wer würde eher? | wr… | 2062 | `wrstart` 2616 · `wrnext` 2617, 6823, 6838 |
 | `#gm10` | Kartensaufen | ks… | 2066 | `ksstart` 2632 · `ksnext` 2633 |
 | `#gm13` | Schätzfragen (online/1 Handy) | sq…, h… | 2126 | `sqHostGo` 3031 · `sqJoinGo` 3034 · `sqLcGo` 3005 · `hStart` 3077 · `hNext` 3090 |
-| `#gm14` | Busfahren (online) | bp… | 2138 | `bpHostGo` 3166 · `bpJoinGo` 3169 · `bpStartO` 3215 · `bpBusDraw` 3353, 6563 |
+| `#gm14` | Busfahren (online) | bp… | 2138 | `bpHostGo` 3166 · `bpJoinGo` 3169 · `bpStartO` 3215 · `bpBusDraw` 3353, 6563, 7702 |
 | `#gm15` | Duell (16 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4036, 6278 · `dlEnd` 4044 · `dlAfterGame` 4124 · `dlFsCount` 4052, 7447 · `dlResV` 1871, 6444 · `dlT` 4069 |
 | `#gm16` | Würfelfieber | wf… | 2017 | `wfStart` 4883 · `wfRoll` 4908 |
 | `#gm17` | Kartenchaos (online) | kc… | 2025 | `kcHostGo` 4951 · `kcJoinGo` 4953 · `kcStartO` 4992 · `kcNext` 4990 · `kcTake` 4988 |
@@ -152,16 +152,16 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v165js` | 7562 | v165js (Block 15): Old Nick + Ass ziehen |
 | `v166` | 7592 | v166 CSS (Block 16, 09.12.): Busfahren-Ablauf – Symbol-Legende, Pyramide gleitet rein, Gluecksrad bei Gleichstand, Schluecke-Zahl mittig |
 | `v166js` | 7618 | v166js (Block 16, 09.12.): Busfahren-Ablauf |
-| `v167` | 7674 | v167 CSS (Block 17) |
-| `v167js` | 7676 | v167js (Block 17) |
-| `v168` | 7680 | v168 CSS (Block 18) |
-| `v168js` | 7682 | v168js (Block 18) |
-| `v169` | 7686 | v169 CSS (Block 19) |
-| `v169js` | 7688 | v169js (Block 19) |
-| `v170` | 7692 | v170 CSS (Block 20) |
-| `v170js` | 7694 | v170js (Block 20) |
-| `v171` | 7698 | v171 CSS (Block 21) |
-| `v171js` | 7700 | v171js (Block 21) |
+| `v167` | 7674 | v167 CSS (Block 17): Busfahren-Stufen aufgeräumt |
+| `v167js` | 7693 | v167js (Block 17): Busfahren-Stufen aufgeräumt Nur noch die Frage zwischen Karten und Buttons, neue Button-Farben, Stufe 3 mit Pfeilen, nach richtiger Ant |
+| `v168` | 7731 | v168 CSS (Block 18) |
+| `v168js` | 7733 | v168js (Block 18) |
+| `v169` | 7737 | v169 CSS (Block 19) |
+| `v169js` | 7739 | v169js (Block 19) |
+| `v170` | 7743 | v170 CSS (Block 20) |
+| `v170js` | 7745 | v170js (Block 20) |
+| `v171` | 7749 | v171 CSS (Block 21) |
+| `v171js` | 7751 | v171js (Block 21) |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
