@@ -158,10 +158,9 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v168js` | 7103 | v168js (Block 18) |
 | `v169` | 7107 | v169 CSS (Block 19) |
 | `v169js` | 7109 | v169js (Block 19) |
-| `v170` | 7113 | v170 CSS (Block 20) |
-| `v170js` | 7115 | v170js (Block 20) |
-| `v171` | 7119 | v171 CSS (Block 21) |
-| `v171js` | 7121 | v171js (Block 21) |
+| `v170` | 7113 | v170 CSS (Block 20): Emoji-Raten online – Hinweise unter den Emojis, kurzer Chat, Tastatur |
+| `v170js` | 7131 | v170js (Block 20): Emoji-Raten online - Text „Raum erstellen“ (Emoji-Raten + Sekunden schätzen) - Hinweise: erst 10 s nachdenken, dann alle 3 s ein Hinwei |
+| `v171` | 7195 | v171 CSS (Block 21) |
+| `v171js` | 7197 | v171js (Block 21) |
 
-## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `xL()` 4870 (21×) · `c()` 5451 (20×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
+_(Code-Karte fehlt – `graphify update analyse`)_

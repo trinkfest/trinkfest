@@ -154,10 +154,10 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *(Zungenbrecher: passt so)*
 
 ## Block 20 – Emoji raten (4 Punkte, online)
-- [ ] Spielbild: Rand sauber, die zwei Neon-Streifen weg
-- [ ] „Raum erstellen“ statt „Online-Raum erstellen“ – **bei Emoji raten und Sekunden schätzen** (falls gemeinsamer Text: hier ändern)
-- [ ] Beim Eintippen bleiben die Emojis oben sichtbar
-- [ ] Hinweise: wenn nicht erraten, alle 3 s ein Hinweis (erst allgemein, dann genauer), 3 Stück, danach noch 5 s; Hinweise unter den Emojis; im Chat nur die letzten Rateversuche, damit nichts scrollt
+- [x] Spielbild: Rand sauber, die zwei Neon-Streifen weg
+- [x] „Raum erstellen“ statt „Online-Raum erstellen“ – **bei Emoji raten und Sekunden schätzen** (falls gemeinsamer Text: hier ändern)
+- [x] Beim Eintippen bleiben die Emojis oben sichtbar
+- [x] Hinweise: wenn nicht erraten, alle 3 s ein Hinweis (erst allgemein, dann genauer), 3 Stück, danach noch 5 s; Hinweise unter den Emojis; im Chat nur die letzten Rateversuche, damit nichts scrollt
 
 *Grenzen:* gemeinsamen Online-Raum-Code nicht umbauen.
 
