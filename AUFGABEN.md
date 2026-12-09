@@ -68,17 +68,17 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 
 ## Block 13 – Zeitgefühl, Drei gewinnt, Armdrücken (7 Punkte)
 **Zeitgefühl**
-- [ ] Countdown 3-2-1 im roten Stil wie die „Jetzt“-Anzeige, „Jetzt“ weg, danach direkt Spielansicht (eigener Countdown, unabhängig vom weißen aus Block 9)
+- [x] Countdown 3-2-1 im roten Stil wie die „Jetzt“-Anzeige, „Jetzt“ weg, danach direkt Spielansicht (eigener Countdown, unabhängig vom weißen aus Block 9)
 
 **Drei gewinnt**
-- [ ] Erklärung: Überschrift „Drei gewinnt“ weg, Text beginnt mit „Drei in einer Reihe gewinnt“
-- [ ] Im Spiel nur noch die Namen oben/unten, alles andere weg; wer dran ist, Name etwas größer
-- [ ] Dreh-Knopf: nur das Spielfeld dreht sich, Namen bleiben
+- [x] Erklärung: Überschrift „Drei gewinnt“ weg, Text beginnt mit „Drei in einer Reihe gewinnt“
+- [x] Im Spiel nur noch die Namen oben/unten, alles andere weg; wer dran ist, Name etwas größer
+- [x] Dreh-Knopf: nur das Spielfeld dreht sich, Namen bleiben
 
 **Armdrücken**
-- [ ] Countdown ab 5 statt 3 (2 s länger nach „Bereit“) – nur die Länge, Farbe/Stil macht Block 9
-- [ ] Erklärung nur „Duelliert euch im Armdrücken“
-- [ ] (Tag „in echt“ bleibt, wie er ist)
+- [x] Countdown ab 5 statt 3 (2 s länger nach „Bereit“) – nur die Länge, Farbe/Stil macht Block 9
+- [x] Erklärung nur „Duelliert euch im Armdrücken“
+- [x] (Tag „in echt“ bleibt, wie er ist)
 
 ## Block 14 – Flaggen, Hauptstädte, Wo liegt das (7 Punkte, Layout)
 **Flaggen raten**

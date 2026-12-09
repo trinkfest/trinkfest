@@ -7068,9 +7068,56 @@ if(typeof LANG!='undefined'&&LANG=='en'&&typeof hmList=='function')hmList()}catc
 </script>
 <!-- ===== Ende Block 12 ===== -->
 <!-- ===== Platz fuer Block 13 (v163): nur hier dran arbeiten ===== -->
-<style id="v163">/* v163 CSS (Block 13) */
+<style id="v163">/* v163 CSS (Block 13): Zeitgefuehl roter Countdown, Drei gewinnt aufgeraeumt + Dreh-Knopf */
+#gm15 .dxfs.d13cd{background:radial-gradient(circle at 50% 50%,#b3261e,#2a0a0a)}
+#gm15 .dxfs.d13cd .dxfn{font:900 140px/1 var(--fn);color:#ffd54a;text-shadow:0 5px 0 #b3261e,0 0 40px #ff8a1f;-webkit-text-stroke:0;animation:d13pop .5s cubic-bezier(.2,1.7,.4,1) both}
+#gm15 .dxfs.d13cd .dxfn b{font:inherit}
+@keyframes d13pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+#gm15 .d13four .dmg>b{display:none}
+#gm15 .dxfour .d4t,#gm15 .dxfour .dnt .d4yt{display:none}
+#gm15 .dxfour .dside .dsn{font-size:13px}
+#gm15 .dxfour .dside.turn .dsn{font-size:18px}
+#gm15 .dxfour #dxD4{transition:transform .5s cubic-bezier(.4,0,.2,1)}
+#gm15 .dxfour #dxD4.d13flip{transform:rotate(180deg)}
+#gm15 .dxfour .d13rot{position:absolute;left:10px;bottom:4px;z-index:3;width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:900 17px/1 var(--fn);display:grid;place-items:center;pointer-events:auto}
+#gm15 .dxfour .d13rot:active{transform:scale(.9)}
 </style>
-<script id="v163js">/* v163js (Block 13) */
+<script id="v163js">/* v163js (Block 13): Zeitgefuehl, Drei gewinnt, Armdruecken */
+(function(){try{
+/* Hilfe: dlReady fuer genau einen Aufruf mit zusaetzlichen Optionen versehen (dlReady wird im Spielstart synchron aufgerufen) */
+function d13Ready(fn,extra){return function(c){var R=window.dlReady;window.dlReady=function(c2,cb,o){window.dlReady=R;return R.call(this,c2,cb,Object.assign({},o||{},extra))};
+ try{return fn.apply(this,arguments)}finally{window.dlReady=R}}}
+
+/* (1) Zeitgefuehl: eigener Countdown 3-2-1 im roten Stil, kein „Jetzt“, danach direkt das Spiel */
+function d13Count(c,cb){var ov=document.createElement('div');ov.className='dxfs d13cd';c.dar.appendChild(ov);dlOnEnd(function(){ov.remove()});var k=3;
+ var tick=function(){if(k>0){ov.innerHTML='<div class="dxfn rt"><b>'+k+'</b></div><div class="dxfn"><b>'+k+'</b></div>';try{tfVoiceN(k)}catch(e){}dlBuzz(k==1?40:15);k--;dlLater(tick,900)}
+  else{ov.remove();try{tfVoiceN(0)}catch(e){}cb()}};tick()}
+var F=window.dlFsCount;window.dlFsCount=function dlFsCount(c,cb,o){if(o&&o.d13red)return d13Count(c,cb);return F.apply(this,arguments)};
+DLRUN.stop=d13Ready(DLRUN.stop,{d13red:1});
+
+/* (2) Armdruecken: Countdown ab 5, Erklaerung nur ein Satz */
+DLRUN.arm=d13Ready(DLRUN.arm,{n:5});
+var D={arm:['Duelliert euch im *Armdrücken*','Duel each other in *arm wrestling*']};
+DLM.forEach(function(g){var x=D[g.id];if(x){g.d=x[0];g.den=x[1]}});
+
+/* (3) Drei gewinnt: Erklaerung ohne Ueberschrift (Text beginnt mit „Drei in einer Reihe gewinnt“) */
+var G=window.dlGs;window.dlGs=function dlGs(){var r=G.apply(this,arguments);try{var g=dlG(DLS.gi),e=dlEl('gs');if(e)e.classList.toggle('d13four',!!g&&g.id=='four')}catch(x){}return r};
+
+/* (4) Drei gewinnt im Spiel: nur Namen (wer dran ist etwas groesser, per CSS), Dreh-Knopf dreht nur das Spielfeld */
+var f0=DLRUN.four;
+DLRUN.four=function(c){
+ /* vor den alten Tipp-Umleitungen: bei gedrehtem Feld die Spalte spiegeln */
+ c.dar.addEventListener('pointerdown',function(e){var t=e.target;if(!t.closest)return;
+  if(t.closest('.d13rot')){e.preventDefault();e.stopImmediatePropagation();var d=document.getElementById('dxD4');if(d){d.classList.toggle('d13flip');dlBuzz(10)}return}
+  var d4=document.getElementById('dxD4');if(!d4||!d4.classList.contains('d13flip')||t.closest('.d4h,.dlbk,button'))return;
+  var b=document.getElementById('d4b');if(!b)return;var r=b.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top-70||e.clientY>r.bottom+70)return;
+  var k=Math.max(0,Math.min(4,Math.floor((r.right-e.clientX)/(r.width/5))));var h=document.querySelectorAll('#d4f .d4h')[k];
+  e.preventDefault();e.stopImmediatePropagation();if(h)h.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:e.clientX,clientY:e.clientY}))},true);
+ var r=f0.apply(this,arguments);
+ [c.a,c.b].forEach(function(p){var s=dlP(c,p);if(s&&!s.querySelector('.d13rot'))s.insertAdjacentHTML('beforeend','<button class="d13rot pe" aria-label="'+dlT('Feld drehen','Rotate board')+'">⟲</button>')});
+ return r};
+}catch(e){console.error('v163',e)}})();
 </script>
 <!-- ===== Ende Block 13 ===== -->
 <!-- ===== Platz fuer Block 14 (v164): nur hier dran arbeiten ===== -->
