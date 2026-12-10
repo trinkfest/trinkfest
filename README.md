@@ -419,3 +419,8 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v172 – Block 23 (Einstellungen schicker)
 - Nur Optik: Profil-Karte mit Farbverlauf und Blasen, Premium in Gold mit Glanz, gelbe Schalter mit Plopp, Icons mit Glanz, Glas-Look, farbige Überschriften, Einblenden beim Öffnen, neue Fußzeile.
+
+### v173 – Block 24 (Pferderennen-Farben, Emoji-Cover, keine Gratis-Woche)
+- Pferderennen: Hintergrund Pink und Titel Neongrün wie auf dem Cover.
+- Emoji raten: Cover neu zugeschnitten, „RATEN“ ist unten nicht mehr abgeschnitten.
+- Keine 7 Tage gratis mehr: Werbung ab dem ersten Start, werbefrei per Einmalkauf 2,99 €.
