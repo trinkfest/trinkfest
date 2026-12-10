@@ -168,6 +168,8 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v173js` | 8234 | v173js (Block 24): keine Gratis-Woche mehr – Werbung ab dem ersten Start, werbefrei nur per Kauf (2,99 EUR). Siehe DAYS=0 in v137js. |
 | `v174` | 8237 | v174 CSS (Block 25, 10.12.): Duelle – Dreh-Knopf neben dem Fragezeichen, VS-Kachel einzeilig über Start, „Muss nicht“-Oval ohne zweites Oval, Prozent bei Lin |
 | `v174js` | 8255 | v174js (Block 25, 10.12.): Duelle – kurze Erklärungen (nur ein Satz), Dreh-Knopf neben dem „?“, VS-Kachel einzeilig, Flaggen/Hauptstädte: Lösung verkleinert |
+| `v175` | 8297 | v175 CSS (Block 26, 10.12.): Busfahren-Karten mit Regenbogen-Rand, Emoji-Raten mit LED-Lichterkette am Rand, Emoji-Cover ohne Zusatz-Zoom, Hinweise |
+| `v175js` | 8333 | v175js (Block 26, 10.12.): - Busfahren: Glücksrad bekommt die Namen aller Busfahrer-Kandidaten vom Host mit (bd.nm), falls ein Handy einen Namen nicht kennt |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)

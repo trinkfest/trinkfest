@@ -431,3 +431,8 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Rundenende: „Muss nicht“ bei einer Person, ein einziges Oval.
 - Air Hockey: Power-ups einzeln nach 10, 20, 30 s. Linie nachfahren: Zahl und % in einer Zeile.
 - Flaggen/Hauptstädte: Lösung berührt keine Kachel mehr. Wo liegt das / Flaggen: nach einem Durchlauf nie dasselbe direkt nochmal.
+
+### v175 – Block 26 (Busfahren + Emoji Raten)
+- Busfahren: alle Karten mit Regenbogen-Rand (läuft langsam rundherum). Glücksrad bekommt die Namen aller Kandidaten direkt vom Host mit; Namen liegen über allen Feldern.
+- Emoji Raten: LED-Lichterkette am Bildschirmrand. Cover ohne Zusatz-Zoom, Ausschnitt bis knapp an den alten Rahmen.
+- Emoji Raten Hinweise (online und an einem Handy): alle 10 s einer – 1. allgemein, 2. genauer (eigene Texte für alle 136 Rätsel, DE/EN), 3. Lücken mit Buchstaben (ohne Anzahl). Nach 40 s die Lösung.
