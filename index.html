@@ -8308,17 +8308,8 @@ window.v174FitA=function(c){fitA(c);setTimeout(function(){try{if(c.dar.isConnect
 #gm14 .bfc.mn::after{inset:-1.5px;padding:1.5px;border-radius:5.5px;animation:none}
 #gm14 .bfc.flp .fi .bfc::after{border-radius:9px}
 @keyframes v175r{to{--v175a:360deg}}
-/* Emoji-Raten: LED-Lichterkette am Bildschirmrand (Punkte, Regenbogen läuft rundherum) */
-#gm6 .v175led{position:absolute;inset:2px;border-radius:34px;pointer-events:none;z-index:40;overflow:hidden;padding:7px;
- -webkit-mask:radial-gradient(circle,#000 1.9px,rgba(0,0,0,.35) 2.6px,transparent 3.2px) 0 0/7px 7px round,linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
- -webkit-mask-composite:source-in,xor;mask:radial-gradient(circle,#000 1.9px,rgba(0,0,0,.35) 2.6px,transparent 3.2px) 0 0/7px 7px round,linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:intersect,exclude}
-#gm6 .v175led i{position:absolute;left:50%;top:50%;height:125%;aspect-ratio:1;transform:translate(-50%,-50%);
- background:conic-gradient(#ff2d55,#ff9500,#ffcc00,#34c759,#00c7ff,#5856d6,#af52de,#ff2d55,#ff9500,#ffcc00,#34c759,#00c7ff,#5856d6,#af52de,#ff2d55);
- animation:v175s 6s linear infinite;will-change:transform}
-#gm6 .v175led b{position:absolute;top:0;bottom:0;left:-21px;right:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 7px,transparent 7px 21px);mix-blend-mode:screen;animation:v175b 1.2s steps(3) infinite}
-@keyframes v175s{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes v175b{to{transform:translateX(21px)}}
-@media (prefers-reduced-motion:reduce){#gm14 .bfc::after,#gm6 .v175led i,#gm6 .v175led b{animation:none}}
+/* LED-Rand im Spiel entfernt (v176: lila LED nur um die Emoji-Kachel) */
+@media (prefers-reduced-motion:reduce){#gm14 .bfc::after{animation:none}}
 /* Emoji-Cover: ohne die 4,5-%-Vergrößerung aus v150 (Bild ist schon randlos zugeschnitten) */
 html .ht[onclick="hsGo(10)"] .hcv img{transform:none}
 /* Emoji-Raten Hinweise: alle bisherigen Hinweise untereinander, der neueste gelb */
@@ -8340,7 +8331,6 @@ var T=function(d,e){return LANG=='en'?e:d};
 var _bf=window.bpFinish;window.bpFinish=function bpFinish(){var r=_bf.apply(this,arguments);try{var H=BPH;if(H&&H.bd&&H.bd.c){var nm={};H.bd.c.forEach(function(id){var p=H.pl.find(function(x){return x.id==id});nm[id]=p?p.n:'?'});H.bd.nm=nm;bpBc()}}catch(e){console.warn('v175 bd',e)}return r};
 
 /* --- Emoji-Raten: LED-Rand --- */
-var led=document.createElement('div');led.className='v175led';led.setAttribute('aria-hidden','true');led.innerHTML='<i></i><b></b>';gm6.appendChild(led);
 
 /* --- Emoji-Raten: Hinweise je Lösung [DE allgemein, DE genauer, EN allgemein, EN genauer] --- */
 var V175H={
@@ -8514,4 +8504,18 @@ var _nx=window.enext;window.enext=function enext(){var r=_nx.apply(this,argument
 }catch(e){console.error('v175',e)}})();
 </script>
 <!-- ===== Ende Block 26 ===== -->
+<!-- ===== Block 27 (v176) ===== -->
+<style id="v176">/* v176 (Block 27, 10.12.): lila LED-Lichterkette nur um die Emoji-Raten-Kachel auf der Startseite (statt Rand im Spiel) */
+@property --v176a{syntax:'<angle>';inherits:false;initial-value:0deg}
+html .ht[onclick="hsGo(10)"]{box-shadow:0 0 10px 1px rgba(168,85,247,.9),0 0 22px 2px rgba(124,58,237,.5)!important}
+html .ht[onclick="hsGo(10)"] .hcv::after{box-shadow:inset 0 0 0 6px rgba(34,6,64,.88),inset 0 0 16px 3px rgba(168,85,247,.75)!important}
+html .ht[onclick="hsGo(10)"]::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:6px;z-index:3;pointer-events:none;
+ background:repeating-conic-gradient(from var(--v176a),#fbefff 0 5deg,#c084fc 5deg 12deg,#7c3aed 12deg 22deg,#4c1d95 22deg 30deg);
+ -webkit-mask:radial-gradient(circle,#000 1.7px,rgba(0,0,0,.4) 2.3px,transparent 2.9px) 0 0/6px 6px round,linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:source-in,xor;
+ mask:radial-gradient(circle,#000 1.7px,rgba(0,0,0,.4) 2.3px,transparent 2.9px) 0 0/6px 6px round,linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:intersect,exclude;
+ animation:v176r 4s linear infinite}
+@keyframes v176r{to{--v176a:360deg}}
+@media (prefers-reduced-motion:reduce){html .ht[onclick="hsGo(10)"]::after{animation:none}}
+</style>
+<!-- ===== Ende Block 27 ===== -->
 </body></html>

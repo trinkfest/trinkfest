@@ -436,3 +436,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Busfahren: alle Karten mit Regenbogen-Rand (läuft langsam rundherum). Glücksrad bekommt die Namen aller Kandidaten direkt vom Host mit; Namen liegen über allen Feldern.
 - Emoji Raten: LED-Lichterkette am Bildschirmrand. Cover ohne Zusatz-Zoom, Ausschnitt bis knapp an den alten Rahmen.
 - Emoji Raten Hinweise (online und an einem Handy): alle 10 s einer – 1. allgemein, 2. genauer (eigene Texte für alle 136 Rätsel, DE/EN), 3. Lücken mit Buchstaben (ohne Anzahl). Nach 40 s die Lösung.
+
+### v176 – Block 27 (Emoji Raten: lila LED um die Kachel)
+- Bunter LED-Rand im Emoji-Spiel wieder raus.
+- Stattdessen lila LED-Lichterkette (Punkte, Licht läuft rundherum) nur um die Emoji-Raten-Kachel auf der Startseite, mit violettem Leuchten.
