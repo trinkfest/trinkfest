@@ -439,4 +439,4 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v176 – Block 27 (Emoji Raten: lila LED um die Kachel)
 - Bunter LED-Rand im Emoji-Spiel wieder raus.
-- Stattdessen lila LED-Lichterkette (Punkte, Licht läuft rundherum) nur um die Emoji-Raten-Kachel auf der Startseite, mit violettem Leuchten.
+- Emoji-Raten-Kachel hat den normalen Neon-Rand wie alle Kacheln, nur in Violett (ohne Animation).
