@@ -4790,7 +4790,7 @@ DLRUN.where=function(c){
  function closeOv(){if(ov){ov.remove();ov=null}map=null}
  dlOnEnd(closeOv);
  const PHONE=`<svg viewBox="0 0 64 64" class="dsv dmph"><rect x="18" y="5" width="28" height="54" rx="6" fill="#222" stroke="#fff" stroke-width="3"/><rect x="22" y="11" width="20" height="38" rx="2" fill="#44b8ff"/><circle cx="32" cy="54" r="2" fill="#fff"/></svg>`;
- function next(){rnd++;let pool=WHP.map((_,i)=>i).filter(i=>!used.some(u=>whGrp(u)==whGrp(i)));if(!pool.length){used.length=0;pool=WHP.map((_,i)=>i)}const k=pool[Math.floor(Math.random()*pool.length)];used.push(k);const pl=WHP[k],nm=dlT(pl[0],pl[1]);
+ function next(){rnd++;let pool=WHP.map((_,i)=>i).filter(i=>!used.some(u=>whGrp(u)==whGrp(i)));if(!pool.length){const l=used[used.length-1];used.length=0;pool=WHP.map((_,i)=>i).filter(i=>l==null||whGrp(i)!=whGrp(l))}const k=pool[Math.floor(Math.random()*pool.length)];used.push(k);const pl=WHP[k],nm=dlT(pl[0],pl[1]);
   const first=rnd%2?a:b,second=first==a?b:a;
   const card=`<div class="dtg">${dlIco('where','sm')}<b class="dwn">${skEsc(nm)}</b><small>${kind(pl[2])}</small></div>`;
   dlMidSet(c,`<div class="r180 dqx">${card}</div><div class="dqs">${score()}</div><div class="dqx">${card}</div>`);
@@ -6450,7 +6450,7 @@ window.dlRs=function(){const a=DLS.a,b=DLS.b,lc=DLS.rr.lc,last=DLS.rnd>=DLS.R;
  const head=dlCd()?dlT('STRAFPUNKTE','PENALTY POINTS'):dlT('JETZT TRINKEN','DRINK NOW');
  dlEl('rs').innerHTML=`<div class="drn">${dlT('RUNDE','ROUND')} ${DLS.rnd} / ${DLS.R}</div><div class="dpb"><i style="width:${DLS.rnd/DLS.R*100}%"></i></div>${dlBoxes(false)}<div class="dmg">${DLTROPHY}<b>${dlNm(DLS.rr.rw)}</b></div><p class="dmd">${dlT('gewinnt die Runde','wins the round')} ${DLS.res.filter(x=>x==DLS.rr.rw).length}:${DLS.res.filter(x=>x!=DLS.rr.rw).length}</p><div class="rsx${L.length>4?' many':''}">`
   +(bad.length?`<div class="rsg bad">🍺 ${head}</div>`+bad.map(x=>`<div class="rbd"><span>${dlNm(x.i)}<small>${skEsc(x.s)}</small></span><em>${dlDrink(x.n)}</em></div>`).join(''):`<div class="rsg ok">${dlT('Niemand muss trinken 🎉','Nobody drinks 🎉')}</div>`)
-  +(ok.length&&bad.length?`<div class="rsg ok">✓ ${dlT('MÜSSEN NICHT','OFF THE HOOK')}</div><div class="rok">${ok.map(x=>`<span>${dlNm(x.i)}</span>`).join('')}</div>`:'')
+  +(ok.length&&bad.length?`<div class="rsg ok">✓ ${dlT(ok.length==1?'MUSS NICHT':'MÜSSEN NICHT','OFF THE HOOK')}</div><div class="rok">${ok.map(x=>`<span>${dlNm(x.i)}</span>`).join('')}</div>`:'')
   +`</div><button class="bt" onclick="${last?"dlV('en')":'dlNext()'}">${last?dlT('Zum Endstand','To the final result'):dlT('Erledigt, nächste Runde','Done, next round')}</button>`;try{dlFitV('rs')}catch(x){}};
 /* (4) Wetten: klarer, dass man auf einen Spieler setzt */
 var _tp=window.dlTp;window.dlTp=function(){var r=_tp.apply(this,arguments);try{var e=dlEl('tp'),h=e.querySelector('h3');if(h)h.textContent=dlT('Setzt auf den Sieger!','Bet on the winner!');e.querySelectorAll('.dxh>span').forEach(function(s){s.textContent=dlT('setzt auf …','bets on …')})}catch(x){}return r};
@@ -7311,7 +7311,7 @@ DLRUN.hockey=function(c){
  const pu=(()=>{const ty=['s','f','g'];for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ty[i],ty[j]]=[ty[j],ty[i]]}
   const an=Math.random()*Math.PI*2,rd=.23,ym=LA-LB;
   return ty.map((k,i)=>{const w=an+i*Math.PI*2/3,d=rd*dlRand(.9,1.1);let x=.5+Math.cos(w)*d,y=H/2+Math.sin(w)*d;
-   x=Math.min(.88,Math.max(.12,x));/* nicht auf die Zeitanzeige rechts an der Mittellinie */if(x>.6&&Math.abs(y-H/2)<.15)y=H/2+(y<H/2?-.15:.15);y=Math.min(LA-Math.min(UR+.02,ym*.2),Math.max(LB+Math.min(UR+.02,ym*.2),y));return{k,x,y,on:true,ph:Math.random()*6}})})();
+   x=Math.min(.88,Math.max(.12,x));/* nicht auf die Zeitanzeige rechts an der Mittellinie */if(x>.6&&Math.abs(y-H/2)<.15)y=H/2+(y<H/2?-.15:.15);y=Math.min(LA-Math.min(UR+.02,ym*.2),Math.max(LB+Math.min(UR+.02,ym*.2),y));return{k,x,y,on:false,at:10*(i+1),ph:Math.random()*6}})})();
  const pend={[a]:[],[b]:[]},gw={[a]:GW,[b]:GW},gwT={[a]:0,[b]:0};let act=null,last=null,pops=[],trail=[];
  const opp=p=>p==a?b:a;
  function endAct(){act=null;PR=PR0;MAXV=MAXV0;trail=[]}
@@ -7389,6 +7389,7 @@ DLRUN.hockey=function(c){
  dlLoop(dt=>{
   if(!(dt>0)){draw();return}
   t+=dt;
+  /* v174: Power-ups einzeln nach 10, 20, 30 s; das vorige verschwindet */pu.forEach(u=>{if(!u.sp&&t>=u.at){u.sp=1;pu.forEach(v=>{v.on=false});u.on=true;dlBuzz(12)}});
   [a,b].forEach(p=>{if(gwT[p]>0&&freeze<=0)gwT[p]=Math.max(0,gwT[p]-dt);const tg=gwT[p]>0?GW*GWX:GW;gw[p]+=(tg-gw[p])*Math.min(1,dt*6)});
   pops=pops.filter(o=>(o.t-=dt)>0);
   if(act&&act.k.includes('f')){trail.push([P.x,P.y]);if(trail.length>12)trail.shift()}
@@ -7519,13 +7520,13 @@ function dlQuiz164(c,kind){
  const side=()=>ph=='ask'?`<div class="dqv"><div class="dqvi"><button class="pe" data-q="skip">${dlT('Keine Ahnung','No idea')}</button><button class="pe" data-q="same">${dlT('Gleichzeitig','Same time')}</button></div></div>`:'';
  /* lange Ländernamen (Hauptstädte): Schrift so weit verkleinern, dass kein Wort übersteht und höchstens ca. 2 Zeilen */
  function fitCap(){if(kind!='cap')return;c.mid.querySelectorAll('.v164q .dqc b').forEach(e=>{let f=30;e.style.fontSize=f+'px';while(f>14&&(e.scrollWidth>e.clientWidth+1||e.offsetHeight>68)){f--;e.style.fontSize=f+'px'}})}
- function render(){dlMidSet(c,`${half(b,1)}<div class="dqs v164s">${strip()}</div>${half(a,0)}${side()}`);fitCap();sides()}
+ function render(){dlMidSet(c,`${half(b,1)}<div class="dqs v164s">${strip()}</div>${half(a,0)}${side()}`);fitCap();sides();try{v174FitA(c)}catch(e){}}
  function sides(){[a,b].forEach(p=>{const h=dlP(c,p);
   if(ph=='ready')h.innerHTML=rd[p]?`<button class="drb ok pe dxrdy is" disabled style="--k:${c.col(p)}">✓ ${dlT('Bereit','Ready')}</button>`:`<button class="drb ok pe dxrdy" data-q="rdy" data-p="${p}" style="--k:${c.col(p)}">${dlT('Bereit','Ready')}</button>`;
   else if(ph=='ask')h.innerHTML=`<button class="drb ok pe" data-q="know" data-p="${p}">${dlT('Ich wusste es','I knew it')}</button>`;
   else if(ph=='claim')h.innerHTML=p==who?`<div class="dnt"><small>${dlT('Hattest du recht?','Were you right?')}</small></div><div class="dqj"><button class="pe yes" data-q="yes" data-p="${p}">✓ ${dlT('Richtig','Right')}</button><button class="pe no" data-q="no" data-p="${p}">✗ ${dlT('Falsch','Wrong')}</button></div>`:`<div class="dnt"><small>${skEsc(c.name(who))} ${dlT('prüft die Lösung …','is checking …')}</small></div>`;
   else h.innerHTML=''})}
- function next(){let pool=CTY.map((_,i)=>i).filter(i=>!used.includes(i));if(!pool.length){used=[];pool=CTY.map((_,i)=>i)}const k=pool[Math.floor(Math.random()*pool.length)];used.push(k);cur=CTY[k];ph='ready';who=null;res=null;rd={};render()}
+ function next(){let pool=CTY.map((_,i)=>i).filter(i=>!used.includes(i));if(!pool.length){const l=used[used.length-1];used=[];pool=CTY.map((_,i)=>i).filter(i=>i!==l)}const k=pool[Math.floor(Math.random()*pool.length)];used.push(k);cur=CTY[k];ph='ready';who=null;res=null;rd={};render()}
  /* Beide tippen „Bereit“, dann kurzer Countdown, erst danach erscheint Flagge bzw. Land */
  function startCd(){ph='cd';cd=3;const v=used.length<=1;const t=()=>{if(ph!='cd')return;if(cd>0){render();if(v)try{tfVoiceN(cd)}catch(e){}dlBuzz(cd==1?30:12);cd--;dlLater(t,750)}else{ph='ask';if(v)try{tfVoiceN(0)}catch(e){}dlBuzz(25);render()}};t()}
  function settle(ok){if(ph!='claim')return;const to=ok?who:(who==a?b:a);sc[to]++;res={ok,to};ph='res';dlBuzz(ok?20:[30,30,30]);render();
@@ -8232,4 +8233,64 @@ if(window.visualViewport){visualViewport.addEventListener('scroll',em20Pin);visu
 </style>
 <script id="v173js">/* v173js (Block 24): keine Gratis-Woche mehr – Werbung ab dem ersten Start, werbefrei nur per Kauf (2,99 EUR). Siehe DAYS=0 in v137js. */</script>
 <!-- ===== Ende Block 24 ===== -->
+<!-- ===== Block 25 (v174) ===== -->
+<style id="v174">/* v174 CSS (Block 25, 10.12.): Duelle – Dreh-Knopf neben dem Fragezeichen, VS-Kachel einzeilig über Start,
+   „Muss nicht“-Oval ohne zweites Oval, Prozent bei Linie nachfahren in einer Zeile */
+#gm15 #d-gs .v160rot{display:none}
+#gm15 .foam .v174rot{display:none;position:absolute;z-index:7;place-items:center;font-style:normal;cursor:pointer;margin:0}
+#gm15[data-v=gs] .foam .v174rot{display:grid}
+#gm15 .foam .v174rot::before{content:"";width:52%;height:52%;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 3.5V8h-4.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.6-5.9'/%3E%3Cpath d='M20 3.5V8h-4.5'/%3E%3C/svg%3E") center/contain no-repeat}
+#gm15 .foam .v174rot:active{transform:scale(.92)}
+#gm15 #d-gs .dbm{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;margin:auto 0 22px;flex:none}
+#gm15 #d-gs .dbm .dnc{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#gm15 #d-gs>.bt{margin-top:0}
+#gm15 .rsx .rok span .dnc{padding:0;border:0;background:none;border-radius:0}
+#gm15 .trw,#gm15 .trl{white-space:nowrap}
+/* Flaggen/Hauptstädte: kompakte Lösung, wenn es eng wird (Klasse per JS) */
+#gm15 #dlMid.v174t>.v164q{gap:0}
+#gm15 #dlMid.v174t .dqa{min-height:0;padding:2px 12px}
+#gm15 #dlMid.v174t .dqrow{min-height:0}
+#gm15 #dlMid.v174t .v164s{height:22px;min-height:22px}
+</style>
+<script id="v174js">/* v174js (Block 25, 10.12.): Duelle – kurze Erklärungen (nur ein Satz), Dreh-Knopf neben dem „?“,
+   VS-Kachel einzeilig, Flaggen/Hauptstädte: Lösung verkleinert sich, bis sie keine Kachel berührt.
+   Air Hockey: Power-ups einzeln nach 10/20/30 s (Ersetzung in v161js). Wo liegt / Flaggen: nach Durchlauf nie dasselbe direkt nochmal. */
+(function(){try{
+/* (1) Erklärungen: nur noch der Hauptsatz */
+var D={
+ react:['Tippe nur, wenn das Bild bei den *Münzen* stehen bleibt!','Tap only when the picture stops on the *coins*!'],
+ hockey:['Schießt den Puck ins *gegnerische Tor*!','Shoot the puck into the *other goal*!'],
+ tug:['Tippt so *schnell* ihr könnt!','Tap as *fast* as you can!'],
+ simon:['Merkt euch die *Farbfolge* und tippt sie nach!','Memorize the *color sequence* and tap it back!'],
+ trace:['Zeichne die Form *aus dem Gedächtnis*!','Draw the shape *from memory*!'],
+ cap:['Kennt ihr die *Hauptstadt*?','Do you know the *capital*?'],
+ where:['Tippt auf der *Weltkarte*, wo der Ort liegt!','Tap on the *world map* where the place is!']};
+DLM.forEach(function(g){var x=D[g.id];if(x){g.d=x[0];g.den=x[1]}});
+
+/* (2) Dreh-Knopf oben in der Kopfzeile links neben dem Fragezeichen (nur bei der Erklärung sichtbar) */
+function rotBtn(){var q=document.querySelector('#gm15 .foam .qm');if(!q)return;var b=document.getElementById('v174rot');
+ if(!b){b=document.createElement('i');b.id='v174rot';b.className='sr v174rot';b.setAttribute('role','button');b.tabIndex=0;
+  b.addEventListener('click',function(){if(window.v160Rot)v160Rot()});q.parentNode.insertBefore(b,q)}
+ b.setAttribute('aria-label',dlT('Erklärung drehen','Rotate explanation'));
+ b.style.top=q.offsetTop+'px';b.style.left=(q.offsetLeft-q.offsetWidth-6)+'px';b.style.width=q.offsetWidth+'px';b.style.height=q.offsetHeight+'px'}
+
+/* (3) VS-Kachel: immer eine Zeile, Namen werden kleiner statt umzubrechen */
+function fitLine(){var e=dlEl('gs'),m=e&&e.querySelector('.dbm');if(!m)return;var N=m.querySelectorAll('.dnc');
+ N.forEach(function(x){x.style.fontSize=''});var f=parseFloat(getComputedStyle(N[0]||m).fontSize)||22;
+ var wide=function(){return m.scrollWidth>m.clientWidth+1||[].some.call(N,function(x){return x.scrollWidth>x.clientWidth+1})};
+ while(f>14&&wide()){f--;N.forEach(function(x){x.style.fontSize=f+'px'})}}
+var _gs=window.dlGs;window.dlGs=function dlGs(){var r=_gs.apply(this,arguments);try{rotBtn();fitLine()}catch(x){}return r};
+
+/* (4) Flaggen + Hauptstädte: Lösung so weit verkleinern, dass sie mit Abstand neben allen Kacheln steht (Aufruf in v164js render) */
+function fitA(c){var A=[].slice.call(c.dar.querySelectorAll('.dqa')).filter(function(a){return a.style.visibility!='hidden'});if(!A.length)return;
+ var O=[].slice.call(c.dar.querySelectorAll('button,.dqp,.dqf,.dqc,.dnt,.dqw,.dqr,.dqn'));
+ var k=(c.dar.getBoundingClientRect().width/(c.dar.offsetWidth||1))||1,G=8*k;
+ var hit=function(a){var r=a.getBoundingClientRect();return O.some(function(e){if(e.contains(a)||a.contains(e)||!e.offsetParent)return false;var q=e.getBoundingClientRect();if(!q.width||!q.height)return false;
+  return !(r.right<=q.left||q.right<=r.left||r.bottom<=q.top-G||q.bottom<=r.top-G)})};
+ var mid=c.mid||c.dar.querySelector('#dlMid');A.forEach(function(a){a.style.fontSize=''});if(mid){mid.classList.remove('v174t');if(A.some(hit))mid.classList.add('v174t')}
+ A.forEach(function(a){var f=parseFloat(getComputedStyle(a).fontSize)||19;while(f>13&&hit(a)&&a.offsetHeight>f*1.7+8){f--;a.style.fontSize=f+'px'}})}
+window.v174FitA=function(c){fitA(c);setTimeout(function(){try{if(c.dar.isConnected)fitA(c)}catch(x){}},450)};
+}catch(e){console.error('v174',e)}})();
+</script>
+<!-- ===== Ende Block 25 ===== -->
 </body></html>

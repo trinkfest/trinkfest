@@ -12,24 +12,24 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | Panel | Spiel | Präfix | Zeile Panel | Einstieg (Funktion Zeile) |
 |---|---|---|---|---|
 | `#gm` | Circle (Kingscup) | Kartenregeln R (Zeile 2356), flip, again | 1993 | `flip` 3513 · `again` 3519 |
-| `#gm2` | Pferderennen | r… | 1998 | `rstart` 3533, 6693, 6752, 7938 · `rdraw` 3538, 6699, 7936 · `rpay` 3529 |
-| `#gm3` | Old Nick | b… | 2003 | `bstart` 3559, 7582 · `bok` 3580, 6501 · `bend` 3583, 7586 |
-| `#gm4` | Ass ziehen | a… | 2008 | `astart` 2385, 7597 · `adraw` 2386, 6503 · `aok` 2390 |
+| `#gm2` | Pferderennen | r… | 1998 | `rstart` 3533, 6693, 6752, 7939 · `rdraw` 3538, 6699, 7937 · `rpay` 3529 |
+| `#gm3` | Old Nick | b… | 2003 | `bstart` 3559, 7583 · `bok` 3580, 6501 · `bend` 3583, 7587 |
+| `#gm4` | Ass ziehen | a… | 2008 | `astart` 2385, 7598 · `adraw` 2386, 6503 · `aok` 2390 |
 | `#gm5` | Zungenbrecher | z… | 2013 | `zstart` 2401, 6869 · `zgood` 2402 · `zbad` 2403 |
 | `#gm6` | Emoji-Raten (online) | em…, e… | 2034 | `estart` 2417 · `eflip` 2416 · `emHostGo` 2438 · `emJoinGo` 2440 |
 | `#gm7` | Sekundenschätzen | s…, sk… | 2048 | `sstart` 2534, 6029 |
-| `#gm8` | Tick Tac Boom | bx… | 2051 | `bxstart` 2566 · `bxnext` 2567, 7996 · `bxexp` 2595 · `bxend` 2602 |
-| `#gm9` | Wer würde eher? | wr… | 2062 | `wrstart` 2616 · `wrnext` 2617, 6837, 6852, 7988 |
+| `#gm8` | Tick Tac Boom | bx… | 2051 | `bxstart` 2566 · `bxnext` 2567, 7997 · `bxexp` 2595 · `bxend` 2602 |
+| `#gm9` | Wer würde eher? | wr… | 2062 | `wrstart` 2616 · `wrnext` 2617, 6837, 6852, 7989 |
 | `#gm10` | Kartensaufen | ks… | 2066 | `ksstart` 2632 · `ksnext` 2633 |
 | `#gm13` | Schätzfragen (online/1 Handy) | sq…, h… | 2126 | `sqHostGo` 3031 · `sqJoinGo` 3034 · `sqLcGo` 3005 · `hStart` 3077 · `hNext` 3090 |
-| `#gm14` | Busfahren (online) | bp… | 2138 | `bpHostGo` 3166 · `bpJoinGo` 3169 · `bpStartO` 3215 · `bpBusDraw` 3353, 6577, 7716 |
-| `#gm15` | Duell (16 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4036, 6292 · `dlEnd` 4044 · `dlAfterGame` 4124 · `dlFsCount` 4052, 7461 · `dlResV` 1871, 6458 · `dlT` 4069 |
+| `#gm14` | Busfahren (online) | bp… | 2138 | `bpHostGo` 3166 · `bpJoinGo` 3169 · `bpStartO` 3215 · `bpBusDraw` 3353, 6577, 7717 |
+| `#gm15` | Duell (16 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4036, 6292 · `dlEnd` 4044 · `dlAfterGame` 4124 · `dlFsCount` 4052, 7462 · `dlResV` 1871, 6458 · `dlT` 4069 |
 | `#gm16` | Würfelfieber | wf… | 2017 | `wfStart` 4883 · `wfRoll` 4908 |
 | `#gm17` | Kartenchaos (online) | kc… | 2025 | `kcHostGo` 4951 · `kcJoinGo` 4953 · `kcStartO` 4992 · `kcNext` 4990 · `kcTake` 4988 |
 | `#gm11` | Einstellungen |  | 2071 | `view11` 2644 · `hapToggle` 5319 · `sndToggle` 5424 · `pfSave` 3860 |
 | `#gm12` | Anmelden | au…, auth… | 2111 | `authEmail` 2672 · `authOAuth` 2668 · `auMode` 2666 |
 
-**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213, 7300 · `trace` 4326, 7424 · `simon` 4356 · `bomb` 4415, 6295 · `stop` 4434, 6308, 7462 · `circle` 4459, 6293 · `four` 4476, 6375, 7038, 7474 · `ttt` 4498 · `flag` 4681, 7542 · `cap` 4682, 7543 · `rps` 4690, 7432 · `arm` 4691, 6394, 7465 · `exen` 4695, 6436 · `where` 4785
+**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213, 7300 · `trace` 4326, 7425 · `simon` 4356 · `bomb` 4415, 6295 · `stop` 4434, 6308, 7463 · `circle` 4459, 6293 · `four` 4476, 6375, 7038, 7475 · `ttt` 4498 · `flag` 4681, 7543 · `cap` 4682, 7544 · `rps` 4690, 7433 · `arm` 4691, 6394, 7466 · `exen` 4695, 6436 · `where` 4785
 
 ## Globale Bausteine
 - **Startseite / Navigation:** `hub` 2322 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3080, 5505 · `openG` 3504 · `closeG` 3505 · `hSet` 2327 · `showHelp` 3386
@@ -142,30 +142,32 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v160js` | 7236 | v160js (Block 10, 09.12.): Duelle Optik – VS als Split-Screen, Erklaerung mit wandernder Kachel, Siegerbloecke mit Rahmen, Dreh-Knopf |
 | `v161` | 7294 | v161 CSS (Block 11) |
 | `v161js` | 7296 | v161js (Block 11): Air Hockey mit Power-ups. Ersetzt DLRUN.hockey (Original Zeile ~4213), Spiellogik sonst gleich. 3 Power-ups pro Spiel (je eins: kleiner Pu |
-| `v162` | 7404 | v162 CSS (Block 12, 09.12.): Linien nachfahren, Schere Stein Papier, Perfekter Kreis |
-| `v162js` | 7417 | v162js (Block 12, 09.12.) |
-| `v163` | 7437 | v163 CSS (Block 13): Zeitgefuehl roter Countdown, Drei gewinnt aufgeraeumt + Dreh-Knopf |
-| `v163js` | 7451 | v163js (Block 13): Zeitgefuehl, Drei gewinnt, Armdruecken |
-| `v164` | 7490 | v164 CSS (Block 14): Flaggen + Hauptstädte – jeder hat seinen Spielstand rechts neben der Flagge, Flagge nah an der Mitte, hochkant „Keine Ahnung“ + „Gleichz |
-| `v164js` | 7506 | v164js (Block 14) |
-| `v165` | 7554 | v165 CSS (Block 15): Old Nick + Ass ziehen |
-| `v165js` | 7576 | v165js (Block 15): Old Nick + Ass ziehen |
-| `v166` | 7606 | v166 CSS (Block 16, 09.12.): Busfahren-Ablauf – Symbol-Legende, Pyramide gleitet rein, Gluecksrad bei Gleichstand, Schluecke-Zahl mittig |
-| `v166js` | 7632 | v166js (Block 16, 09.12.): Busfahren-Ablauf |
-| `v167` | 7688 | v167 CSS (Block 17): Busfahren-Stufen aufgeräumt |
-| `v167js` | 7707 | v167js (Block 17): Busfahren-Stufen aufgeräumt Nur noch die Frage zwischen Karten und Buttons, neue Button-Farben, Stufe 3 mit Pfeilen, nach richtiger Ant |
-| `v168` | 7745 | v168 (Block 18, 09.12.): Pferderennen – Hinderniskarten mit Abstand + Farbwechsel-Rand, Karten leuchten bunt, Online-Modus |
-| `v168js` | 7784 | ===== v168 (Block 18, 09.12.): Pferderennen – Online-Modus (Raum erstellen/beitreten, jeder setzt am eigenen Handy, reihum aufdecken) ===== |
-| `v169` | 7967 | v169 CSS (Block 19, 09.12.): Wer würde eher, Boom, Circle, Schätzfragen |
-| `v169js` | 7977 | v169js (Block 19, 09.12.) |
-| `v170` | 8043 | v170 CSS (Block 20): Emoji-Raten online – Hinweise unter den Emojis, kurzer Chat, Tastatur |
-| `v170js` | 8061 | v170js (Block 20): Emoji-Raten online - Text „Raum erstellen“ (Emoji-Raten + Sekunden schätzen) - Hinweise: erst 10 s nachdenken, dann alle 3 s ein Hinwei |
-| `v171` | 8125 | v171 CSS (Block 21): Sekunden schaetzen – Lobby, Ergebnis |
-| `v171js` | 8144 | v171js (Block 21): Sekunden schaetzen – grosser Knopf zeigt „Start“ (gruen) bzw. „Stopp“ (rot) |
-| `v172` | 8151 | v172 (Block 23): Einstellungen – Profil-Karte mit Verlauf+Blasen, Premium in Gold mit Glanz, gelbe Schalter mit Plopp, Icons mit Glanz+Hüpfen, Glas-Look, farbig |
-| `v172js` | 8210 | v172js (Block 23): Einstellungen – Fußzeile, Einblenden beim Öffnen, Hüpfen/Wackeln/Wellen beim Antippen, Plopp der Schalter |
-| `v173` | 8227 | v173 (Block 24): Pferderennen in den Cover-Farben (Pink, Titel Neongrün) wie die anderen Spiele |
-| `v173js` | 8233 | v173js (Block 24): keine Gratis-Woche mehr – Werbung ab dem ersten Start, werbefrei nur per Kauf (2,99 EUR). Siehe DAYS=0 in v137js. |
+| `v162` | 7405 | v162 CSS (Block 12, 09.12.): Linien nachfahren, Schere Stein Papier, Perfekter Kreis |
+| `v162js` | 7418 | v162js (Block 12, 09.12.) |
+| `v163` | 7438 | v163 CSS (Block 13): Zeitgefuehl roter Countdown, Drei gewinnt aufgeraeumt + Dreh-Knopf |
+| `v163js` | 7452 | v163js (Block 13): Zeitgefuehl, Drei gewinnt, Armdruecken |
+| `v164` | 7491 | v164 CSS (Block 14): Flaggen + Hauptstädte – jeder hat seinen Spielstand rechts neben der Flagge, Flagge nah an der Mitte, hochkant „Keine Ahnung“ + „Gleichz |
+| `v164js` | 7507 | v164js (Block 14) |
+| `v165` | 7555 | v165 CSS (Block 15): Old Nick + Ass ziehen |
+| `v165js` | 7577 | v165js (Block 15): Old Nick + Ass ziehen |
+| `v166` | 7607 | v166 CSS (Block 16, 09.12.): Busfahren-Ablauf – Symbol-Legende, Pyramide gleitet rein, Gluecksrad bei Gleichstand, Schluecke-Zahl mittig |
+| `v166js` | 7633 | v166js (Block 16, 09.12.): Busfahren-Ablauf |
+| `v167` | 7689 | v167 CSS (Block 17): Busfahren-Stufen aufgeräumt |
+| `v167js` | 7708 | v167js (Block 17): Busfahren-Stufen aufgeräumt Nur noch die Frage zwischen Karten und Buttons, neue Button-Farben, Stufe 3 mit Pfeilen, nach richtiger Ant |
+| `v168` | 7746 | v168 (Block 18, 09.12.): Pferderennen – Hinderniskarten mit Abstand + Farbwechsel-Rand, Karten leuchten bunt, Online-Modus |
+| `v168js` | 7785 | ===== v168 (Block 18, 09.12.): Pferderennen – Online-Modus (Raum erstellen/beitreten, jeder setzt am eigenen Handy, reihum aufdecken) ===== |
+| `v169` | 7968 | v169 CSS (Block 19, 09.12.): Wer würde eher, Boom, Circle, Schätzfragen |
+| `v169js` | 7978 | v169js (Block 19, 09.12.) |
+| `v170` | 8044 | v170 CSS (Block 20): Emoji-Raten online – Hinweise unter den Emojis, kurzer Chat, Tastatur |
+| `v170js` | 8062 | v170js (Block 20): Emoji-Raten online - Text „Raum erstellen“ (Emoji-Raten + Sekunden schätzen) - Hinweise: erst 10 s nachdenken, dann alle 3 s ein Hinwei |
+| `v171` | 8126 | v171 CSS (Block 21): Sekunden schaetzen – Lobby, Ergebnis |
+| `v171js` | 8145 | v171js (Block 21): Sekunden schaetzen – grosser Knopf zeigt „Start“ (gruen) bzw. „Stopp“ (rot) |
+| `v172` | 8152 | v172 (Block 23): Einstellungen – Profil-Karte mit Verlauf+Blasen, Premium in Gold mit Glanz, gelbe Schalter mit Plopp, Icons mit Glanz+Hüpfen, Glas-Look, farbig |
+| `v172js` | 8211 | v172js (Block 23): Einstellungen – Fußzeile, Einblenden beim Öffnen, Hüpfen/Wackeln/Wellen beim Antippen, Plopp der Schalter |
+| `v173` | 8228 | v173 (Block 24): Pferderennen in den Cover-Farben (Pink, Titel Neongrün) wie die anderen Spiele |
+| `v173js` | 8234 | v173js (Block 24): keine Gratis-Woche mehr – Werbung ab dem ersten Start, werbefrei nur per Kauf (2,99 EUR). Siehe DAYS=0 in v137js. |
+| `v174` | 8237 | v174 CSS (Block 25, 10.12.): Duelle – Dreh-Knopf neben dem Fragezeichen, VS-Kachel einzeilig über Start, „Muss nicht“-Oval ohne zweites Oval, Prozent bei Lin |
+| `v174js` | 8255 | v174js (Block 25, 10.12.): Duelle – kurze Erklärungen (nur ein Satz), Dreh-Knopf neben dem „?“, VS-Kachel einzeilig, Flaggen/Hauptstädte: Lösung verkleinert |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)

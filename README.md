@@ -424,3 +424,10 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Pferderennen: Hintergrund Pink und Titel Neongrün wie auf dem Cover.
 - Emoji raten: Cover neu zugeschnitten, „RATEN“ ist unten nicht mehr abgeschnitten.
 - Keine 7 Tage gratis mehr: Werbung ab dem ersten Start, werbefrei per Einmalkauf 2,99 €.
+
+### v174 – Block 25 (Duelle: kurze Erklärungen, Dreh-Knopf, Flaggen, Air Hockey)
+- Erklärungen nur noch ein Satz (Münzen, Air Hockey, Tauziehen, Simon Says, Linie nachfahren, Hauptstädte, Wo liegt das).
+- Dreh-Knopf oben neben dem „?“; „Anna VS Ben“ immer einzeilig und gleich groß direkt über Start.
+- Rundenende: „Muss nicht“ bei einer Person, ein einziges Oval.
+- Air Hockey: Power-ups einzeln nach 10, 20, 30 s. Linie nachfahren: Zahl und % in einer Zeile.
+- Flaggen/Hauptstädte: Lösung berührt keine Kachel mehr. Wo liegt das / Flaggen: nach einem Durchlauf nie dasselbe direkt nochmal.
