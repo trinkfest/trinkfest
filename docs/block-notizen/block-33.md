@@ -1,0 +1,2 @@
+# Block 33 (v182) – Schätzfragen
+Nur eigener Block v182/v182js in index.html. Kategorien: Geographie, Natur, Allgemeinwissen (alt: Körper + Wissen & Technik), Sport, Geschichte, neu Drink-Fragen (39, DE/EN; 5 alte Alkohol-/Cola-Fragen mitgenommen). Gewählte Kategorien leuchten blau. Erklärtexte im Menü und in der Ein-Handy-Lobby ausgeblendet. Im Normal-Modus gibt es keine Drink-Fragen. Zahlen aus Allgemeinwissen, nicht jede einzeln nachgeprüft.

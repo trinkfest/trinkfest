@@ -21,7 +21,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm8` | Tick Tac Boom | bx… | 2051 | `bxstart` 2566 · `bxnext` 2567, 7997 · `bxexp` 2595 · `bxend` 2602 |
 | `#gm9` | Wer würde eher? | wr… | 2062 | `wrstart` 2616 · `wrnext` 2617, 6837, 6852, 7989 |
 | `#gm10` | Kartensaufen | ks… | 2066 | `ksstart` 2632 · `ksnext` 2633 |
-| `#gm13` | Schätzfragen (online/1 Handy) | sq…, h… | 2126 | `sqHostGo` 3031 · `sqJoinGo` 3034 · `sqLcGo` 3005 · `hStart` 3077 · `hNext` 3090 |
+| `#gm13` | Schätzfragen (online/1 Handy) | sq…, h… | 2126 | `sqHostGo` 3031 · `sqJoinGo` 3034 · `sqLcGo` 3005 · `hStart` 3077, 8583 · `hNext` 3090 |
 | `#gm14` | Busfahren (online) | bp… | 2138 | `bpHostGo` 3166 · `bpJoinGo` 3169 · `bpStartO` 3215 · `bpBusDraw` 3353, 6577, 7717 |
 | `#gm15` | Duell (16 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4036, 6292 · `dlEnd` 4044 · `dlAfterGame` 4124 · `dlFsCount` 4052, 7462 · `dlResV` 1871, 6458 · `dlT` 4069 |
 | `#gm16` | Würfelfieber | wf… | 2017 | `wfStart` 4883 · `wfRoll` 4908 |
@@ -181,22 +181,22 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v180js` | 8526 | – |
 | `v181` | 8529 | – |
 | `v181js` | 8530 | – |
-| `v182` | 8533 | – |
-| `v182js` | 8534 | – |
-| `v183` | 8537 | – |
-| `v183js` | 8538 | – |
-| `v184` | 8541 | – |
-| `v184js` | 8542 | – |
-| `v185` | 8545 | – |
-| `v185js` | 8546 | – |
-| `v186` | 8549 | – |
-| `v186js` | 8550 | – |
-| `v187` | 8553 | – |
-| `v187js` | 8554 | – |
-| `v188` | 8557 | – |
-| `v188js` | 8558 | – |
-| `v189` | 8561 | – |
-| `v189js` | 8562 | – |
+| `v182` | 8533 | v182 (Block 33): Schätzfragen - Kategorien blau, ohne Erklärtexte |
+| `v182js` | 8539 | v182js (Block 33): neue Kategorien + Drink-Fragen. Im Normal-Modus gibt es keine Drink-Fragen. |
+| `v183` | 8588 | – |
+| `v183js` | 8589 | – |
+| `v184` | 8592 | – |
+| `v184js` | 8593 | – |
+| `v185` | 8596 | – |
+| `v185js` | 8597 | – |
+| `v186` | 8600 | – |
+| `v186js` | 8601 | – |
+| `v187` | 8604 | – |
+| `v187js` | 8605 | – |
+| `v188` | 8608 | – |
+| `v188js` | 8609 | – |
+| `v189` | 8612 | – |
+| `v189js` | 8613 | – |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
