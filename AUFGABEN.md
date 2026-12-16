@@ -129,12 +129,12 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* gemeinsame Lobby von Block 31 nur benutzen, nicht ändern.
 
 ## Block 38 – Duelle: Menü, Namen, Trink-Duell (6 Punkte)
-- [ ] Menü mit mehr als 2 Spielern: die zwei Duellanten stehen allein oben; „Setze auf den Sieger“ weiter unten direkt über den Spielern, die tippen
-- [ ] VS-Kachel: Namen immer nebeneinander; zu lange Namen werden kleiner, bis sie passen
-- [ ] Vor dem Start-Drücken im Spiel: Namen voll ausgeschrieben, keine Abkürzungen
-- [ ] Trink-Duell kommt etwas seltener dran (Block 9 hatte es erhöht – jetzt wieder etwas runter)
-- [ ] Trink-Duell-Menü: das Leuchten unter der Start-Kachel weich in den Hintergrund auslaufen lassen, nicht abrupt
-- [ ] Trink-Duell: bis der Countdown abgelaufen ist, wird keine Eingabe gezählt
+- [x] Menü mit mehr als 2 Spielern: die zwei Duellanten stehen allein oben; „Setze auf den Sieger“ weiter unten direkt über den Spielern, die tippen
+- [x] VS-Kachel: Namen immer nebeneinander; zu lange Namen werden kleiner, bis sie passen
+- [x] Vor dem Start-Drücken im Spiel: Namen voll ausgeschrieben, keine Abkürzungen
+- [x] Trink-Duell kommt etwas seltener dran (Block 9 hatte es erhöht – jetzt wieder etwas runter)
+- [x] Trink-Duell-Menü: das Leuchten unter der Start-Kachel weich in den Hintergrund auslaufen lassen, nicht abrupt
+- [x] Trink-Duell: bis der Countdown abgelaufen ist, wird keine Eingabe gezählt
 
 *Grenzen:* Minispiele SSP, Linien, Drei gewinnt, Tic Tac Toe, Hauptstädte macht Block 39. Auslosung macht Block 40. Cover macht Block 28.
 

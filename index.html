@@ -9135,8 +9135,71 @@ g.addEventListener('click',tx,true);tx();
 </script>
 <!-- ===== Ende Block 37 ===== -->
 <!-- ===== Platz fuer Block 38 (v187): nur hier dran arbeiten ===== -->
-<style id="v187"></style>
-<script id="v187js"></script>
+<style id="v187">/* v187 (Block 38): Duelle – Wett-Bildschirm, ausgeschriebene Namen, weiches Leuchten unter Start */
+/* (1) Wetten: die zwei Duellanten allein oben, „Setzt auf den Sieger“ mit den Tippern unten */
+#gm15 #d-tp.on{display:flex;flex-direction:column}
+#gm15 #d-tp>*{flex-shrink:0}
+#gm15 #d-tp>h3{margin-top:auto;padding-top:14px}
+#gm15 #d-tp>.bt{margin-bottom:8px}
+/* viele Tipper: Name und Knoepfe wieder in einer Zeile, damit nichts scrollt (Klasse per JS) */
+#gm15 #d-tp.v187r>h3{padding-top:0;margin-bottom:2px}
+#gm15 #d-tp.v187r>.dxn{margin:0 0 4px}
+#gm15 #d-tp.v187r .dbm{padding-top:7px;padding-bottom:7px;margin-bottom:4px}
+#gm15 #d-tp.v187r .dxp{flex-direction:row;align-items:center;gap:5px;padding:2px 5px;margin-bottom:3px}
+#gm15 #d-tp.v187r .dxp .dxh{flex:0 0 27%}
+#gm15 #d-tp.v187r .dxp .dxh>span{display:none}
+#gm15 #d-tp .dxp .dxh b .dnc{font-size:inherit}
+#gm15 #d-tp.v187r .dxp .sbr{flex:1 1 0}
+#gm15 #d-tp.v187r .dxp .dsb{padding:5px 1px;letter-spacing:-.02em}
+#gm15 #d-tp.v187r>.bt{margin:2px 0 0}
+/* (2) VS-Kachel: Namen immer nebeneinander (Groesse per JS) */
+#gm15 .dbm{flex-wrap:nowrap;white-space:nowrap;gap:4px 6px;padding-left:10px;padding-right:10px}
+#gm15 .dbm .dnc{flex:0 0 auto;overflow:visible;text-overflow:clip}
+#gm15 .dbm .dvx{flex:none;font-size:24px;margin:0 2px}
+/* (3) Namen ausgeschrieben */
+#gm15 #d-tp .dxp{flex-direction:column;align-items:stretch;gap:3px}
+#gm15 #d-tp .dxp .dxh{min-width:0;margin:0}
+#gm15 #d-tp .dxp .dxh b{display:block;white-space:nowrap}
+#gm15 #d-tp .dxp .sbr{flex:none;min-width:0;margin:0}
+#gm15 #d-tp .dxp .dsb{white-space:nowrap;text-overflow:clip;line-height:1.15;padding-left:3px;padding-right:3px}
+#gm15 .v160t small{white-space:nowrap;text-overflow:clip}
+#gm15 .v187w{white-space:normal!important;overflow-wrap:anywhere}
+/* (5) Leuchten unter Start/Weiter laeuft weich aus */
+#gm15 #d-gs>.bt,#gm15 #d-su>.bt{animation:v187gl 2.4s ease-in-out infinite}
+#gm15 #d-gs>.bt{margin-bottom:8px}
+@keyframes v187gl{
+ 0%,100%{box-shadow:0 0 0 3px rgba(var(--gr),.9),0 3px 12px 1px rgba(var(--gr),.30),0 6px 26px 4px rgba(var(--gr),.16),0 8px 40px 8px rgba(var(--gr),.07)}
+ 50%{box-shadow:0 0 0 4px rgba(var(--gr),.6),0 3px 16px 3px rgba(var(--gr),.42),0 7px 32px 7px rgba(var(--gr),.22),0 9px 46px 12px rgba(var(--gr),.10)}}
+@media (prefers-reduced-motion:reduce){#gm15 #d-gs>.bt,#gm15 #d-su>.bt{animation:none;box-shadow:0 0 0 3px rgba(var(--gr),.9),0 4px 22px 4px rgba(var(--gr),.25),0 8px 40px 8px rgba(var(--gr),.08)}}
+</style>
+<script id="v187js">/* v187js (Block 38) */
+(function(){try{
+/* Schrift verkleinern, bis es passt; reicht das nicht, umbrechen statt abschneiden */
+function shrink(el,min){el.classList.remove('v187w');el.style.fontSize='';var f=parseFloat(getComputedStyle(el).fontSize)||14;
+ while(f>min&&el.scrollWidth>el.clientWidth+1){f-=.5;el.style.fontSize=f+'px'}
+ if(el.scrollWidth>el.clientWidth+1)el.classList.add('v187w')}
+/* VS-Kachel: beide Namen in einer Zeile */
+function line(m){var N=[].slice.call(m.querySelectorAll('.dnc'));if(!N.length)return;
+ N.forEach(function(x){x.style.fontSize=''});var f=parseFloat(getComputedStyle(N[0]).fontSize)||22;
+ while(f>8&&m.scrollWidth>m.clientWidth+1){f-=.5;N.forEach(function(x){x.style.fontSize=f+'px'})}}
+function fit(v){var e=dlEl(v);if(!e)return;
+ if(v=='tp'){e.classList.remove('v187r');if(e.scrollHeight>e.clientHeight+1)e.classList.add('v187r')}
+ e.querySelectorAll('.dbm').forEach(line);
+ e.querySelectorAll('.dxh b,.dsb').forEach(function(x){shrink(x,v=='tp'&&e.classList.contains('v187r')?7:9)});
+ e.querySelectorAll('.v160t small').forEach(function(x){shrink(x,7.5)})}
+var _tp=window.dlTp;window.dlTp=function dlTp(){var r=_tp.apply(this,arguments);
+ try{var e=dlEl('tp'),m=e.querySelector('.dbm'),h=e.querySelector('h3');if(m&&h)e.insertBefore(m,h);fit('tp')}catch(x){}return r};
+var _gs=window.dlGs;window.dlGs=function dlGs(){var r=_gs.apply(this,arguments);try{fit('gs')}catch(x){}return r};
+/* (4) Trink-Duell etwas seltener: 18 % je Runde statt 25 % (nie zwei Runden hintereinander) */
+window.dlDraw=function dlDraw(){var ids=dlAct().map(function(g){return g.id}),all=ids.filter(function(id){return id!='exen'}),out=[];
+ var ex=ids.indexOf('exen')>=0&&!DLS.v159ex&&Math.random()<.18,pos=ex?Math.floor(Math.random()*DLG):-1;
+ while(out.length<DLG){if(out.length==pos){out.push('exen');continue}
+  var pool=all.filter(function(id){return DLS.used.indexOf(id)<0&&out.indexOf(id)<0});
+  if(!pool.length){DLS.used=[];pool=all.filter(function(id){return out.indexOf(id)<0})}
+  var id=dlPk(pool);out.push(id);DLS.used.push(id)}
+ DLS.v159ex=ex;return out};
+}catch(e){console.warn('v187',e)}})();
+</script>
 <!-- ===== Ende Block 38 ===== -->
 <!-- ===== Platz fuer Block 39 (v188): nur hier dran arbeiten ===== -->
 <style id="v188"></style>
