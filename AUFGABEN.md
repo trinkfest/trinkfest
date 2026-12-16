@@ -50,11 +50,11 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 
 ## Block 30 – Kopfleiste im Spiel: Erklärungen + Dreh-Knopf (5 Punkte)
 *Dieser Block ist zuständig für die Kopfleiste in allen Spielen (?- und Dreh-Knopf).*
-- [ ] Jedes Spiel hat oben rechts einen ?-Knopf mit Spielerklärung – prüfen, wo er noch fehlt
-- [ ] Neu und **ausführlicher** erklärt: Emoji raten, Sekunden schätzen, Zungenbrecher (Ablauf, Wer trinkt wann, Online/1 Handy)
-- [ ] Old Nick: ?-Kachel oben rechts **im laufenden Spiel entfernen**; auf der Startseite des Spiels (Menü am Anfang) bleibt sie
-- [ ] Im Spiel ist der Dreh-Knopf überall genau so groß wie der ?-Knopf
-- [ ] Circle: Dreh-Kachel oben links neben die ?-Kachel
+- [x] Jedes Spiel hat oben rechts einen ?-Knopf mit Spielerklärung – prüfen, wo er noch fehlt
+- [x] Neu und **ausführlicher** erklärt: Emoji raten, Sekunden schätzen, Zungenbrecher (Ablauf, Wer trinkt wann, Online/1 Handy)
+- [x] Old Nick: ?-Kachel oben rechts **im laufenden Spiel entfernen**; auf der Startseite des Spiels (Menü am Anfang) bleibt sie
+- [x] Im Spiel ist der Dreh-Knopf überall genau so groß wie der ?-Knopf
+- [x] Circle: Dreh-Kachel oben links neben die ?-Kachel
 
 *Grenzen:* Zurück-Knopf/Exit bei Sekunden schätzen macht Block 31. Dreh-Knopf **innerhalb** von Drei gewinnt macht Block 39.
 
