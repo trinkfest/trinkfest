@@ -1,0 +1,2 @@
+# Block 37 – Pferderennen: Online-Start zuerst (v186)
+16.12.2026. Beim Öffnen kommt jetzt das Menü wie bei Schätzfragen/Emoji: Name, „Raum erstellen“, „Raum beitreten“, „Auf einem Handy spielen“. Erst danach das Setzen (lokal: bisheriges Setzen-Menü; online: Lobby → Setzen). Zurück: Setzen → erstes Menü → Spiel zu. Alter Knopf „🌐 Online spielen“ und „Zurück“ im Online-Menü ausgeblendet. Nur v186 (CSS + openR/closeR-Hülle), Altcode unberührt. Test: `node scripts/test-hr.js [--lang en] [--mode normal]`.

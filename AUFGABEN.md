@@ -123,8 +123,8 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* nur Busfahren (`#gm14`, `bp…`). Profilbilder in der Lobby macht Block 31.
 
 ## Block 37 – Pferderennen: Online-Start wie bei den anderen Spielen (1 große Sache, online)
-- [ ] Erstes Menü wie bei allen Online-Spielen: „Auf einem Handy“ / „Raum erstellen“ / „Raum beitreten“
-- [ ] Erst danach kommt als zweites Menü das Setzen
+- [x] Erstes Menü wie bei allen Online-Spielen: „Auf einem Handy“ / „Raum erstellen“ / „Raum beitreten“
+- [x] Erst danach kommt als zweites Menü das Setzen
 
 *Grenzen:* gemeinsame Lobby von Block 31 nur benutzen, nicht ändern.
 
