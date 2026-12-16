@@ -8539,7 +8539,7 @@ html .hub .htp{padding-bottom:calc(30px + var(--sab,0px))}
 </style>
 <script id="v178js">
 /* v178js (Block 29, 16.12.): untere Leiste weg (CSS). Favoriten-Kachel #hFk vor dem Zahnrad: Zahl = Anzahl Favoriten,
-   unsichtbar ohne Favoriten. Neuer Favorit: rotes Herz ploppt am Spiel auf und fliegt in die Kachel (die beim ersten Mal erst entsteht), TFH('light') beim Ankommen.
+   unsichtbar ohne Favoriten. Erster Favorit (Kachel noch unsichtbar): rotes Herz ploppt am Spiel auf und fliegt in die Kachel, die dabei entsteht; weitere Favoriten zaehlen nur hoch, TFH('light') beim Ankommen.
    Kachel antippen = Favoritenseite (#tp2) auf/zu; dort oben „✕ Alle“ zurück. Ueberschreibt hFc, hTab, hFav per Umhuellung (Altcode bleibt). */
 (function(){try{
 const HEART='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.6A4.6 4.6 0 0 1 12 7.2a4.6 4.6 0 0 1 8 2.7c0 5.7-8 10.6-8 10.6z"/></svg>';
@@ -8583,7 +8583,7 @@ function fly(r){const g=document.querySelector('.hub .hb .gear'),t=tile();let ok
 const oFc=hFc;hFc=function(){try{oFc.apply(this,arguments)}catch(e){}sync()};
 const oTab=hTab;hTab=function(n){const r=oTab.apply(this,arguments);sync();if(n==2)back();return r};
 const oFav=hFav;hFav=function(i){let r0=null;
- if(!HF.includes(i)&&!RM()){const e=document.querySelector('.htp:not([hidden]) .hfv[data-i="'+i+'"]');if(e){const b=e.getBoundingClientRect();if(b.width)r0=b}}
+ if(!HF.length&&!RM()){const e=document.querySelector('.htp:not([hidden]) .hfv[data-i="'+i+'"]');if(e){const b=e.getBoundingClientRect();if(b.width)r0=b}}
  if(r0)pend++;const r=oFav.apply(this,arguments);
  if(r0){if(HF.includes(i))fly(r0);else{pend=Math.max(0,pend-1);sync()}}
  return r};
