@@ -1,0 +1,3 @@
+# Block 29 (v178, 16.12.2026) – Startseite: Leiste weg, Favoriten-Kachel
+
+Untere Leiste (#hTbar) per CSS ausgeblendet (bleibt im DOM, hTab braucht sie). Neue Kachel #hFk vor dem Zahnrad, gleich groß, rotes Herz + Zahl; ohne Favoriten Breite 0/unsichtbar. Antippen = Favoritenseite (#tp2) auf/zu, dort „✕ Alle“ zurück; letzter Favorit weg → zurück zu Spielen. Neuer Favorit: Herz ploppt am Spiel, fliegt in die Kachel (entsteht beim ersten Mal), TFH('light') beim Ankommen; bei „Bewegung reduzieren“ ohne Flug. hFc/hTab/hFav nur umhüllt. Test: scripts/tf-home.js. Dateien: index.html (v178), scripts/tf-home.js.

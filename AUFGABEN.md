@@ -40,11 +40,11 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* Untere Leiste und Favoriten-/Einstellungs-Kacheln oben rechts macht Block 29. Cover-Entwürfe liegen in `docs/cover-entwuerfe/`.
 
 ## Block 29 – Startseite: Leiste weg, Favoriten-Kachel mit Herz-Animation (1 große Sache, Design)
-- [ ] Leiste unten auf der Startseite komplett entfernen (falls die Favoriten bisher darüber erreichbar waren: geht ab jetzt über die neue Kachel)
-- [ ] Neue Kachel **links neben dem Einstellungs-Zahnrad**, genau gleich groß, mit Herz darin; öffnet die (verschobene) Favoritenseite
-- [ ] Zahl am Herz wie bisher = Anzahl der Favoriten
-- [ ] Kachel ist **unsichtbar, solange es keine Favoriten gibt**; verschwindet wieder, wenn der letzte Favorit entfernt wird
-- [ ] Erstes Favorisieren eines Spiels: rotes Herz ploppt am Spiel auf und fliegt in einer Animation nach oben in die Kachel, die dabei erst entsteht (`TFH` für einen kleinen Ruck beim Ankommen)
+- [x] Leiste unten auf der Startseite komplett entfernen (falls die Favoriten bisher darüber erreichbar waren: geht ab jetzt über die neue Kachel)
+- [x] Neue Kachel **links neben dem Einstellungs-Zahnrad**, genau gleich groß, mit Herz darin; öffnet die (verschobene) Favoritenseite
+- [x] Zahl am Herz wie bisher = Anzahl der Favoriten
+- [x] Kachel ist **unsichtbar, solange es keine Favoriten gibt**; verschwindet wieder, wenn der letzte Favorit entfernt wird
+- [x] Erstes Favorisieren eines Spiels: rotes Herz ploppt am Spiel auf und fliegt in einer Animation nach oben in die Kachel, die dabei erst entsteht (`TFH` für einen kleinen Ruck beim Ankommen)
 
 *Grenzen:* Logo oben links macht Block 28. Gilt in Party- und Normal-Modus.
 

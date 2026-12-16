@@ -173,30 +173,29 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v176` | 8508 | v176 (Block 27, 10.12.): Emoji-Raten-Kachel mit dem normalen Neon-Rand wie alle Kacheln (v150), nur in Violett, ohne Animation |
 | `v177` | 8513 | – |
 | `v177js` | 8514 | – |
-| `v178` | 8517 | – |
-| `v178js` | 8518 | – |
-| `v179` | 8521 | – |
-| `v179js` | 8522 | – |
-| `v180` | 8525 | – |
-| `v180js` | 8526 | – |
-| `v181` | 8529 | – |
-| `v181js` | 8530 | – |
-| `v182` | 8533 | – |
-| `v182js` | 8534 | – |
-| `v183` | 8537 | – |
-| `v183js` | 8538 | – |
-| `v184` | 8541 | – |
-| `v184js` | 8542 | – |
-| `v185` | 8545 | – |
-| `v185js` | 8546 | – |
-| `v186` | 8549 | – |
-| `v186js` | 8550 | – |
-| `v187` | 8553 | – |
-| `v187js` | 8554 | – |
-| `v188` | 8557 | – |
-| `v188js` | 8558 | – |
-| `v189` | 8561 | – |
-| `v189js` | 8562 | – |
+| `v178` | 8517 | v178 (Block 29, 16.12.): Startseite ohne untere Leiste; Favoriten-Kachel (Herz + Zahl) links neben dem Zahnrad, nur sichtbar mit Favoriten |
+| `v178js` | 8540 | v178js (Block 29, 16.12.): untere Leiste weg (CSS). Favoriten-Kachel #hFk vor dem Zahnrad: Zahl = Anzahl Favoriten, unsichtbar ohne Favoriten. Neuer Favorit: |
+| `v179` | 8595 | – |
+| `v179js` | 8596 | – |
+| `v180` | 8599 | – |
+| `v180js` | 8600 | – |
+| `v181` | 8603 | – |
+| `v181js` | 8604 | – |
+| `v182` | 8607 | – |
+| `v182js` | 8608 | – |
+| `v183` | 8611 | – |
+| `v183js` | 8612 | – |
+| `v184` | 8615 | – |
+| `v184js` | 8616 | – |
+| `v185` | 8619 | – |
+| `v185js` | 8620 | – |
+| `v186` | 8623 | – |
+| `v186js` | 8624 | – |
+| `v187` | 8627 | – |
+| `v187js` | 8628 | – |
+| `v188` | 8631 | – |
+| `v188js` | 8632 | – |
+| `v189` | 8635 | – |
+| `v189js` | 8636 | – |
 
-## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
+_(Code-Karte fehlt – `graphify update analyse`)_

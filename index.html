@@ -8514,8 +8514,82 @@ html .ht[onclick="hsGo(10)"]{--g:#9b4dff!important;--gl:color-mix(in srgb,#9b4df
 <script id="v177js"></script>
 <!-- ===== Ende Block 28 ===== -->
 <!-- ===== Platz fuer Block 29 (v178): nur hier dran arbeiten ===== -->
-<style id="v178"></style>
-<script id="v178js"></script>
+<style id="v178">
+/* v178 (Block 29, 16.12.): Startseite ohne untere Leiste; Favoriten-Kachel (Herz + Zahl) links neben dem Zahnrad, nur sichtbar mit Favoriten */
+html .hub .htb{display:none!important}
+html .hub .htp{padding-bottom:calc(30px + var(--sab,0px))}
+.hub .hfk{position:relative;flex:0 0 auto;width:27px;height:27px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:width .45s cubic-bezier(.22,1,.36,1),margin .45s cubic-bezier(.22,1,.36,1)}
+.hub .hfk::after{content:"";position:absolute;inset:-10px -3px -12px}
+.hub .hfk.off{width:0;margin-left:-6px;pointer-events:none}
+.hub .hfi{position:absolute;left:50%;top:0;width:27px;height:27px;margin-left:-13.5px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#ff4d6d;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .25s,background .2s,box-shadow .2s}
+.hub .hfk.off .hfi{transform:scale(.2);opacity:0;transition:transform .3s cubic-bezier(.4,0,1,1),opacity .25s}
+.hub .hfi svg{width:14px;height:14px;filter:drop-shadow(0 0 3px rgba(255,77,109,.55));transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+.hub .hfk.wait .hfi svg{opacity:0;transform:scale(.3)}
+.hub .hfk.on .hfi{background:rgba(255,77,109,.26);box-shadow:inset 0 0 0 1.5px rgba(255,130,155,.8)}
+.hub .hfn{position:absolute;top:-4px;right:-5px;min-width:13px;height:13px;padding:0 3px;box-sizing:border-box;border-radius:7px;background:#ff2d3d;color:#fff;font:900 8px/13px var(--fn);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1.5px #2a1156}
+.hub .hfn:empty,.hub .hfk.wait .hfn{display:none}
+.hub .hfk.bump .hfi{animation:v178b .6s cubic-bezier(.3,1.3,.5,1)}
+.hub .hfk.bump .hfn{animation:v178n .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes v178b{0%{transform:scale(1)}28%{transform:scale(1.34);box-shadow:0 0 0 0 rgba(255,77,109,.75),0 0 16px rgba(255,77,109,.85)}60%{transform:scale(.92)}100%{transform:scale(1);box-shadow:0 0 0 10px rgba(255,77,109,0),0 0 0 rgba(255,77,109,0)}}
+@keyframes v178n{0%{transform:scale(0)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.v178f{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none;color:#ff4d6d;will-change:transform,opacity}
+.v178f svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 6px rgba(255,60,90,.85))}
+.v178r{position:fixed;left:0;top:0;z-index:2147482999;pointer-events:none;border-radius:50%;border:2px solid #ff4d6d;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.hub .hfk,.hub .hfi,.hub .hfi svg{transition:none}.hub .hfk.bump .hfi,.hub .hfk.bump .hfn{animation:none}}
+</style>
+<script id="v178js">
+/* v178js (Block 29, 16.12.): untere Leiste weg (CSS). Favoriten-Kachel #hFk vor dem Zahnrad: Zahl = Anzahl Favoriten,
+   unsichtbar ohne Favoriten. Neuer Favorit: rotes Herz ploppt am Spiel auf und fliegt in die Kachel (die beim ersten Mal erst entsteht), TFH('light') beim Ankommen.
+   Kachel antippen = Favoritenseite (#tp2) auf/zu; dort oben „✕ Alle“ zurück. Ueberschreibt hFc, hTab, hFav per Umhuellung (Altcode bleibt). */
+(function(){try{
+const HEART='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.6A4.6 4.6 0 0 1 12 7.2a4.6 4.6 0 0 1 8 2.7c0 5.7-8 10.6-8 10.6z"/></svg>';
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const en=()=>typeof LANG!='undefined'&&LANG=='en';
+const onFav=()=>typeof hTb!='undefined'&&hTb==2;
+let pend=0,mo=null;
+function back(){const p=document.getElementById('tp2');if(!p||p.hidden)return;const h=p.querySelector('.hch');
+ if(h&&!h.querySelector('span')){const s=document.createElement('span');s.setAttribute('role','button');s.textContent=en()?'✕ All':'✕ Alle';s.onclick=()=>hSet('all');h.appendChild(s)}}
+function tile(){let t=document.getElementById('hFk');if(t)return t;const g=document.querySelector('.hub .hb .gear');if(!g)return null;
+ t=document.createElement('i');t.id='hFk';t.className='hfk off';t.setAttribute('role','button');t.style.setProperty('--k','2.5');
+ t.innerHTML='<span class="hfi">'+HEART+'<em class="hfn"></em></span>';
+ t.onclick=()=>{if(onFav())hSet('all');else hTab(2)};
+ t.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();t.click()}};
+ g.parentNode.insertBefore(t,g);
+ const p=document.getElementById('tp2');if(p&&window.MutationObserver){if(mo)mo.disconnect();mo=new MutationObserver(back);mo.observe(p,{childList:true})}
+ return t}
+function sync(){const t=tile();if(!t)return;const n=HF.length,s=Math.max(0,n-pend);
+ t.classList.toggle('off',!n);t.classList.toggle('wait',n>0&&!s);t.classList.toggle('on',onFav());
+ t.querySelector('.hfn').textContent=s?(s>99?'99+':s):'';
+ t.setAttribute('aria-label',(en()?'Favorites':'Favoriten')+(n?' ('+n+')':''));t.setAttribute('aria-hidden',n?'false':'true');t.tabIndex=n?0:-1;
+ if(!n&&onFav())setTimeout(()=>{if(!HF.length&&onFav())hSet('all')},420)}
+function land(t){pend=Math.max(0,pend-1);sync();if(!t)return;t.classList.remove('bump');void t.offsetWidth;t.classList.add('bump');
+ clearTimeout(t._b);t._b=setTimeout(()=>t.classList.remove('bump'),650);try{TFH('light')}catch(e){}}
+function fly(r){const g=document.querySelector('.hub .hb .gear'),t=tile();let ok=0;const fin=()=>{if(ok)return;ok=1;els.forEach(e=>e.remove());land(t)};const els=[];
+ if(!g||!t||!document.body.animate){fin();return}
+ const gr=g.getBoundingClientRect(),k=gr.width/27||1,gap=(parseFloat(getComputedStyle(g.parentNode).columnGap)||6)*k;
+ const ex=gr.left-gap-13.5*k,ey=gr.top+gr.height/2,sx=r.left+r.width/2,sy=r.top+r.height/2,S=14*k,y0=sy-5*k;
+ const cx=sx+(ex-sx)*.1-22*k,cy=ey+(y0-ey)*.3;
+ const P=(x,y,s,rot,o)=>({transform:`translate(${(x-S/2).toFixed(1)}px,${(y-S/2).toFixed(1)}px) rotate(${(rot||0).toFixed(1)}deg) scale(${s.toFixed(3)})`,opacity:o});
+ const kf=(f,o)=>{const a=[Object.assign(P(sx,sy,.79*f,0,o?0:1),{offset:0}),Object.assign(P(sx,sy-4*k,2.4*f,-8,o?0:1),{offset:.13}),Object.assign(P(sx,sy-3*k,1.75*f,4,o?0:1),{offset:.24}),Object.assign(P(sx,y0,1.9*f,0,o||1),{offset:.32})];
+  for(let j=1;j<=16;j++){const u=j/16,q=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,b=1-q;
+   a.push(Object.assign(P(b*b*sx+2*b*q*cx+q*q*ex,b*b*y0+2*b*q*cy+q*q*ey,(1.9+(1-1.9)*q)*f,-14*Math.sin(u*Math.PI),o&&j==16?0:(o||1)),{offset:.32+.68*u}))}
+  return a};
+ const mk=c=>{const e=document.createElement('div');e.className=c;document.body.appendChild(e);els.push(e);return e};
+ [[.75,.45,140],[.85,.25,70]].forEach(([f,o,d])=>{const e=mk('v178f');e.style.width=e.style.height=S+'px';e.innerHTML=HEART;e.animate(kf(f,o),{duration:1050,delay:d,fill:'both'})});
+ const ring=mk('v178r'),R=22*k;ring.style.width=ring.style.height=R+'px';
+ ring.animate([{transform:`translate(${sx-R/2}px,${sy-R/2}px) scale(.4)`,opacity:.95},{transform:`translate(${sx-R/2}px,${sy-R/2}px) scale(2.5)`,opacity:0}],{duration:520,delay:60,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});
+ const h=mk('v178f');h.style.width=h.style.height=S+'px';h.innerHTML=HEART;
+ const an=h.animate(kf(1,0),{duration:1050,fill:'both'});an.onfinish=fin;an.oncancel=fin;setTimeout(fin,1700)}
+const oFc=hFc;hFc=function(){try{oFc.apply(this,arguments)}catch(e){}sync()};
+const oTab=hTab;hTab=function(n){const r=oTab.apply(this,arguments);sync();if(n==2)back();return r};
+const oFav=hFav;hFav=function(i){let r0=null;
+ if(!HF.includes(i)&&!RM()){const e=document.querySelector('.htp:not([hidden]) .hfv[data-i="'+i+'"]');if(e){const b=e.getBoundingClientRect();if(b.width)r0=b}}
+ if(r0)pend++;const r=oFav.apply(this,arguments);
+ if(r0){if(HF.includes(i))fly(r0);else{pend=Math.max(0,pend-1);sync()}}
+ return r};
+sync();
+}catch(e){console.error('v178',e)}})();
+</script>
 <!-- ===== Ende Block 29 ===== -->
 <!-- ===== Platz fuer Block 30 (v179): nur hier dran arbeiten ===== -->
 <style id="v179"></style>
