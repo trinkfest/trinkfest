@@ -94,9 +94,9 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* nur Schätzfragen (`#gm13`, `sq…`/`h…`).
 
 ## Block 34 – Circle: chaotischer Kreis, Stapel, Kings Cup (1 große Sache)
-- [ ] Kartenkreis wird jedes Mal zufällig und chaotisch angeordnet (leicht gedreht, versetzt, wie hingeworfen)
-- [ ] Getippte Karte wird aus dem Kreis herausgezogen und auf einen Stapel gelegt (Animation)
-- [ ] Wer den Kreis „aufbricht“ (Lücke im Kreis, siehe „Geklärt“), muss den Kings Cup trinken – deutliche Anzeige
+- [x] Kartenkreis wird jedes Mal zufällig und chaotisch angeordnet (leicht gedreht, versetzt, wie hingeworfen)
+- [x] Getippte Karte wird aus dem Kreis herausgezogen und auf einen Stapel gelegt (Animation)
+- [x] Wer den Kreis „aufbricht“ (Lücke im Kreis, siehe „Geklärt“), muss den Kings Cup trinken – deutliche Anzeige
 
 *Grenzen:* Dreh-Kachel oben links macht Block 30. Kartenregeln (`R`) nicht ändern.
 

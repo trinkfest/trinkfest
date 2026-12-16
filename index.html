@@ -8808,8 +8808,97 @@ const start=hStart;hStart=function(){sync();return start.apply(this,arguments)};
 </script>
 <!-- ===== Ende Block 33 ===== -->
 <!-- ===== Platz fuer Block 34 (v183): nur hier dran arbeiten ===== -->
-<style id="v183"></style>
-<script id="v183js"></script>
+<style id="v183">
+/* v183 (Block 34, 16.12.): Circle – chaotischer Kreis, gezogene Karte fliegt auf einen Stapel, Kreis aufbrechen = Kingscup */
+#gm #cir{isolation:isolate}
+#gm #cir .cw{clip-path:none!important;-webkit-clip-path:none!important}
+#gm .cup,#gm .ct{z-index:40}
+#gm .ct{margin-top:40px;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#gm .v183gap{position:absolute;left:50%;top:50%;width:26px;height:39px;margin:-19.5px 0 0 -13px;box-sizing:border-box;border:2px dashed #ff4a3d;border-radius:5px;z-index:50;pointer-events:none;box-shadow:0 0 10px 2px rgba(255,40,40,.75),inset 0 0 8px rgba(255,40,40,.6);animation:v183gp 1.1s ease-in-out infinite}
+@keyframes v183gp{50%{opacity:.35}}
+#gm .v183br{position:absolute;inset:0;z-index:7;display:none;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(150,0,15,.6),rgba(25,0,0,.88))}
+#gm .v183br.on{display:grid;animation:v183in .25s ease-out}
+#gm .v183bx{width:232px;max-width:calc(100% - 24px);box-sizing:border-box;padding:18px 16px 14px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(160deg,#ff5a3d,#b0001f 65%,#5c0012);border:2.5px solid #ffd36b;box-shadow:0 0 0 4px rgba(255,60,40,.35),0 0 40px rgba(255,50,30,.8);animation:v183pop .6s cubic-bezier(.2,1.5,.4,1)}
+#gm .v183ic{font-size:46px;line-height:1;animation:v183bm 1s ease-in-out infinite}
+#gm .v183tt{font:900 22px/1.05 var(--fn);letter-spacing:.5px;margin:8px 0 10px;text-shadow:0 2px 0 #5c0012,0 0 14px rgba(255,220,120,.7)}
+#gm .v183nm{font:900 20px/1.15 var(--fn);color:#ffe066;white-space:nowrap;overflow:hidden}
+#gm .v183bx p{font:700 13px/1.35 var(--fn);margin:4px 0 14px;overflow-wrap:break-word}
+#gm .v183bx .bt{width:100%;margin:0;background:#ffe066;color:#5c0012;box-shadow:0 4px 0 #b08600}
+@keyframes v183in{from{opacity:0}}
+@keyframes v183pop{0%{transform:scale(.3) rotate(-8deg);opacity:0}55%{transform:scale(1.08) rotate(2deg);opacity:1}72%{transform:translateX(-6px)}86%{transform:translateX(5px)}100%{transform:none}}
+@keyframes v183bm{50%{transform:scale(1.18) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){#gm .v183bx,#gm .v183br.on,#gm .v183ic,#gm .v183gap{animation:none}}
+</style>
+<script id="v183js">
+(function(){try{
+var $=function(i){return document.getElementById(i)},LG=function(d,e){return LANG=='en'?e:d},NRM=function(){return typeof MODE!='undefined'&&MODE=='cards'};
+var RM=function(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+var CW=26,CH=39,NC=32,PI=Math.PI,S={c:[],A:[],open:false,brk:null,drunk:false,base:0,pn:0,pj:{}};
+function rnd(a,b){return a+Math.random()*(b-a)}
+/* Karten wie hingeworfen: Winkel, Abstand und Drehung zufällig */
+function lay(){var c=[];for(var i=0;i<NC;i++){var a=(i+rnd(-.4,.4))*2*PI/NC,r=85+rnd(-8,8),t=a+rnd(-50,50)*PI/180;t=((t+PI)%(2*PI)+2*PI)%(2*PI)-PI;c.push({a:a,x:r*Math.sin(a),y:-r*Math.cos(a),rot:t})}return c}
+function cor(c){var hw=CW/2-.5,hh=CH/2-.5,co=Math.cos(c.rot),si=Math.sin(c.rot);return [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(function(p){return [c.x+p[0]*co-p[1]*si,c.y+p[0]*si+p[1]*co]})}
+function hit(pa,pb){for(var s=0;s<2;s++){var P=s?pb:pa;for(var i=0;i<4;i++){var p=P[i],q=P[(i+1)%4],nx=q[1]-p[1],ny=p[0]-q[0],a1=1e9,a2=-1e9,b1=1e9,b2=-1e9,k,d;
+ for(k=0;k<4;k++){d=pa[k][0]*nx+pa[k][1]*ny;a1=Math.min(a1,d);a2=Math.max(a2,d);d=pb[k][0]*nx+pb[k][1]*ny;b1=Math.min(b1,d);b2=Math.max(b2,d)}if(a2<b1||b2<a1)return false}}return true}
+function adj(c){var k=c.map(cor),A=c.map(function(){return []});for(var i=0;i<NC;i++)for(var j=i+1;j<NC;j++)if(hit(k[i],k[j])){A[i].push(j);A[j].push(i)}return A}
+/* Kreis geschlossen = die liegenden, sich berührenden Karten bilden einen Ring einmal ganz um den Becher */
+function ring(c,A,al){var L=[];for(var st=0;st<NC;st++){if(!al[st]||L[st]!=null)continue;L[st]=c[st].a;var q=[st];while(q.length){var u=q.shift();for(var m=0;m<A[u].length;m++){var v=A[u][m];if(!al[v])continue;var d=c[v].a-c[u].a;d=((d+PI)%(2*PI)+2*PI)%(2*PI)-PI;var lv=L[u]+d;if(L[v]==null){L[v]=lv;q.push(v)}else if(Math.abs(L[v]-lv)>PI)return true}}}return false}
+function safeN(c,A,al){var n=0;for(var i=0;i<NC;i++)if(al[i]){al[i]=0;if(ring(c,A,al))n++;al[i]=1}return n}
+function alive(){var a=[];for(var i=0;i<NC;i++)a.push(up[i]?0:1);return a}
+function T(c){return 'translate('+c.x.toFixed(1)+'px,'+c.y.toFixed(1)+'px) rotate('+c.rot.toFixed(3)+'rad)'}
+function pileXY(){var e=$('cir'),w=e&&e.offsetWidth||280,h=e&&e.offsetHeight||300;return {x:w/2-30,y:Math.max(118,h/2-38)}}
+function PT(p,j){return 'translate('+(p.x+j.dx).toFixed(1)+'px,'+(p.y+j.dy).toFixed(1)+'px) rotate('+j.r.toFixed(1)+'deg) scale(1.15)'}
+function hint(){var h=document.querySelector('#gm #v-pl .hn');if(h)h.textContent=LG('Zieh eine Karte – aber reiß keine Lücke in den Kreis!','Draw a card – but don’t open a gap in the circle!')}
+function hideBr(){var o=$('v183br');if(o)o.classList.remove('on')}
+function newLay(){var c,A,al=[],n=0,i;for(i=0;i<NC;i++)al.push(1);
+ do{c=lay();A=adj(c);n++}while(n<300&&!(ring(c,A,al)&&safeN(c,A,al)>=4));
+ S={c:c,A:A,open:false,brk:null,drunk:false,base:0,pn:0,pj:{}};hideBr();hint();
+ var ord=[];for(i=0;i<NC;i++)ord.push(i);ord.sort(function(){return Math.random()-.5});
+ var rm=RM();
+ for(i=0;i<NC;i++){var el=$('c'+i);if(!el)continue;el.style.transform=T(c[i]);el.style.zIndex=ord[i]+1;
+  var sp=el.querySelector('.ff span');if(sp)sp.style.transform='rotate('+(-c[i].rot).toFixed(3)+'rad)';
+  if(!rm&&el.animate)el.animate([{transform:'translate(0px,0px) rotate('+(c[i].rot+rnd(-2,2)).toFixed(2)+'rad) scale(.5)',opacity:0},{transform:T(c[i]),opacity:1}],{duration:460,delay:Math.round(rnd(0,380)),easing:'cubic-bezier(.2,.8,.25,1)',fill:'backwards'})}}
+var _st=window.start;
+window.start=function(){var r=_st.apply(this,arguments);try{newLay()}catch(e){console.warn('v183',e)}return r};
+/* Gezogene Karte: aus dem Kreis heraus auf den Stapel unten rechts */
+function pull(i){var el=$('c'+i),c=S.c[i];if(!el||!c)return;
+ if(el.getAnimations)el.getAnimations().forEach(function(a){try{a.finish()}catch(e){}});
+ var p=pileXY(),j=S.pj[i]={dx:rnd(-4,4),dy:rnd(-4,4),r:rnd(-14,14)},to=PT(p,j);S.pn++;el.style.zIndex=100+S.pn;
+ var sp=el.querySelector('.ff span');if(sp)sp.style.transform='none';
+ el.style.transform=to;
+ if(!RM()&&el.animate)el.animate([{transform:T(c)},{transform:'translate('+((c.x+p.x)/2).toFixed(1)+'px,'+((c.y+p.y)/2-34).toFixed(1)+'px) rotate('+(j.r/2).toFixed(1)+'deg) scale(1.55)',offset:.5},{transform:to}],{duration:620,easing:'cubic-bezier(.3,.7,.25,1)'});
+ if(!S.open&&!ring(S.c,S.A,alive())){S.open=true;S.brk={i:i,who:P[cur]};
+  var g=document.createElement('div');g.className='v183gap';g.style.transform=T(c);var ci=$('cir');if(ci)ci.appendChild(g)}
+ if(S.drunk)try{fl.style.height=Math.max(0,kings-S.base)*25+'%'}catch(e){}}
+var _fl=window.flip;
+window.flip=function(i){var was=!!up[i],b=busy,r=_fl.apply(this,arguments);try{if(!b&&!was&&up[i])pull(i)}catch(e){console.warn('v183',e)}return r};
+/* Kreis aufgebrochen: große Anzeige, danach erst die Karten-Regel */
+function fit(e){var f=20;e.style.fontSize='';while(e.scrollWidth>e.clientWidth+1&&f>11){f--;e.style.fontSize=f+'px'}}
+function showBr(b,done){var o=$('v183br');if(!o){o=document.createElement('div');o.id='v183br';o.className='v183br';o.setAttribute('role','alertdialog');
+  o.innerHTML='<div class="v183bx"><div class="v183ic">💥</div><div class="v183tt"></div><div class="v183nm"></div><p></p><button class="bt"></button></div>';$('gm').appendChild(o)}
+ var k=typeof kings=='number'?kings:0,nm=String(b.who||''),txt;
+ if(NRM())txt=k?(k==1?LG('bekommt 1 Strafpunkt aus dem Königstopf!','gets 1 penalty point from the king pot!'):LG('bekommt alle '+k+' Strafpunkte aus dem Königstopf!','gets all '+k+' penalty points from the king pot!')):LG('Der Königstopf ist noch leer – dafür gibt es 3 Strafpunkte!','The king pot is still empty – so it’s 3 penalty points!');
+ else txt=k?LG('trinkt den Kingscup aus!','drinks the Kingscup!'):LG('Der Kingscup ist noch leer – dafür trinkst du 3 Schlücke!','The Kingscup is still empty – so you drink 3 sips!');
+ o.querySelector('.v183tt').textContent=LG('KREIS GEBROCHEN!','CIRCLE BROKEN!');
+ var ne=o.querySelector('.v183nm');ne.textContent=nm;
+ o.querySelector('p').textContent=txt;
+ var bt=o.querySelector('.bt');bt.textContent=NRM()?LG('Notiert ✓','Noted ✓'):LG('Ausgetrunken 🍺','Done drinking 🍺');
+ bt.onclick=function(){o.classList.remove('on');S.drunk=true;S.base=k;try{fl.style.height='0%'}catch(e){}done()};
+ o.classList.add('on');fit(ne);try{TFH('boom')}catch(e){}}
+var _md=window.modal;
+window.modal=function(c){var self=this,a=arguments;if(S.brk){var b=S.brk;S.brk=null;showBr(b,function(){_md.apply(self,a)});return}return _md.apply(this,arguments)};
+var _cg=window.closeG;
+window.closeG=function(){hideBr();S.brk=null;return _cg.apply(this,arguments)};
+addEventListener('resize',function(){setTimeout(function(){var p=pileXY();Object.keys(S.pj).forEach(function(i){var el=$('c'+i);if(el)el.style.transform=PT(p,S.pj[i])})},250)});
+/* Spielregeln (?): Regel zum Aufbrechen ergänzen */
+var _sh=window.showHelp;
+window.showHelp=function(k){var r=_sh.apply(this,arguments);try{if(k=='circle'){var ol=document.querySelector('#hlx ol'),li=document.createElement('li');
+ li.textContent=NRM()?LG('Die Karten liegen kreuz und quer und berühren sich. Wer eine Karte zieht und damit eine Lücke in den Kreis reißt, bekommt alle Strafpunkte aus dem Königstopf (ist er noch leer: 3 Strafpunkte).','The cards lie scattered and touch each other. Whoever draws a card that opens a gap in the circle gets all penalty points from the king pot (if it is still empty: 3 penalty points).')
+  :LG('Die Karten liegen kreuz und quer und berühren sich. Wer eine Karte zieht und damit eine Lücke in den Kreis reißt, trinkt den Kingscup aus (ist er noch leer: 3 Schlücke).','The cards lie scattered and touch each other. Whoever draws a card that opens a gap in the circle drinks the Kingscup (if it is still empty: 3 sips).');
+ if(ol&&ol.children.length>1)ol.insertBefore(li,ol.children[2]||null)}}catch(e){}return r};
+window.v183S=function(){return S};window.v183ring=function(){return ring(S.c,S.A,alive())};
+}catch(e){console.warn('v183',e)}})();
+</script>
 <!-- ===== Ende Block 34 ===== -->
 <!-- ===== Platz fuer Block 35 (v184): nur hier dran arbeiten ===== -->
 <style id="v184"></style>
