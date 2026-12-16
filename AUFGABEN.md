@@ -159,15 +159,15 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 **Entschieden (Timon, 16.12.2026): Entwurf 3 – Slot-Maschine** (`docs/auslosung-entwuerfe/3-slot.html`). Einbau in v189 erst nach Block 41 (eigener Block, Opus).
 
 ## Block 41 – Zusammenführen (erst wenn 28–40 fertig sind, Sonnet)
-- [ ] Branches der Blöcke 28–40 nacheinander in `main` mergen (Reihenfolge egal)
-- [ ] Konflikte in `docs/CODEMAP.md` nicht von Hand lösen: `node scripts/graphify-prep.js && node scripts/codemap.js` und die neu erzeugte Datei nehmen
-- [ ] Konflikte in `AUFGABEN.md`: einfach alle Häkchen übernehmen
-- [ ] Prüfen, ob sich Blöcke gegenseitig stören: Kopfleiste (30) mit Sekunden schätzen (31) und Circle (34); Lobby (31) mit Pferderennen (37); Startseite 28 mit 29; Duell 38/39
-- [ ] **Gesamtprüfung „Schrift über Kachelrand“**: Skript, das in allen Spielen und auf der Startseite misst, ob ein Text über den Rand seiner Kachel/seines Buttons ragt (390×844 und 375×667, DE/EN, Party/Normal, lange Namen). Fundstellen in einem neuen Block v190 beheben
-- [ ] Notizen aus `docs/block-notizen/` als Einträge in `docs/STAND.md` und `README.md` übernehmen, Ordner danach löschen
-- [ ] Leere Platzhalter drin lassen oder entfernen
-- [ ] Gesamttest: `npm run -s overflow`, ein paar Duell-Minispiele per `test-duel`, jedes geänderte Spiel einmal starten, Konsole fehlerfrei (DE/EN)
-- [ ] Committen, pushen, Worktrees aufräumen; Timon sagen: `npm run ios`; Timon an die Auslosungs-Entwürfe aus Block 40 erinnern
+- [x] Branches der Blöcke 28–40 nacheinander in `main` mergen (Reihenfolge egal)
+- [x] Konflikte in `docs/CODEMAP.md` nicht von Hand lösen: `node scripts/graphify-prep.js && node scripts/codemap.js` und die neu erzeugte Datei nehmen
+- [x] Konflikte in `AUFGABEN.md`: einfach alle Häkchen übernehmen
+- [x] Prüfen, ob sich Blöcke gegenseitig stören: Kopfleiste (30) mit Sekunden schätzen (31) und Circle (34); Lobby (31) mit Pferderennen (37); Startseite 28 mit 29; Duell 38/39
+- [x] **Gesamtprüfung „Schrift über Kachelrand“**: Skript, das in allen Spielen und auf der Startseite misst, ob ein Text über den Rand seiner Kachel/seines Buttons ragt (390×844 und 375×667, DE/EN, Party/Normal, lange Namen). Fundstellen in einem neuen Block v190 beheben
+- [x] Notizen aus `docs/block-notizen/` als Einträge in `docs/STAND.md` und `README.md` übernehmen, Ordner danach löschen
+- [x] Leere Platzhalter drin lassen oder entfernen
+- [x] Gesamttest: `npm run -s overflow`, ein paar Duell-Minispiele per `test-duel`, jedes geänderte Spiel einmal starten, Konsole fehlerfrei (DE/EN)
+- [x] Committen, pushen, Worktrees aufräumen; Timon sagen: `npm run ios`; Timon an die Auslosungs-Entwürfe aus Block 40 erinnern
 
 ---
 

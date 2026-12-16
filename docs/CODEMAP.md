@@ -37,7 +37,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 - **Sprache DE/EN:** `I18N` 3593 · `dlT` 4067
 - **Spieler (global):** `PLY` 4830 · `plBtn` 4838 · `plxH` 5222 · `plxOpen` 5235 · `plxBuild` 5225, 5722 · `plxClose` 5243
 - **Ton / Vibration / Stimme:** `TFSnd` 5410 · `TFS` 5419 · `TFH` 5312 · `tfVoice` 5456 · `tfVoiceN` 5457, 5603 · `tfBeep` 5602
-- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3585, 5153, 6743, 8876, 9185
+- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3585, 5153, 6743, 8876, 9185, 9263
 - **Premium / Werbung:** `openPW` 3398 · `proDraw` 3396, 5851
 
 ## Änderungsblöcke (vNNN, neueste unten)
@@ -197,6 +197,8 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v188js` | 9224 | v188js (Block 39) |
 | `v189` | 9248 | – |
 | `v189js` | 9249 | – |
+| `v190` | 9252 | v190 (Block 41, 16.12.2026): Namen nicht mehr mit „…“ abschneiden, sondern umbrechen/verkleinern (v190js). Duell-Ergebnis „bekommt N Strafpunkte“ bricht um. |
+| `v190js` | 9261 | v190js (Block 41): Text, der nicht in seine Kachel passt, wird verkleinert (bis 45 %, nicht unter 7 px). |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
+`skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)

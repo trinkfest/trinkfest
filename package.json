@@ -23,7 +23,8 @@
     "horse-online": "node scripts/tf-horse-online.js",
     "p8": "node scripts/tf-p8.js",
     "test-sek": "node scripts/tf-sek.js",
-    "test-circle": "node scripts/test-circle.js"
+    "test-circle": "node scripts/test-circle.js",
+    "textrand": "node scripts/tf-textrand.js"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.3.0",

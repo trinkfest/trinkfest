@@ -1602,7 +1602,7 @@ function fit(el){
     var cw=el.clientWidth,sw=el.scrollWidth;
     if(!cw||sw<=cw+1)return;
     var fs=parseFloat(getComputedStyle(el).fontSize);if(!fs)return;
-    var f=Math.max(.62,cw/sw);
+    var f=Math.max(.45,cw/sw);
     el.style.fontSize=(fs*f).toFixed(2)+'px';
   }catch(e){}
 }
@@ -9248,4 +9248,33 @@ var k0=DLRUN.cap;DLRUN.cap=function(c){c.dar.classList.add('v188cap');return k0.
 <style id="v189"></style>
 <script id="v189js"></script>
 <!-- ===== Ende Block 40 ===== -->
+<!-- ===== Block 41 (v190): Schrift über Kachelrand – Korrekturen nach dem Zusammenführen ===== -->
+<style id="v190">/* v190 (Block 41, 16.12.2026): Namen nicht mehr mit „…“ abschneiden, sondern umbrechen/verkleinern (v190js). Duell-Ergebnis „bekommt N Strafpunkte“ bricht um. */
+#gm3 #bch .v184n{white-space:normal;text-overflow:clip;overflow-wrap:normal;line-height:1.1}
+#gm4 .ch .chn,#gm5 .ch .chn{max-width:120px;text-overflow:clip}
+.tn b,.wftn b,#arm b,.nn2{text-overflow:clip}
+#gm15 .v160t b{overflow-wrap:normal;-webkit-line-clamp:3;line-height:1.15}
+#gm15 #d-gs .v160t.v190ni .dic{display:none}/* Symbol weg, wenn der Titel sonst nicht passt */
+.rsx .rbd span{min-width:0}
+.rsx .rbd em{white-space:normal;text-align:right;flex:0 1 auto;max-width:46%;line-height:1.15}
+</style>
+<script id="v190js">/* v190js (Block 41): Text, der nicht in seine Kachel passt, wird verkleinert (bis 45 %, nicht unter 7 px). */
+(function(){try{
+function fit(el,hoch,min){if(!el||!el.isConnected)return;el.style.fontSize='';if(!el.clientWidth)return;
+ var fs=parseFloat(getComputedStyle(el).fontSize),lo=Math.max(fs*.45,min||7),n=0;
+ while((el.scrollWidth>el.clientWidth+.5||(hoch&&el.scrollHeight>el.clientHeight+.5))&&fs>lo&&n++<40){fs-=.5;el.style.fontSize=fs+'px'}}
+window.v190fit=fit;
+var SEL='.ch .chn,.v184n';/* .tn b usw. verkleinert schon der alte fit() (Grenze jetzt 45 %) */
+function run(p){p.querySelectorAll(SEL).forEach(function(e){fit(e)})}
+var wait=new Set(),raf=0;
+function plan(p){wait.add(p);if(!raf)raf=requestAnimationFrame(function(){raf=0;wait.forEach(run);wait.clear()})}
+document.querySelectorAll('.gm').forEach(function(p){if(p.id=='gm15')return;
+ new MutationObserver(function(){if(p.classList.contains('on'))plan(p)}).observe(p,{childList:true,subtree:true,characterData:true})});
+/* Duell: Titel der kommenden Spiele (Kachel oben) verkleinern statt „Haupt-städ…“ */
+var gs=document.getElementById('d-gs'),gr=0,gn=0;function gf(){gr=0;var nb=0;gs.querySelectorAll('.v160t b').forEach(function(e){var t=e.closest('.v160t');t.classList.remove('v190ni');if(!e.clientWidth){nb=1;return}fit(e,0,8);
+ if(e.scrollWidth>e.clientWidth+.5){t.classList.add('v190ni');fit(e,0,8)}});if(nb&&gn++<15)setTimeout(gf,100)}
+if(gs)new MutationObserver(function(){gn=0;if(!gr)gr=requestAnimationFrame(gf)}).observe(gs,{childList:true,subtree:true,characterData:true});
+}catch(e){console.error('v190',e)}})();
+</script>
+<!-- ===== Ende Block 41 ===== -->
 </body></html>

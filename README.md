@@ -440,3 +440,12 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 ### v176 – Block 27 (Emoji Raten: lila LED um die Kachel)
 - Bunter LED-Rand im Emoji-Spiel wieder raus.
 - Emoji-Raten-Kachel hat den normalen Neon-Rand wie alle Kacheln, nur in Violett (ohne Animation).
+
+### v177–v190 – Blöcke 28–41 (zusammengeführt am 16.12.2026)
+- Startseite: Neon-Logo, Schnee, Duell-Cover mit Herz; untere Leiste weg, neue Favoriten-Kachel mit fliegendem Herz.
+- Kopfleiste: ?-Knopf überall mit ausführlicheren Regeln; Dreh-Knopf so groß wie ?; Circle: Dreh-Knopf neben ?.
+- Online-Lobbys mit Profilbildern; Sekunden schätzen mit Start/Stopp und Zurück statt Exit; Pferderennen startet mit Online-Menü.
+- Kategorie-Menüs (Boom, Wer würde eher, Emoji raten), Emoji an einem Handy mit 3/5/10 Runden; Schätzfragen mit neuen Kategorien und Drink-Fragen.
+- Circle: chaotischer Kreis, Stapel, Kreis aufbrechen = Kingscup. Old Nick: Abgeben/Weiterspielen; Ass ziehen mit großen Karten. Busfahren auf einer Seite mit „Getrunken“-Bestätigung.
+- Duelle: Wett-Bildschirm neu, Trink-Duell seltener, Minispiele verbessert; Auslosungs-Entwürfe in `docs/auslosung-entwuerfe/` (Slot-Maschine gewählt).
+- v190: Prüfung „Schrift über Kachelrand“ (`npm run -s textrand`); lange Namen werden umgebrochen oder verkleinert statt mit „…“ abgeschnitten.

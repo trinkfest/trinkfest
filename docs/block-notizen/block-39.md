@@ -1,2 +1,0 @@
-# Block 39 (v188) – Duelle: Minispiele
-SSP: „Wer hat gewonnen?“ über der Auswahl, lange Namen brechen um. Linien: schwere Formen 8 s (kleine Ersetzung `let tl=sh.h?8:DRAW`). Drei gewinnt: Name am Zug groß (über dem Dreh-Knopf), Dreh-Knopf 50 px, Brett beim Rundenstart zum Startspieler gedreht. Tic Tac Toe: großes „Unentschieden“ für beide Seiten. Hauptstädte: Spielstand mittig zur Bildschirmmitte (lag im Test nicht auf dem Button – am iPhone prüfen). Test: `node scripts/tf-duel39.js`.
