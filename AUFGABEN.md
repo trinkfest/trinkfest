@@ -156,6 +156,8 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 
 *Grenzen:* `index.html` nicht anfassen; der eigene Platzhalter v189 bleibt leer (wird beim Einbau später benutzt).
 
+**Entschieden (Timon, 16.12.2026): Entwurf 3 – Slot-Maschine** (`docs/auslosung-entwuerfe/3-slot.html`). Einbau in v189 erst nach Block 41 (eigener Block, Opus).
+
 ## Block 41 – Zusammenführen (erst wenn 28–40 fertig sind, Sonnet)
 - [ ] Branches der Blöcke 28–40 nacheinander in `main` mergen (Reihenfolge egal)
 - [ ] Konflikte in `docs/CODEMAP.md` nicht von Hand lösen: `node scripts/graphify-prep.js && node scripts/codemap.js` und die neu erzeugte Datei nehmen
