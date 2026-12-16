@@ -8518,8 +8518,71 @@ html .ht[onclick="hsGo(10)"]{--g:#9b4dff!important;--gl:color-mix(in srgb,#9b4df
 <script id="v178js"></script>
 <!-- ===== Ende Block 29 ===== -->
 <!-- ===== Platz fuer Block 30 (v179): nur hier dran arbeiten ===== -->
-<style id="v179"></style>
-<script id="v179js"></script>
+<style id="v179">/* v179 (Block 30): Kopfleiste im Spiel – ?-Knopf und Dreh-Knopf */
+/* ?-Knopf auch in den Startmenüs von Emoji-Raten und Sekunden schätzen */
+#gm6[data-v=md] .qm,#gm7[data-v=msu] .qm{display:grid}
+/* Old Nick: im laufenden Spiel kein ? (im Startmenü bleibt er) */
+#gm3:not([data-v=su]) .foam .qm{display:none}
+/* Duell: Dreh-Knopf genau so groß wie das ? (Rand zählt zur Breite) */
+#gm15 .foam .v174rot{box-sizing:border-box}
+</style>
+<script id="v179js">
+/* v179 (Block 30): ausführlichere Spielregeln für Emoji-Raten, Sekunden schätzen, Zungenbrecher */
+(function(){try{
+var H=I18N.help||(I18N.help={});
+function ol(a){return '<ol>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'}
+function set(k,de,en){HELP[k].h=ol(de);if(H[k])H[k].h=ol(en)}
+set('emoji',[
+ 'Die Emojis zeigen einen Film, eine Serie oder eine Person. Die Kategorie steht dabei.',
+ '<b>Online:</b> Einer tippt auf „Raum erstellen“, die anderen treten mit QR-Code oder Raumcode bei. Jeder rät am eigenen Handy.',
+ 'Tippe deine Lösung ein und sende sie ab. Du darfst oft raten, die anderen sehen die letzten Versuche. Kleine Tippfehler sind nicht schlimm.',
+ '<b>An einem Handy:</b> Alle schauen auf dasselbe Handy und rufen die Lösung laut. Tippt die Karte an, um sie umzudrehen, und dann auf den Namen der Person, die zuerst richtig lag.',
+ '<b>Hinweise:</b> nach 10, 20 und 30 Sekunden, jeder verrät mehr. Zuletzt seht ihr Lücken mit einzelnen Buchstaben. Nach 40 Sekunden kommt die Lösung.',
+ '<b>Wer trinkt:</b> Wer zuerst richtig liegt, verteilt <b>2 Schlücke</b> an die anderen. Liegt niemand richtig, trinkt keiner.'
+],[
+ 'The emojis show a movie, a series or a person. The category is shown with them.',
+ '<b>Online:</b> One player taps “Create room”, the others join with the QR code or room code. Everyone guesses on their own phone.',
+ 'Type your answer and send it. You can guess as often as you like, the others see the latest tries. Small typos are fine.',
+ '<b>One phone:</b> Everyone looks at the same phone and shouts the answer. Tap the card to flip it, then tap the name of whoever was right first.',
+ '<b>Hints:</b> after 10, 20 and 30 seconds, each one reveals more. The last shows blanks with a few letters. After 40 seconds the answer appears.',
+ '<b>Who drinks:</b> Whoever is right first hands out <b>2 sips</b>. If nobody is right, nobody drinks.'
+]);
+set('sek',[
+ 'Stoppe die Zielzeit nach Gefühl. Du siehst keine Uhr.',
+ 'Tippe auf den Knopf zum Starten und noch einmal, wenn du denkst, die Zeit ist um.',
+ '<b>An einem Handy:</b> Tragt eure Namen ein. Jeder bekommt eine eigene Zielzeit, alle liegen nah beieinander (zum Beispiel 10, 11 und 12 Sekunden). Nach deinem Stopp gibst du das Handy weiter. Die Auflösung kommt erst, wenn alle dran waren.',
+ '<b>Online:</b> Einer erstellt einen Raum, die anderen treten mit QR-Code oder Raumcode bei. Der Host startet, alle bekommen dieselbe Zielzeit und stoppen am eigenen Handy.',
+ '<b>Wer trinkt:</b> Wer am nächsten dran ist, trinkt nichts. Der Zweite trinkt <b>1 Schluck</b>, alle anderen <b>2 Schlücke</b>. Das gilt auch, wenn du gar nicht stoppst.'
+],[
+ 'Stop at the target time by feel. You don’t see a clock.',
+ 'Tap the button to start and tap again when you think the time is up.',
+ '<b>One phone:</b> Enter your names. Everyone gets their own target time, all close together (for example 10, 11 and 12 seconds). After stopping, pass the phone on. Results appear once everyone has played.',
+ '<b>Online:</b> One player creates a room, the others join with the QR code or room code. The host starts, everyone gets the same target time and stops on their own phone.',
+ '<b>Who drinks:</b> Whoever is closest drinks nothing. Second place drinks <b>1 sip</b>, everyone else <b>2 sips</b>. That also applies if you never stop.'
+]);
+set('zunge',[
+ 'Gespielt wird reihum an <b>einem Handy</b> (kein Online-Modus). Tragt vorher eure Namen ein.',
+ 'Wer dran ist, tippt auf die Karte. Sie dreht sich um und zeigt den Zungenbrecher.',
+ 'Sag ihn laut und ohne Stocken. Die anderen hören zu und entscheiden, ob es geklappt hat.',
+ 'Geklappt? Tippe auf <b>Geschafft</b>. Du trinkst nichts.',
+ '<b>Wer trinkt:</b> Verhaspelt? Tippe auf <b>Nicht geschafft</b> und trink <b>3 Schlücke</b>.',
+ 'Danach gibst du das Handy weiter. Das Spiel hat kein Ende, hört auf, wann ihr wollt.'
+],[
+ 'Take turns on <b>one phone</b> (there is no online mode). Enter your names first.',
+ 'When it’s your turn, tap the card. It flips and shows the tongue twister.',
+ 'Say it out loud without stumbling. The others listen and decide whether you made it.',
+ 'Made it? Tap the success button. You drink nothing.',
+ '<b>Who drinks:</b> Stumbled? Tap the fail button and drink <b>3 sips</b>.',
+ 'Then pass the phone on. There is no end, stop whenever you like.'
+]);
+/* Circle: Dreh-Knopf auf gleicher Höhe direkt links neben das ? (beide Plätze aus dem ? gemessen) */
+function rtPlace(){var g=document.getElementById('gm'),q=g.querySelector('.foam .qm'),b=g.querySelector('.foam .rt');
+ if(!q||!b||!q.offsetWidth)return;var t=q.offsetTop+'px',l=(q.offsetLeft-q.offsetWidth-6)+'px';
+ if(b.style.top!=t)b.style.top=t;if(b.style.left!=l){b.style.left=l;b.style.right='auto'}}
+new MutationObserver(rtPlace).observe(document.getElementById('gm'),{attributes:true,attributeFilter:['class','data-v']});
+window.addEventListener('resize',rtPlace);setInterval(rtPlace,400);
+}catch(e){console.error('v179',e)}})();
+</script>
 <!-- ===== Ende Block 30 ===== -->
 <!-- ===== Platz fuer Block 31 (v180): nur hier dran arbeiten ===== -->
 <style id="v180"></style>
