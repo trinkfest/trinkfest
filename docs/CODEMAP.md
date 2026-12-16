@@ -29,7 +29,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm11` | Einstellungen |  | 2071 | `view11` 2644 · `hapToggle` 5319 · `sndToggle` 5424 · `pfSave` 3860 |
 | `#gm12` | Anmelden | au…, auth… | 2111 | `authEmail` 2672 · `authOAuth` 2668 · `auMode` 2666 |
 
-**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213, 7300 · `trace` 4326, 7425 · `simon` 4356 · `bomb` 4415, 6295 · `stop` 4434, 6308, 7463 · `circle` 4459, 6293 · `four` 4476, 6375, 7038, 7475 · `ttt` 4498 · `flag` 4681, 7543 · `cap` 4682, 7544 · `rps` 4690, 7433 · `arm` 4691, 6394, 7466 · `exen` 4695, 6436 · `where` 4785
+**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213, 7300 · `trace` 4326, 7425 · `simon` 4356 · `bomb` 4415, 6295 · `stop` 4434, 6308, 7463 · `circle` 4459, 6293 · `four` 4476, 6375, 7038, 7475 · `ttt` 4498, 8590 · `flag` 4681, 7543 · `cap` 4682, 7544, 8595 · `rps` 4690, 7433, 8579 · `arm` 4691, 6394, 7466 · `exen` 4695, 6436 · `where` 4785
 
 ## Globale Bausteine
 - **Startseite / Navigation:** `hub` 2322 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3080, 5505 · `openG` 3504 · `closeG` 3505 · `hSet` 2327 · `showHelp` 3386
@@ -193,10 +193,9 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v186js` | 8550 | – |
 | `v187` | 8553 | – |
 | `v187js` | 8554 | – |
-| `v188` | 8557 | – |
-| `v188js` | 8558 | – |
-| `v189` | 8561 | – |
-| `v189js` | 8562 | – |
+| `v188` | 8557 | v188 CSS (Block 39): Duell-Minispiele |
+| `v188js` | 8576 | v188js (Block 39) |
+| `v189` | 8600 | – |
+| `v189js` | 8601 | – |
 
-## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
+_(Code-Karte fehlt – `graphify update analyse`)_
