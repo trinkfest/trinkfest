@@ -37,7 +37,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 - **Sprache DE/EN:** `I18N` 3595 · `dlT` 4069
 - **Spieler (global):** `PLY` 4832 · `plBtn` 4840 · `plxH` 5224 · `plxOpen` 5237 · `plxBuild` 5227, 5724 · `plxClose` 5245
 - **Ton / Vibration / Stimme:** `TFSnd` 5412 · `TFS` 5421 · `TFH` 5314 · `tfVoice` 5458 · `tfVoiceN` 5459, 5605 · `tfBeep` 5604
-- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3587, 5155, 6745
+- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3587, 5155, 6745, 8600
 - **Premium / Werbung:** `openPW` 3400 · `proDraw` 3398, 5853
 
 ## Änderungsblöcke (vNNN, neueste unten)
@@ -191,12 +191,11 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v185js` | 8546 | – |
 | `v186` | 8549 | – |
 | `v186js` | 8550 | – |
-| `v187` | 8553 | – |
-| `v187js` | 8554 | – |
-| `v188` | 8557 | – |
-| `v188js` | 8558 | – |
-| `v189` | 8561 | – |
-| `v189js` | 8562 | – |
+| `v187` | 8553 | v187 (Block 38): Duelle – Wett-Bildschirm, ausgeschriebene Namen, weiches Leuchten unter Start |
+| `v187js` | 8590 | v187js (Block 38) |
+| `v188` | 8620 | – |
+| `v188js` | 8621 | – |
+| `v189` | 8624 | – |
+| `v189js` | 8625 | – |
 
-## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
+_(Code-Karte fehlt – `graphify update analyse`)_
