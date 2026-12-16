@@ -8538,8 +8538,68 @@ html .ht[onclick="hsGo(10)"]{--g:#9b4dff!important;--gl:color-mix(in srgb,#9b4df
 <script id="v183js"></script>
 <!-- ===== Ende Block 34 ===== -->
 <!-- ===== Platz fuer Block 35 (v184): nur hier dran arbeiten ===== -->
-<style id="v184"></style>
-<script id="v184js"></script>
+<style id="v184">/* v184 (Block 35): Old Nick + Ass ziehen */
+/* Old Nick: Namens-Kacheln immer ganz sichtbar, Feld wird bei Bedarf kleiner (v184Nick) */
+#gm3 #b-pl{justify-content:flex-start;padding-bottom:4px}
+#gm3 #b-pl>*{flex-shrink:0}
+#gm3 #bch{gap:3px;padding:2px 8px 4px}
+#gm3 #bch .ch{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:0;padding:2px 7px}
+#gm3 #bch .v184n{min-width:0;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gm3 #bch .ch b{flex:none}
+#gm3 #bch.v184g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#gm3 #brm{min-height:22px;margin:2px 0 4px}
+/* Old Nick: nach 3 Karten Abgeben / Weiterspielen */
+#gm3 #bctr .v184h button{display:block;width:150px;margin:10px auto 0;padding:9px 6px;border-radius:99px;font:900 15px var(--fn);color:#fff;cursor:pointer}
+#gm3 #bctr .v184h .bt2{margin-top:6px;padding:9px 6px;border-width:2px;font-size:15px}
+#gm3 #bctr .v184h .v184go{background:#2f6fd6;border:2px solid #fff;box-shadow:0 3px 0 #1b4488}
+/* Ass ziehen: Stapel und gezogene Karte gross (--v184w wird passend gemessen) */
+#gm4{--v184w:128px}
+#gm4 #a-pl .stg{gap:12px}
+#gm4 #a-pl .pk,#gm4 #a-pl .dcw{width:var(--v184w);height:calc(var(--v184w) * 1.4);flex:none}
+#gm4 #a-pl .pkn{font-size:calc(var(--v184w) * .26)}
+#gm4 #a-pl .dcw .dcd{font-size:calc(var(--v184w) * .42)}
+#gm4 #a-pl .dcw .dcd small{font-size:calc(var(--v184w) * .38)}
+/* sehr viele Spieler: Asse-Reihe und Namens-Kacheln kompakter, damit die Karten gross bleiben */
+#gm4 #a-pl.v184t .aas span{width:36px;height:48px;font-size:14px}
+#gm4 #a-pl.v184t #ach{gap:2px;row-gap:2px;padding:2px 6px 4px}
+#gm4 #a-pl.v184t #ach .ch{padding:1px 5px;font-size:8px}
+#gm4 #a-pl.v184t #arm{min-height:26px;margin:0}
+</style>
+<script id="v184js">/* v184js (Block 35): Old Nick + Ass ziehen */
+(function(){try{
+function $(i){return document.getElementById(i)}
+/* ---- Old Nick: Platz messen ---- */
+function nickFit(){var pl=$('b-pl'),bd=$('bd3');if(!pl||!pl.clientHeight)return;bd.style.zoom='';
+ var cs=getComputedStyle(pl),rest=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+ [].forEach.call(pl.children,function(e){var s=getComputedStyle(e);if(s.position=='absolute'||s.position=='fixed'||s.display=='none')return;
+  rest+=parseFloat(s.marginTop)+parseFloat(s.marginBottom)+(e==bd?0:e.offsetHeight)});
+ var z=(pl.clientHeight-rest-2)/bd.offsetHeight;if(z<1)bd.style.zoom=Math.max(.6,z).toFixed(3)}
+function later(f){requestAnimationFrame(f);setTimeout(f,120);setTimeout(f,450)}
+window.bchips=function(){bch.classList.toggle('v184g',BP.length>8);
+ bch.innerHTML=BP.map(function(n,i){return '<span class="ch'+(i==bcur?' on':'')+(bout[i]?' out':'')+'"><span class="v184n">'+n+'</span> <b>'+(bex[i]?'Raus':btally[i]+' 🍺')+'</b></span>'}).join('');later(nickFit)};
+/* Nach 3 richtigen Karten: Karten aus, "Abgeben" oder "Weiterspielen" */
+function hold(){bph='hold';document.querySelectorAll('#gm3 .sc.act,#gm3 .sc.sel').forEach(function(e){e.classList.remove('act','sel')});
+ bctr.innerHTML='<div class="v184h"><small>AM ZUG</small><b class="nn2">'+BP[bcur]+'</b><p>Serie <b>'+bstreak+' ✓</b></p><button class="bt2" onclick="bpass()">✋ Abgeben</button><button class="v184go" onclick="v184Go()">Weiterspielen</button></div>'}
+window.v184Go=function(){if(bph!='hold'||bbusy)return;bph='pick';bstreak=0;bmet=false;bt=-1;brm.textContent='';bmark();bpanel()};
+var _bp=window.bpanel;window.bpanel=function(){if(bph=='hold'){hold();bchips();return}var r=_bp.apply(this,arguments);if(bmet&&bph=='pick')hold();return r};
+/* Ab-10-Fenster: neue Knopf-Texte */
+var _bm=window.bmodal;window.bmodal=function(c,t,x,nx,ex){var r=_bm.apply(this,arguments);if(ex){b3b.textContent=MODE=='cards'?'Weiterspielen':'Trinken + Weiterspielen';b3e.textContent='Exen + Abgeben'}return r};
+var _bx=window.bexit;window.bexit=function(){var who=BP[bcur],r=_bx.apply(this,arguments);brm.textContent=who+' hat geext und gibt ab.';return r};
+/* ---- Ass ziehen: groesstmoegliche Karten, ohne zu scrollen ---- */
+function assFit(){var pl=$('a-pl');if(!pl||!pl.clientHeight)return;var w=128,n=atn.firstElementChild;
+ function set(v){w=v;gm4.style.setProperty('--v184w',v+'px')}
+ function zuvoll(){return pl.scrollHeight>pl.clientHeight+1||(n&&n.offsetHeight+8>atn.clientHeight)}
+ pl.classList.remove('v184t');set(128);
+ while(w>112&&zuvoll())set(w-4);
+ if(zuvoll()){pl.classList.add('v184t');set(128);while(w>84&&zuvoll())set(w-4)}}
+var _an=window.atnr;window.atnr=function(){var r=_an.apply(this,arguments);later(assFit);return r};
+var _ad=window.adraw;window.adraw=function(){var r=_ad.apply(this,arguments);later(assFit);return r};
+addEventListener('resize',function(){setTimeout(function(){nickFit();assFit()},500)});
+/* Englisch */
+try{i18D.set('✋ Abgeben','✋ Pass on');i18D.set('Exen + Abgeben','Chug + pass on');i18D.set('Trinken + Weiterspielen','Drink + keep playing');i18D.set('Weiterspielen','Keep playing');
+ i18F.push([/^(.+) hat geext und gibt ab\.$/,function(m){return m[1]+' chugged and passes on.'}])}catch(e){}
+}catch(e){console.warn('v184',e)}})();
+</script>
 <!-- ===== Ende Block 35 ===== -->
 <!-- ===== Platz fuer Block 36 (v185): nur hier dran arbeiten ===== -->
 <style id="v185"></style>

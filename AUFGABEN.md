@@ -102,13 +102,13 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 
 ## Block 35 – Old Nick + Ass ziehen (6 Punkte)
 **Old Nick**
-- [ ] Kacheln um die Spieler dürfen bei vielen Spielern nicht abgeschnitten sein
-- [ ] Nach 3 getippten Karten hören die Karten auf zu leuchten
-- [ ] Button „Weitergeben“ heißt jetzt „Abgeben“; darunter neuer Button „Weiterspielen“ → Karten leuchten wieder; wiederholt sich, bis der Spieler abgibt
-- [ ] Ab-10-Schlücke-Ansicht: „Weiter“ → „Trinken + Weiterspielen“, der Button darunter → „Exen + Abgeben“
+- [x] Kacheln um die Spieler dürfen bei vielen Spielern nicht abgeschnitten sein
+- [x] Nach 3 getippten Karten hören die Karten auf zu leuchten
+- [x] Button „Weitergeben“ heißt jetzt „Abgeben“; darunter neuer Button „Weiterspielen“ → Karten leuchten wieder; wiederholt sich, bis der Spieler abgibt
+- [x] Ab-10-Schlücke-Ansicht: „Weiter“ → „Trinken + Weiterspielen“, der Button darunter → „Exen + Abgeben“
 
 **Ass ziehen**
-- [ ] Aufgedeckte Karten und Stapel deutlich größer
+- [x] Aufgedeckte Karten und Stapel deutlich größer
 
 *Grenzen:* ?-Kachel von Old Nick macht Block 30.
 

@@ -1,0 +1,2 @@
+# Block 35 (v184) – Old Nick + Ass ziehen
+Block v184/v184js, kein Altcode geändert. Old Nick: Namens-Kacheln (ab 9 Spielern 3 Spalten), Feld wird bei Bedarf kleiner; nach 3 richtigen Karten Lichter aus, „Abgeben“ / „Weiterspielen“; ab 10 Schlücken „Trinken + Weiterspielen“ (Strafpunkte: „Weiterspielen“) / „Exen + Abgeben“. Ass ziehen: Stapel + Karte bis 128×179 statt 84×118 (gemessen). Tests: `node scripts/tf-b35.js`, `node scripts/tf-b35-flow.js`. ?-Kachel überdeckt Namen, bis Block 30 gemergt ist. Datei: index.html.
