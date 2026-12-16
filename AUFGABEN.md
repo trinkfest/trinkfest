@@ -85,11 +85,11 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* ?-Erklärung von Emoji raten macht Block 30, Profilbilder Block 31. Gespeicherte alte Auswahl (localStorage) darf nicht mehr auf gelöschte Kategorien zeigen.
 
 ## Block 33 – Schätzfragen: Kategorien + Drink-Fragen (5 Punkte)
-- [ ] Ausgewählte Kategorien leuchten in der Sekundärfarbe (blau)
-- [ ] Erklärungstext im Menü entfernen (Spiel ist selbsterklärend)
-- [ ] Umbenennen: Länder & Orte → Geographie · Natur & Tiere → Natur
-- [ ] „Wissen & Technik“ und die Körper-Fragen zu **einer** Kategorie „Allgemeinwissen“ zusammenlegen
-- [ ] Neue 6. Kategorie „Drink-Fragen“: Schätzfragen über alkoholische Getränke und andere Trink-Themen, ungefähr so viele wie eine bestehende Kategorie, mit korrekten Zahlen (DE und EN)
+- [x] Ausgewählte Kategorien leuchten in der Sekundärfarbe (blau)
+- [x] Erklärungstext im Menü entfernen (Spiel ist selbsterklärend)
+- [x] Umbenennen: Länder & Orte → Geographie · Natur & Tiere → Natur
+- [x] „Wissen & Technik“ und die Körper-Fragen zu **einer** Kategorie „Allgemeinwissen“ zusammenlegen
+- [x] Neue 6. Kategorie „Drink-Fragen“: Schätzfragen über alkoholische Getränke und andere Trink-Themen, ungefähr so viele wie eine bestehende Kategorie, mit korrekten Zahlen (DE und EN)
 
 *Grenzen:* nur Schätzfragen (`#gm13`, `sq…`/`h…`).
 

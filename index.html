@@ -8753,8 +8753,59 @@ draw();echk()})();
 </script>
 <!-- ===== Ende Block 32 ===== -->
 <!-- ===== Platz fuer Block 33 (v182): nur hier dran arbeiten ===== -->
-<style id="v182"></style>
-<script id="v182js"></script>
+<style id="v182">/* v182 (Block 33): Schätzfragen - Kategorien blau, ohne Erklärtexte */
+html #gm13 .ctg .bxc.on{background:rgba(79,195,255,.28);border-color:#4fc3ff;box-shadow:0 0 0 1px #4fc3ff inset,0 0 11px 1px rgba(79,195,255,.7)}
+#gm13 #q-su>p.one,#gm13 #q-lc>p.one,#gm13 #sqTop>.sqsum{display:none}
+#gm13 .ctg .bxc{min-width:0;overflow-wrap:anywhere}
+#gm13.v182n .ctg .bxc[onclick="sqCfgCat('d')"]{display:none}
+</style>
+<script id="v182js">/* v182js (Block 33): neue Kategorien + Drink-Fragen. Im Normal-Modus gibt es keine Drink-Fragen. */
+(function(){
+Object.keys(SQK).forEach(k=>delete SQK[k]);
+Object.assign(SQK,{"g":["🌍","Geographie"],"n":["🐘","Natur"],"a":["🧠","Allgemeinwissen"],"s":["⚽","Sport"],"h":["📜","Geschichte"],"d":["🍻","Drink-Fragen"]});
+const MOVE=["Wie viel Prozent Alkohol hat ein klassischer Wodka?","Wie viel Alkohol enthält ein Pils ungefähr?","Wie viel Prozent Alkohol hat Wein im Durchschnitt?","Wie viele Kalorien hat ein Bier (0,5 Liter Pils) ungefähr?","Wie viel Zucker steckt in einer 0,33-Liter-Dose Cola?"];
+SQD.forEach(q=>{if(q[0]=='k'||q[0]=='t')q[0]='a';if(MOVE.includes(q[1]))q[0]='d'});
+SQD.push(
+["d","Wie viel Prozent Alkohol muss Wodka in der EU mindestens haben?","%",37.5],
+["d","Wie viel Prozent Alkohol muss Whisky in der EU mindestens haben?","%",40],
+["d","Wie viel Prozent Alkohol hat Jägermeister?","%",35],
+["d","Aus wie vielen Kräutern und Zutaten wird Jägermeister gemacht?","",56],
+["d","Wie viel Prozent Alkohol hat Aperol (in Deutschland)?","%",11],
+["d","Wie viel Prozent Alkohol hat Campari (in Deutschland)?","%",25],
+["d","Wie viel Prozent Alkohol hat Baileys Original?","%",17],
+["d","Wie viel Prozent Alkohol hat ein Guinness vom Fass?","%",4.2],
+["d","Wie viele Sekunden soll das perfekte Zapfen eines Guinness ungefähr dauern?","Sek.",120],
+["d","Über wie viele Jahre lief der Pachtvertrag, den Arthur Guinness für seine Brauerei unterschrieb?","Jahre",9000],
+["d","Zu wie viel Prozent muss Tequila mindestens aus blauer Agave hergestellt sein?","%",51],
+["d","Wie viele Jahre muss Scotch Whisky mindestens im Fass reifen?","Jahre",3],
+["d","Wie viele Liter fasst ein klassisches Barrique-Weinfass?","l",225],
+["d","Wie viele Liter fasst eine Magnum-Flasche?","l",1.5],
+["d","Wie viele Liter fasst eine Jeroboam-Champagnerflasche?","l",3],
+["d","Wie viel Bar Druck herrscht ungefähr in einer Champagnerflasche?","bar",6],
+["d","Wie viele Zacken hat ein normaler Kronkorken?","",21],
+["d","Wie viele Milliliter passen in ein klassisches Kölsch-Glas?","ml",200],
+["d","Wie viele Milliliter hat ein britisches Pint?","ml",568],
+["d","Wie viele Milliliter hat ein amerikanisches Pint?","ml",473],
+["d","Wie viele Brauereien gibt es in Deutschland ungefähr?","",1500],
+["d","Wie viele Maß Bier wurden beim Oktoberfest 2024 ungefähr getrunken?","Mio.",7],
+["d","Wie viele Weinanbaugebiete für Qualitätswein gibt es in Deutschland?","",13],
+["d","Wie viele Kilokalorien hat ein Gramm reiner Alkohol ungefähr?","kcal",7],
+["d","Bei wie viel Grad Celsius siedet reiner Alkohol (Ethanol)?","°C",78],
+["d","Wie viel Promille baut der Körper pro Stunde ungefähr ab?","‰",0.15],
+["d","Ab wie viel Promille ist man in Deutschland beim Autofahren absolut fahruntüchtig?","‰",1.1],
+["d","Ab wie viel Promille ist man in Deutschland beim Fahrradfahren absolut fahruntüchtig?","‰",1.6],
+["d","Ab welchem Alter darf man in den USA Alkohol kaufen?","Jahre",21],
+["d","Wie viele Jahre dauerte die Prohibition in den USA?","Jahre",13],
+["d","Wie viel Milligramm Koffein stecken in einer 250-ml-Dose Red Bull?","mg",80],
+["d","In welchem Jahr wurde das bayerische Reinheitsgebot erlassen?","",1516,1],
+["d","In welchem Jahr wurde das erste Pils in Pilsen gebraut?","",1842,1],
+["d","In welchem Jahr wurde Coca-Cola erfunden?","",1886,1]);
+Object.entries({"Geographie":"Geography","🌍 Geographie":"🌍 Geography","Natur":"Nature","🐘 Natur":"🐘 Nature","Allgemeinwissen":"General knowledge","🧠 Allgemeinwissen":"🧠 General knowledge","Drink-Fragen":"Drinks","🍻 Drink-Fragen":"🍻 Drinks","Wie viel Prozent Alkohol muss Wodka in der EU mindestens haben?":"What is the minimum alcohol content of vodka in the EU?","Wie viel Prozent Alkohol muss Whisky in der EU mindestens haben?":"What is the minimum alcohol content of whisky in the EU?","Wie viel Prozent Alkohol hat Jägermeister?":"What is the alcohol content of Jägermeister?","Aus wie vielen Kräutern und Zutaten wird Jägermeister gemacht?":"How many herbs and ingredients go into Jägermeister?","Wie viel Prozent Alkohol hat Aperol (in Deutschland)?":"What is the alcohol content of Aperol (in Germany)?","Wie viel Prozent Alkohol hat Campari (in Deutschland)?":"What is the alcohol content of Campari (in Germany)?","Wie viel Prozent Alkohol hat Baileys Original?":"What is the alcohol content of Baileys Original?","Wie viel Prozent Alkohol hat ein Guinness vom Fass?":"What is the alcohol content of a draught Guinness?","Wie viele Sekunden soll das perfekte Zapfen eines Guinness ungefähr dauern?":"About how many seconds should pouring the perfect Guinness take?","Über wie viele Jahre lief der Pachtvertrag, den Arthur Guinness für seine Brauerei unterschrieb?":"How many years did the lease that Arthur Guinness signed for his brewery run?","Zu wie viel Prozent muss Tequila mindestens aus blauer Agave hergestellt sein?":"At least what percentage of tequila has to come from blue agave?","Wie viele Jahre muss Scotch Whisky mindestens im Fass reifen?":"How many years does Scotch whisky have to mature in the cask at least?","Wie viele Liter fasst ein klassisches Barrique-Weinfass?":"How many litres does a classic barrique wine barrel hold?","Wie viele Liter fasst eine Magnum-Flasche?":"How many litres does a magnum bottle hold?","Wie viele Liter fasst eine Jeroboam-Champagnerflasche?":"How many litres does a Jeroboam champagne bottle hold?","Wie viel Bar Druck herrscht ungefähr in einer Champagnerflasche?":"About how many bar of pressure are inside a champagne bottle?","Wie viele Zacken hat ein normaler Kronkorken?":"How many teeth does a standard crown cap have?","Wie viele Milliliter passen in ein klassisches Kölsch-Glas?":"How many millilitres fit into a classic Kölsch glass?","Wie viele Milliliter hat ein britisches Pint?":"How many millilitres are in a British pint?","Wie viele Milliliter hat ein amerikanisches Pint?":"How many millilitres are in an American pint?","Wie viele Brauereien gibt es in Deutschland ungefähr?":"About how many breweries are there in Germany?","Wie viele Maß Bier wurden beim Oktoberfest 2024 ungefähr getrunken?":"About how many litre mugs of beer were drunk at Oktoberfest 2024?","Wie viele Weinanbaugebiete für Qualitätswein gibt es in Deutschland?":"How many wine regions for quality wine does Germany have?","Wie viele Kilokalorien hat ein Gramm reiner Alkohol ungefähr?":"About how many kilocalories does one gram of pure alcohol have?","Bei wie viel Grad Celsius siedet reiner Alkohol (Ethanol)?":"At how many degrees Celsius does pure alcohol (ethanol) boil?","Wie viel Promille baut der Körper pro Stunde ungefähr ab?":"About how much blood alcohol (per mille) does the body break down per hour?","Ab wie viel Promille ist man in Deutschland beim Autofahren absolut fahruntüchtig?":"From what per mille level are you legally unfit to drive in any case in Germany?","Ab wie viel Promille ist man in Deutschland beim Fahrradfahren absolut fahruntüchtig?":"From what per mille level are you legally unfit to cycle in Germany?","Ab welchem Alter darf man in den USA Alkohol kaufen?":"From what age can you buy alcohol in the USA?","Wie viele Jahre dauerte die Prohibition in den USA?":"How many years did Prohibition in the USA last?","Wie viel Milligramm Koffein stecken in einer 250-ml-Dose Red Bull?":"How many milligrams of caffeine are in a 250 ml can of Red Bull?","In welchem Jahr wurde das bayerische Reinheitsgebot erlassen?":"In which year was the Bavarian beer purity law passed?","In welchem Jahr wurde das erste Pils in Pilsen gebraut?":"In which year was the first Pilsner brewed in Pilsen?","In welchem Jahr wurde Coca-Cola erfunden?":"In which year was Coca-Cola invented?"}).forEach(([k,v])=>{I18N.D[k]=v;i18D.set(k,v)});
+const sync=()=>{const n=MODE=='cards';gm13.classList.toggle('v182n',n);if(n&&SQH){const a=SQH.cfg.c,i=a.indexOf('d');if(i>=0)a.splice(i,1)}};
+const draw=sqLobbyDraw;sqLobbyDraw=function(){sync();return draw.apply(this,arguments)};
+const start=hStart;hStart=function(){sync();return start.apply(this,arguments)};
+})();
+</script>
 <!-- ===== Ende Block 33 ===== -->
 <!-- ===== Platz fuer Block 34 (v183): nur hier dran arbeiten ===== -->
 <style id="v183"></style>
