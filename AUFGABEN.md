@@ -69,18 +69,18 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 
 ## Block 32 – Kategorie-Menüs: Boom, Wer würde eher, Emoji raten (8 Punkte)
 **Boom (Kategorien-Seite beim Öffnen)**
-- [ ] Umbenennen: Länder & Städte → Geographie · Film & TV → Film · Tiere & Natur → Natur · Party & Feiern → Party · Wissen & Dinge → Allgemeinwissen · Lustig & Peinlich → Lustig (DE und EN)
-- [ ] „Essen & Trinken“ und „Zuhause & Alltag“ löschen (Kategorien und ihre Wörter)
-- [ ] Umrandung der Kategorien in derselben Orange-Farbe wie die anderen Boom-Kacheln
-- [ ] Am Anfang ist keine Kategorie ausgewählt (Start erst möglich, wenn mindestens eine gewählt ist)
+- [x] Umbenennen: Länder & Städte → Geographie · Film & TV → Film · Tiere & Natur → Natur · Party & Feiern → Party · Wissen & Dinge → Allgemeinwissen · Lustig & Peinlich → Lustig (DE und EN)
+- [x] „Essen & Trinken“ und „Zuhause & Alltag“ löschen (Kategorien und ihre Wörter)
+- [x] Umrandung der Kategorien in derselben Orange-Farbe wie die anderen Boom-Kacheln
+- [x] Am Anfang ist keine Kategorie ausgewählt (Start erst möglich, wenn mindestens eine gewählt ist)
 
 **Wer würde eher**
-- [ ] Ausgewählte Kategorien leuchten in der Sekundärfarbe (helles Violett)
+- [x] Ausgewählte Kategorien leuchten in der Sekundärfarbe (helles Violett)
 
 **Emoji raten**
-- [ ] Ausgewählte Kategorien leuchten in der Sekundärfarbe
-- [ ] Am Anfang ist keine Kategorie ausgewählt
-- [ ] Rundenzahl wählbar: 3, 5 oder 10
+- [x] Ausgewählte Kategorien leuchten in der Sekundärfarbe
+- [x] Am Anfang ist keine Kategorie ausgewählt
+- [x] Rundenzahl wählbar: 3, 5 oder 10
 
 *Grenzen:* ?-Erklärung von Emoji raten macht Block 30, Profilbilder Block 31. Gespeicherte alte Auswahl (localStorage) darf nicht mehr auf gelöschte Kategorien zeigen.
 
