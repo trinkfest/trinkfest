@@ -60,10 +60,10 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 
 ## Block 31 – Online-Lobbys + Sekunden schätzen (4 Punkte, online)
 *Dieser Block ist zuständig für die gemeinsame Online-Lobby.*
-- [ ] In allen Online-Lobbys immer die Profilbilder der Spieler zeigen (bei Sekunden schätzen fehlten sie) – alle Online-Spiele prüfen: Emoji raten, Sekunden schätzen, Schätzfragen, Busfahren, Kartenchaos, Pferderennen, Duell
-- [ ] Sekunden schätzen online: grüner Button heißt „Start“, roter Button „Stopp“
-- [ ] Nach dem Spiel: Überschrift „Auflösung“ darf nicht unter die iPhone-Kamera rutschen (Safe Area beachten)
-- [ ] Exit-Button entfernen, dafür Zurück-Knopf oben links
+- [x] In allen Online-Lobbys immer die Profilbilder der Spieler zeigen (bei Sekunden schätzen fehlten sie) – alle Online-Spiele prüfen: Emoji raten, Sekunden schätzen, Schätzfragen, Busfahren, Kartenchaos, Pferderennen, Duell
+- [x] Sekunden schätzen online: grüner Button heißt „Start“, roter Button „Stopp“
+- [x] Nach dem Spiel: Überschrift „Auflösung“ darf nicht unter die iPhone-Kamera rutschen (Safe Area beachten)
+- [x] Exit-Button entfernen, dafür Zurück-Knopf oben links
 
 *Grenzen:* ?-Knopf macht Block 30. Neuer Online-Start beim Pferderennen macht Block 37 (nutzt diese Lobby).
 
