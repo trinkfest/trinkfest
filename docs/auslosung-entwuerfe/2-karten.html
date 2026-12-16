@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Auslosung – Entwurf 2: Karten ziehen</title>
+<link rel="stylesheet" href="schrift.css"><link rel="stylesheet" href="gemeinsam.css">
+<style>
+#tbl{position:absolute;left:0;right:0;top:150px;height:470px;z-index:2;perspective:900px}
+.cd{position:absolute;left:0;top:0;transform-style:preserve-3d;cursor:pointer;
+  transition:transform .55s cubic-bezier(.25,.9,.3,1),opacity .4s,filter .4s}
+.cd .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.25,.5,1)}
+.cd.open .in{transform:rotateY(180deg)}
+.cd .fa{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+/* Rückseite: Weinrot mit Goldrand und Duell-Zeichen */
+.cd .bk{background:repeating-linear-gradient(45deg,rgba(253,211,64,.1) 0 6px,transparent 6px 12px),linear-gradient(160deg,#8f0f33,#3d0717);
+  border:3px solid #fdd340;box-shadow:inset 0 0 0 4px #3d0717,inset 0 0 0 6px rgba(253,211,64,.5),0 6px 14px rgba(0,0,0,.45);
+  display:grid;place-items:center}
+.cd .bk i{font:normal var(--fl);color:#fdd340;text-shadow:0 3px 0 #6b2f00;border:3px solid #fdd340;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.25)}
+/* Vorderseite: Spielerfarbe mit Namen */
+.cd .fr{transform:rotateY(180deg);border:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.cd .fr small{font:900 9px var(--fn);letter-spacing:.2em;opacity:.85;height:14px;white-space:nowrap}
+.cd .nm{display:block;width:88%;text-align:center;font-family:var(--fl);line-height:1.1;white-space:nowrap;overflow:hidden}
+.cd .fr .tag{position:absolute;left:0;right:0;bottom:0;height:0;display:grid;place-items:center;font:900 10px var(--fn);letter-spacing:.2em;color:#fff;transition:height .3s}
+.cd.p1 .fr .tag{height:24%;background:#2c4ee0}.cd.p2 .fr .tag{height:24%;background:#e0283f}
+.cd.p1 .fa{box-shadow:0 0 0 4px #3a63ff,0 0 30px 6px rgba(58,99,255,.8)}
+.cd.p2 .fa{box-shadow:0 0 0 4px #f2475b,0 0 30px 6px rgba(242,71,91,.8)}
+.cd.dim{opacity:.42;filter:saturate(.6)}
+.cd.hov:not(.open) .in{animation:wob 1.8s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bet{top:640px}
+.alt{position:absolute;left:0;right:0;bottom:112px;text-align:center;z-index:5;transition:opacity .3s}
+.alt button{font:800 14px var(--fn);color:rgba(255,255,255,.85);text-decoration:underline;text-underline-offset:3px;padding:8px}
+.alt.off{opacity:0;pointer-events:none}
+</style></head>
+<body>
+<div class="ph" id="ph">
+  <div class="h1" id="h1"></div>
+  <div class="sub" id="sub" style="top:118px"></div>
+  <div id="tbl"></div>
+  <div class="bet" id="bet"></div>
+  <div class="alt off" id="alt"><button id="auto"></button></div>
+  <button class="go pulse" id="go"></button>
+</div>
+<script src="gemeinsam.js"></script>
+<script>
+const ph = document.getElementById('ph'), tbl = document.getElementById('tbl'), go = document.getElementById('go');
+const h1 = document.getElementById('h1'), sub = document.getElementById('sub'), alt = document.getElementById('alt');
+header(ph);
+toolbar(2, 'Entwurf 2 – Karten ziehen',
+  'Für jeden Spieler liegt eine verdeckte Karte auf dem Tisch. Nach dem Mischen (Karten fliegen zusammen, werden gemischt und ausgeteilt) tippt die Runde zwei Karten an: ' +
+  'die erste ist Spieler 1 (blau), die zweite Spieler 2 (rot). Danach drehen sich die übrigen Karten um – das sind die, die tippen. ' +
+  'Wer nicht selbst tippen will: „Zufällig aufdecken“.');
+
+const ALL = players(), n = ALL.length;
+h1.textContent = n == 2 ? tr('who2') : tr('who');
+go.textContent = tr('shuffle');
+document.getElementById('auto').textContent = tr('auto');
+
+/* Kartengröße + Plätze je nach Spielerzahl (Tisch 390 x 470) */
+const L = n == 2 ? { w: 150, h: 210, cols: 2, gx: 22, gy: 0 } : n == 4 ? { w: 132, h: 185, cols: 2, gx: 20, gy: 20 } : { w: 80, h: 116, cols: 4, gx: 10, gy: 26 };
+const rows = Math.ceil(n / L.cols), TW = 390, TH = 470;
+const spot = i => {
+  const c = i % L.cols, r = Math.floor(i / L.cols), gw = L.cols * L.w + (L.cols - 1) * L.gx, gh = rows * L.h + (rows - 1) * L.gy;
+  return [(TW - gw) / 2 + c * (L.w + L.gx), (TH - gh) / 2 + r * (L.h + L.gy)];
+};
+const deck = [(TW - L.w) / 2, (TH - L.h) / 2];
+{ const gh = rows * L.h + (rows - 1) * L.gy; document.getElementById('bet').style.top = (150 + (TH + gh) / 2 + 24) + 'px' }
+
+let order = shuffle(ALL), cards = [], state = 'start', picks = [];
+function build() {
+  tbl.innerHTML = '';
+  cards = order.map((p, k) => {
+    const d = document.createElement('div'); d.className = 'cd'; d.style.width = L.w + 'px'; d.style.height = L.h + 'px';
+    const ico = Math.round(L.w * .48);
+    d.innerHTML = '<div class="in"><div class="fa bk"><i style="width:' + ico + 'px;height:' + ico + 'px;font-size:' + Math.round(ico * .42) + 'px">VS</i></div>' +
+      '<div class="fa fr" style="background:' + p.c + ';color:' + ink(p.c) + '"><small></small><span class="nm" style="font-size:' + Math.round(L.w * .22) + 'px">' + esc(p.n) + '</span><div class="tag"></div></div></div>';
+    d.p = p; place(d, deck[0] + k * .6, deck[1] - k * .8, (k - n / 2) * 1.5);
+    d.style.zIndex = k;
+    d.onclick = () => tap(d);
+    tbl.appendChild(d); return d;
+  });
+  cards.forEach(d => fit(d.querySelector('.nm'), Math.round(L.w * .24), 9));
+}
+function place(d, x, y, r, s) { d.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + (r || 0) + 'deg) scale(' + (s || 1) + ')' }
+
+/* Mischen: zwei Stapel, ineinander schieben, dann austeilen */
+async function mix() {
+  state = 'mix'; go.classList.add('off'); go.classList.remove('pulse'); hap('tap');
+  for (let round = 0; round < 2; round++) {
+    snd('whoosh');
+    cards.forEach((d, k) => { const side = k % 2 ? 1 : -1; place(d, deck[0] + side * (L.w * .62), deck[1] + 10, side * 8) });
+    hap('light'); await wait(380);
+    order = shuffle(order);
+    for (const [k, d] of cards.entries()) { d.style.zIndex = rnd(50); place(d, deck[0] + (Math.random() - .5) * 8, deck[1] - k * .8, (Math.random() - .5) * 6); }
+    snd('flip'); hap('light'); await wait(420);
+  }
+  cards = shuffle(cards);
+  for (const [k, d] of cards.entries()) {
+    const [x, y] = spot(k); d.style.zIndex = 10 + k; place(d, x, y, (Math.random() - .5) * 4); snd('tick'); hap('light'); await wait(n == 8 ? 85 : 130);
+  }
+  await wait(450);
+  state = 'pick'; h1.textContent = tr('pick2'); sub.textContent = '';
+  cards.forEach(d => d.classList.add('hov'));
+  alt.classList.remove('off');
+}
+
+function tap(d) {
+  if (state != 'pick' || d.classList.contains('open')) return;
+  d.classList.add('open'); d.classList.remove('hov');
+  const k = picks.length; picks.push(d.p);
+  d.classList.add(k ? 'p2' : 'p1');
+  d.querySelector('.tag').textContent = k ? tr('p2') : tr('p1');
+  snd('flip'); setTimeout(() => { snd('sel'); hap('med') }, 260);
+  if (k == 0) { h1.textContent = tr('pick1'); if (n == 2) setTimeout(() => tap(cards.find(c => !c.classList.contains('open'))), 700) }
+  else done();
+}
+async function autoPick() {
+  if (state != 'pick') return; alt.classList.add('off');
+  const rest = shuffle(cards.filter(c => !c.classList.contains('open')));
+  /* kurz über die Karten „wandern“, dann aufdecken */
+  for (let j = 0; j < 7; j++) { const c = rest[j % rest.length]; place(c, ...spot(cards.indexOf(c)), 0, 1.08); snd('tick'); hap('light'); await wait(110); place(c, ...spot(cards.indexOf(c)), 0, 1); }
+  if (!picks.length) { tap(rest[0]); await wait(n == 2 ? 1200 : 650) }
+  if (state == 'pick' && picks.length == 1) tap(rest[1] && !rest[1].classList.contains('open') ? rest[1] : cards.find(c => !c.classList.contains('open')));
+}
+async function done() {
+  state = 'done'; alt.classList.add('off');
+  await wait(700);
+  const rest = cards.filter(c => !c.classList.contains('open'));
+  for (const c of rest) { c.querySelector('small').textContent = tr('bets'); c.classList.add('open', 'dim'); c.classList.remove('hov'); snd('flip'); await wait(90) }
+  await wait(300);
+  h1.innerHTML = esc(picks[0].n) + ' <em>' + tr('vs') + '</em> ' + esc(picks[1].n); fit(h1, 27, 14);
+  snd('ok'); hap('ok');
+  betRow(document.getElementById('bet'), rest.map(c => c.p));
+  go.textContent = tr('go'); go.classList.remove('off'); go.classList.add('pulse');
+  go.onclick = () => { go.classList.add('off'); showVS(ph, picks[0], picks[1]) };
+}
+go.onclick = () => { if (state == 'start') mix() };
+document.getElementById('auto').onclick = autoPick;
+build();
+</script>
+</body></html>

@@ -150,9 +150,9 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* nur die genannten `DLRUN`-Minispiele (`rps`, `trace`, `four`, `ttt`, `cap`). Testen mit `npm run -s test-duel`.
 
 ## Block 40 – Duelle: Auslosung – nur Entwürfe (Design, kein App-Code)
-- [ ] 3 Entwürfe, wie die Auslosung der Spielenden bei Duelle aussehen kann (gerade geht es direkt los, ohne Auslosung). Z. B. Glücksrad, Karten ziehen, Slot-Maschine mit Namen – im Stil der App (Neon, Spielerfarben, `TFH`/`TFSnd`)
-- [ ] Jeder Entwurf als eigene, klickbare HTML-Datei in `docs/auslosung-entwuerfe/` (Handy-Format 390×844, mit 2, 4 und 8 Spielern ausprobierbar) plus je ein Screenshot
-- [ ] Timon zeigen und fragen, welcher eingebaut werden soll – **nicht** in `index.html` einbauen
+- [x] 3 Entwürfe, wie die Auslosung der Spielenden bei Duelle aussehen kann (gerade geht es direkt los, ohne Auslosung). Z. B. Glücksrad, Karten ziehen, Slot-Maschine mit Namen – im Stil der App (Neon, Spielerfarben, `TFH`/`TFSnd`)
+- [x] Jeder Entwurf als eigene, klickbare HTML-Datei in `docs/auslosung-entwuerfe/` (Handy-Format 390×844, mit 2, 4 und 8 Spielern ausprobierbar) plus je ein Screenshot
+- [x] Timon zeigen und fragen, welcher eingebaut werden soll – **nicht** in `index.html` einbauen
 
 *Grenzen:* `index.html` nicht anfassen; der eigene Platzhalter v189 bleibt leer (wird beim Einbau später benutzt).
 
