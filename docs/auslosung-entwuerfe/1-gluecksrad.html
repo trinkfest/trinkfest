@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Auslosung – Entwurf 1: Glücksrad</title>
+<link rel="stylesheet" href="schrift.css"><link rel="stylesheet" href="gemeinsam.css">
+<style>
+/* Platzhalter für die beiden Duellanten: oben rot (Spieler 2), unten blau (Spieler 1) – wie im VS-Bildschirm */
+.slot{position:absolute;left:50%;width:250px;height:56px;margin-left:-125px;border-radius:28px;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:2.5px dashed rgba(255,255,255,.35);background:rgba(0,0,0,.18);transition:background .35s,border-color .35s,transform .35s}
+.slot small{font:900 10px var(--fn);letter-spacing:.28em;color:rgba(255,255,255,.7)}
+.slot b{display:block;width:220px;text-align:center;font:26px/1.05 var(--fl);white-space:nowrap;overflow:hidden;color:rgba(255,255,255,.35)}
+.slot.s2{top:128px}.slot.s1{top:540px}
+.slot.full{border:3px solid #fff;transform:scale(1.04)}
+.slot.full b{color:#fff}
+.slot.s2.full{background:linear-gradient(170deg,#f2475b,#c81e36);box-shadow:0 0 26px rgba(242,71,91,.7)}
+.slot.s1.full{background:linear-gradient(170deg,#3a63ff,#1f3bc2);box-shadow:0 0 26px rgba(58,99,255,.7)}
+.slot.pop{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1.04)}}
+
+/* Rad */
+.whl{position:absolute;left:50%;top:198px;width:330px;height:330px;margin-left:-165px;z-index:2}
+.whl::before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(closest-side,rgba(253,211,64,.35),transparent);filter:blur(6px)}
+#rot{position:absolute;inset:0;will-change:transform}
+#rot svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.seg{transition:opacity .4s,filter .3s}
+.seg.win{animation:segW .45s ease-in-out 3}
+@keyframes segW{50%{filter:brightness(1.5) saturate(1.2)}}
+.lbl{font-family:var(--fl);dominant-baseline:central}
+.blb{fill:#fff7cf;animation:blb 1s infinite}
+@keyframes blb{50%{fill:#8a6a12}}
+.spinning .blb{animation-duration:.25s}
+/* Zeiger oben */
+.ptr{position:absolute;left:50%;top:-14px;width:38px;height:46px;margin-left:-19px;z-index:4;transform-origin:50% 12px;transition:transform .07s}
+.ptr.flick{transform:rotate(-16deg)}
+.ptr svg{width:100%;height:100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+/* Nabe = Dreh-Knopf */
+.hub{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#fff2a8,#fdd340 45%,#c98a0c);border:4px solid #6b2f00;
+  box-shadow:0 5px 0 #4a1f00,0 0 24px rgba(253,211,64,.6);font:30px/1 var(--fl);color:#7a1020;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.hub:active{transform:translateY(3px);box-shadow:0 2px 0 #4a1f00}
+.hub[disabled]{cursor:default}
+.bet{top:612px}
+</style></head>
+<body>
+<div class="ph" id="ph">
+  <div class="h1" id="h1"></div>
+  <div class="slot s2" id="s2"><small></small><b>?</b></div>
+  <div class="whl" id="whl">
+    <div class="ptr" id="ptr"><svg viewBox="0 0 38 46"><path d="M19 44 L4 10 A16 16 0 1 1 34 10 Z" fill="#fdd340" stroke="#6b2f00" stroke-width="3"/><circle cx="19" cy="13" r="5" fill="#6b2f00"/></svg></div>
+    <div id="rot"></div>
+    <button class="hub" id="hub">VS</button>
+  </div>
+  <div class="slot s1" id="s1"><small></small><b>?</b></div>
+  <div class="bet" id="bet"></div>
+  <button class="go pulse" id="go"></button>
+</div>
+<script src="gemeinsam.js"></script>
+<script>
+const ph = document.getElementById('ph'), rot = document.getElementById('rot'), ptr = document.getElementById('ptr');
+const s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), go = document.getElementById('go'), hub = document.getElementById('hub');
+header(ph);
+toolbar(1, 'Entwurf 1 – Glücksrad',
+  'Ein Rad mit allen Spielern in ihren Farben. Auf „Drehen“ oder die Nabe tippen: das Rad tickt (leise Klicks + kurze Vibration pro Feld) und bleibt bei Spieler 1 stehen. ' +
+  'Bei mehr als 2 Spielern dreht es danach automatisch ein zweites Mal ohne den ersten – das ist Spieler 2. Danach geht es mit dem bekannten VS-Bildschirm weiter.');
+
+const ALL = players();
+document.getElementById('h1').innerHTML = ALL.length == 2 ? tr('who2') : tr('who');
+s1.querySelector('small').textContent = tr('p1'); s2.querySelector('small').textContent = tr('p2');
+go.textContent = tr('spin');
+
+let list = ALL.slice(), angle = 0, busy = false, picked = [];
+const R = 150, NS = 'http://www.w3.org/2000/svg';
+
+function pt(r, deg) { const a = (deg - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)] }
+function draw() {
+  const n = list.length, a = 360 / n;
+  let h = '<svg viewBox="-165 -165 330 330"><circle r="162" fill="#6b2f00"/><circle r="157" fill="none" stroke="#fdd340" stroke-width="9"/>';
+  list.forEach((p, i) => {
+    const [x1, y1] = pt(R, i * a), [x2, y2] = pt(R, (i + 1) * a), mid = (i + .5) * a;
+    const path = n == 1 ? '<circle r="' + R + '"' : '<path d="M0 0 L' + x1 + ' ' + y1 + ' A' + R + ' ' + R + ' 0 ' + (a > 180 ? 1 : 0) + ' 1 ' + x2 + ' ' + y2 + ' Z"';
+    h += '<g class="seg" data-i="' + i + '">' + path + ' fill="' + p.c + '" stroke="rgba(60,10,20,.55)" stroke-width="2.5"/>' +
+      '<path d="M0 0 L' + x1 + ' ' + y1 + ' A' + R + ' ' + R + ' 0 ' + (a > 180 ? 1 : 0) + ' 1 ' + x2 + ' ' + y2 + ' Z" fill="url(#shine)" opacity=".5"/>' +
+      '<text class="lbl" transform="rotate(' + (mid - 90) + ')" x="' + (R - 14) + '" y="0" text-anchor="end" fill="' + ink(p.c) + '" font-size="24">' + esc(p.n) + '</text></g>';
+  });
+  /* Lämpchen am Rand */
+  const nb = 24;
+  for (let i = 0; i < nb; i++) { const [x, y] = pt(157, i * 360 / nb); h += '<circle class="blb" cx="' + x + '" cy="' + y + '" r="3.6" style="animation-delay:' + (i % 2 ? .5 : 0) + 's"/>' }
+  h += '<defs><radialGradient id="shine" r=".9"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs></svg>';
+  rot.innerHTML = h;
+  /* Namen verkleinern, bis sie zwischen Nabe und Rand passen (und nicht ins Nachbarfeld ragen) */
+  const maxLen = R - 14 - 50, maxH = n > 2 ? 2 * (R - 30) * Math.sin(Math.PI / n) * .8 : 60;
+  rot.querySelectorAll('.lbl').forEach(t => {
+    let s = Math.min(26, maxH); t.setAttribute('font-size', s);
+    while (s > 10 && t.getComputedTextLength() > maxLen) { s -= 1; t.setAttribute('font-size', s) }
+  });
+  setRot();
+}
+function setRot() { rot.style.transform = 'rotate(' + angle + 'deg)' }
+
+/* Rad drehen und auf zufälligem Spieler landen lassen */
+function spin(fast) {
+  return new Promise(res => {
+    const n = list.length, a = 360 / n, w = rnd(n);
+    const jitter = (Math.random() - .5) * a * .7;
+    let target = -(w + .5) * a + jitter;
+    const base = angle + 360 * (fast ? 3 : 5);
+    target = base + (((target - base) % 360) + 360) % 360;
+    const from = angle, dur = fast ? 2800 + rnd(500) : 4000 + rnd(800), t0 = performance.now();
+    let lastSeg = -1;
+    ph.classList.add('spinning');
+    const ease = t => 1 - Math.pow(1 - t, 4);
+    function step(now) {
+      const t = Math.min(1, (now - t0) / dur);
+      angle = from + (target - from) * ease(t); setRot();
+      const under = Math.floor(((((-angle) % 360) + 360) % 360) / a);
+      if (under != lastSeg) { if (lastSeg >= 0) { snd('tick'); hap('light'); ptr.classList.add('flick'); setTimeout(() => ptr.classList.remove('flick'), 60) } lastSeg = under }
+      if (t < 1) requestAnimationFrame(step);
+      else { ph.classList.remove('spinning'); res(w) }
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+function fill(slot, p) {
+  const b = slot.querySelector('b'); b.textContent = p.n; slot.classList.add('full', 'pop'); fit(b, 28, 14);
+  setTimeout(() => slot.classList.remove('pop'), 500);
+}
+
+async function run() {
+  if (busy) return; busy = true; go.classList.add('off'); go.classList.remove('pulse'); hub.disabled = true;
+  hap('tap');
+  /* 1. Drehung: Spieler 1 */
+  let w = await spin();
+  let p1 = list[w];
+  rot.querySelector('.seg[data-i="' + w + '"]').classList.add('win');
+  snd('sel'); hap('med'); fill(s1, p1);
+  await wait(900);
+  let p2;
+  if (ALL.length == 2) { p2 = list[1 - w]; await wait(150) }
+  else {
+    /* 2. Drehung ohne Spieler 1 */
+    rot.querySelector('.seg[data-i="' + w + '"]').style.opacity = '.25';
+    await wait(350);
+    list = list.filter(p => p !== p1); draw();
+    await wait(250);
+    w = await spin(true); p2 = list[w];
+    rot.querySelector('.seg[data-i="' + w + '"]').classList.add('win');
+    snd('sel'); hap('med');
+  }
+  fill(s2, p2);
+  await wait(450);
+  snd('ok'); hap('ok');
+  betRow(document.getElementById('bet'), ALL.filter(p => p !== p1 && p !== p2));
+  go.textContent = tr('go'); go.classList.remove('off'); go.classList.add('pulse');
+  go.onclick = () => { go.classList.add('off'); showVS(ph, p1, p2) };
+}
+go.onclick = run; hub.onclick = run;
+draw();
+</script>
+</body></html>

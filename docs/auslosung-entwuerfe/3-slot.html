@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Auslosung – Entwurf 3: Slot-Maschine</title>
+<link rel="stylesheet" href="schrift.css"><link rel="stylesheet" href="gemeinsam.css">
+<style>
+/* Automat */
+.cab{position:absolute;left:14px;top:126px;width:322px;height:494px;border-radius:30px;z-index:2;
+  background:radial-gradient(90% 50% at 50% 0,rgba(253,211,64,.22),transparent 70%),linear-gradient(170deg,#5c0b24,#26040e);
+  border:5px solid #fdd340;box-shadow:0 0 0 3px #6b2f00,0 0 40px rgba(253,211,64,.35),inset 0 0 30px rgba(0,0,0,.6)}
+.cab .ti{position:absolute;left:0;right:0;top:26px;text-align:center;font:30px/1 var(--fl);color:#fdd340;text-shadow:0 3px 0 #6b2f00,0 0 16px rgba(253,211,64,.5);letter-spacing:.02em;white-space:nowrap}
+/* Lämpchen rundum */
+.bl{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#5d4a12;box-shadow:inset 0 -1px 2px rgba(0,0,0,.5)}
+.bl.on{background:#fff6c4;box-shadow:0 0 8px 2px #fdd340}
+/* Walzen-Fenster */
+.lab{position:absolute;left:30px;height:22px;padding:0 12px;border-radius:11px 11px 0 0;font:900 10px/22px var(--fn);letter-spacing:.24em;color:#fff}
+.lab.r{top:68px;background:#e0283f}.lab.b{top:278px;background:#2c4ee0}
+.win{position:absolute;left:24px;width:264px;height:112px;border-radius:16px;overflow:hidden;background:#111;
+  box-shadow:0 0 0 4px #e0283f,inset 0 0 0 2px rgba(0,0,0,.4);transition:box-shadow .3s}
+.win.r{top:90px}.win.b{top:300px;box-shadow:0 0 0 4px #2c4ee0,inset 0 0 0 2px rgba(0,0,0,.4)}
+.win.r.hit{box-shadow:0 0 0 5px #ff5a6e,0 0 34px 8px rgba(242,71,91,.85)}
+.win.b.hit{box-shadow:0 0 0 5px #5d80ff,0 0 34px 8px rgba(58,99,255,.85)}
+.win::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,0) 30%,rgba(255,255,255,.08) 48%,rgba(0,0,0,0) 62%,rgba(0,0,0,.75))}
+.strip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.it{height:112px;display:flex;align-items:center;justify-content:center}
+.it span{display:block;width:240px;text-align:center;font:46px/1 var(--fl);white-space:nowrap;overflow:hidden;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.vsb{position:absolute;left:50%;top:217px;width:64px;height:64px;margin-left:-32px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#fff2a8,#fdd340 45%,#c98a0c);border:3px solid #6b2f00;
+  display:grid;place-items:center;font:26px/1 var(--fl);color:#7a1020;box-shadow:0 4px 0 #4a1f00}
+.slt{position:absolute;left:60px;right:60px;bottom:22px;height:30px;border-radius:15px;background:#12020a;box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 0 0 3px rgba(253,211,64,.5)}
+/* Hebel */
+.lev{position:absolute;left:338px;top:250px;width:44px;height:210px;z-index:3;cursor:pointer}
+.lev .base{position:absolute;left:4px;bottom:40px;width:22px;height:70px;border-radius:8px;background:linear-gradient(90deg,#8a6a12,#fdd340,#8a6a12);border:2px solid #6b2f00}
+.lev .arm{position:absolute;left:11px;bottom:90px;width:8px;height:110px;border-radius:4px;background:linear-gradient(90deg,#999,#eee,#888);transform-origin:50% 100%;transition:transform .12s}
+.lev .ball{position:absolute;left:-12px;top:-28px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a95,#e0283f 55%,#7a0a1a);box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.lev.pull .arm{animation:pull .7s ease-in-out}
+@keyframes pull{0%{transform:scaleY(1)}30%{transform:scaleY(-.55)}55%{transform:scaleY(-.55)}100%{transform:scaleY(1)}}
+.lev.hint .ball{animation:hb 1.3s ease-in-out infinite}
+@keyframes hb{50%{transform:translateY(8px)}}
+.bet{top:636px}
+</style></head>
+<body>
+<div class="ph" id="ph">
+  <div class="h1" id="h1"></div>
+  <div class="cab" id="cab">
+    <div class="ti" id="ti"></div>
+    <div class="lab r" id="lr"></div><div class="win r" id="wr"><div class="strip" id="sr"></div></div>
+    <div class="vsb">VS</div>
+    <div class="lab b" id="lb"></div><div class="win b" id="wb"><div class="strip" id="sb"></div></div>
+    <div class="slt"></div>
+  </div>
+  <div class="lev hint" id="lev"><div class="base"></div><div class="arm"><div class="ball"></div></div></div>
+  <div class="bet" id="bet"></div>
+  <button class="go pulse" id="go"></button>
+</div>
+<script src="gemeinsam.js"></script>
+<script>
+const ph = document.getElementById('ph'), cab = document.getElementById('cab'), go = document.getElementById('go'), lev = document.getElementById('lev');
+header(ph);
+toolbar(3, 'Entwurf 3 – Slot-Maschine',
+  'Ein „Duell-Automat“ mit zwei Walzen: oben rot (Spieler 2), unten blau (Spieler 1). Hebel ziehen oder „Ziehen!“ tippen: beide Walzen rattern mit Klicks und Vibration, ' +
+  'die obere stoppt zuerst, die untere macht es spannend und rastet mit einem kleinen Nachfedern ein. Die Lämpchen laufen im Kreis und blinken beim Ergebnis.');
+
+const ALL = players(), n = ALL.length, IH = 112;
+document.getElementById('h1').textContent = n == 2 ? tr('who2') : tr('who');
+document.getElementById('ti').textContent = tr('machine');
+document.getElementById('lr').textContent = tr('p2'); document.getElementById('lb').textContent = tr('p1');
+go.textContent = tr('pull');
+
+/* Lämpchen rund um den Automaten */
+const bulbs = [];
+(function () {
+  const W = 312, H = 484, per = 2 * (W + H), cnt = 34;
+  for (let k = 0; k < cnt; k++) {
+    let d = k * per / cnt, x, y;
+    if (d < W) { x = d; y = 0 } else if ((d -= W) < H) { x = W; y = d } else if ((d -= H) < W) { x = W - d; y = H } else { d -= W; x = 0; y = H - d }
+    const b = document.createElement('div'); b.className = 'bl'; b.style.left = (x + 0) + 'px'; b.style.top = (y + 0) + 'px'; cab.appendChild(b); bulbs.push(b);
+  }
+})();
+let bMode = 'idle', bStep = 0;
+setInterval(() => {
+  bStep++;
+  bulbs.forEach((b, k) => b.classList.toggle('on',
+    bMode == 'win' ? bStep % 2 == 0 : bMode == 'run' ? (k + bStep) % 4 == 0 : (k + Math.floor(bStep / 3)) % 3 == 0));
+}, 90);
+
+/* Walze füllen: zufällige Folge, letzte Zeile = Ziel */
+function strip(el, target, len) {
+  /* von hinten aufbauen, damit nie zweimal derselbe Name hintereinander kommt */
+  const seq = [target]; let cur = target;
+  for (let k = 1; k < len; k++) { let p; do { p = ALL[rnd(n)] } while (p === cur); seq.unshift(p); cur = p }
+  /* ein Extra-Feld hinter dem Ziel, damit beim Nachfedern nie ein leeres Fenster zu sehen ist */
+  seq.push(ALL.find(p => p !== target) || target);
+  el.innerHTML = seq.map(p => '<div class="it" style="background:linear-gradient(' + p.c + ',' + p.c + ')"><span style="color:' + ink(p.c) + '">' + esc(p.n) + '</span></div>').join('');
+  el.querySelectorAll('span').forEach(s => fit(s, 46, 16));
+  el.style.transform = 'translateY(0)';
+  return seq.length - 1;
+}
+/* Walze drehen: schnell anlaufen, langsam auslaufen, kurz nachfedern */
+function roll(el, len, dur) {
+  return new Promise(res => {
+    const end = (len - 1) * IH, t0 = performance.now(); let last = -1;
+    /* bis 22 px über das Ziel hinaus laufen (langsam ausrollen), dann zurückfedern */
+    const OV = 22, ease = t => t < .88 ? (1 - Math.pow(1 - t / .88, 4)) * (end + OV) : end + OV * (1 - Math.sin((t - .88) / .12 * Math.PI / 2));
+    function step(now) {
+      const t = Math.min(1, (now - t0) / dur), y = ease(t), row = Math.floor(y / IH + .5);
+      el.style.transform = 'translateY(' + (-y) + 'px)';
+      const sp = t < 1 ? Math.abs(ease(Math.min(1, t + .01)) - ease(t)) : 0;
+      el.style.filter = sp > 30 ? 'blur(' + Math.min(4, sp / 25) + 'px)' : 'none';
+      if (row != last) { if (last >= 0 && row < len) { snd('tick'); hap('light') } last = row }
+      if (t < 1) requestAnimationFrame(step); else { el.style.filter = 'none'; res() }
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+let busy = false;
+async function run() {
+  if (busy) return; busy = true;
+  go.classList.add('off'); go.classList.remove('pulse'); lev.classList.remove('hint');
+  lev.classList.remove('pull'); void lev.offsetWidth; lev.classList.add('pull'); snd('lever'); hap('med');
+  const sel = shuffle(ALL), p2 = sel[0], p1 = sel[1];
+  const lr = strip(document.getElementById('sr'), p2, 26), lb = strip(document.getElementById('sb'), p1, 40);
+  await wait(300); bMode = 'run';
+  const a = roll(document.getElementById('sr'), lr, 2300).then(() => { snd('stop'); hap('med'); document.getElementById('wr').classList.add('hit') });
+  const b = roll(document.getElementById('sb'), lb, 3900).then(() => { snd('stop'); hap('med'); document.getElementById('wb').classList.add('hit') });
+  await Promise.all([a, b]);
+  bMode = 'win'; snd('ok'); hap('ok');
+  setTimeout(() => bMode = 'idle', 2200);
+  betRow(document.getElementById('bet'), ALL.filter(p => p !== p1 && p !== p2));
+  go.textContent = tr('go'); go.classList.remove('off'); go.classList.add('pulse');
+  go.onclick = () => { go.classList.add('off'); showVS(ph, p1, p2) };
+}
+go.onclick = run; lev.onclick = run;
+/* Startbild: Walzen zeigen schon Namen */
+strip(document.getElementById('sr'), ALL[n > 1 ? 1 : 0], 1); strip(document.getElementById('sb'), ALL[0], 1);
+</script>
+</body></html>

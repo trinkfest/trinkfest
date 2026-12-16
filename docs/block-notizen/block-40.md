@@ -1,0 +1,2 @@
+# Block 40 – Duelle: Auslosung (nur Entwürfe), 16.12.2026
+3 klickbare Entwürfe in `docs/auslosung-entwuerfe/` (Übersicht `index.html`): 1 Glücksrad, 2 Karten ziehen, 3 Slot-Maschine. Je mit Screenshot, 390×844, 2/4/8 Spieler, DE/EN, lange Namen (Schrift passt sich an). Gemeinsam: `gemeinsam.css/js`, `schrift.css` (Lilita One aus index.html). Ton/Vibration per WebAudio/vibrate, in der App TFSnd/TFH. Danach VS-Bildschirm wie bisher. index.html nicht angefasst, v189 leer. Timon hat gewählt: **Slot-Maschine** (3-slot.html). Einbau in v189 nach Block 41.

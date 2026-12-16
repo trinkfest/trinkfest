@@ -1,0 +1,80 @@
+/* Gemeinsame Optik der drei Auslosungs-Entwürfe (Block 40) – wie das Duell in der App:
+   Weinrot-Verlauf, Gold #fdd340, Überschriften in "Lilita One", weiße Pillen-Buttons mit Goldrand. */
+:root{
+  --gold:#fdd340;--gold2:#f0a81c;--gsh:#6b2f00;
+  --red:#ea3349;--red2:#b5162d;--blue:#3157e6;--blue2:#1d36a8;
+  --fn:Montserrat,"Avenir Next",Avenir,"Helvetica Neue",system-ui,sans-serif;
+  --fl:"Lilita One",Montserrat,"Avenir Next",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:#14040a;font-family:var(--fn);color:#fff;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;gap:34px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+/* Handy-Rahmen 390x844 */
+.ph{position:relative;width:390px;height:844px;flex:none;overflow:hidden;border-radius:40px;
+  box-shadow:0 0 0 10px #1c1c22,0 0 0 12px #333,0 30px 90px rgba(0,0,0,.7);
+  background:radial-gradient(120% 60% at 50% 38%,rgba(255,90,120,.18),transparent 60%),
+             linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),linear-gradient(165deg,#b0173f,#42091c)}
+.ph::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.6px);background-size:22px 22px}
+@media (max-width:560px){body{display:block}.ph{width:100vw;height:100dvh;border-radius:0;box-shadow:none}}
+
+/* Kopfleiste wie in der App */
+.hd{position:absolute;top:22px;left:14px;right:14px;height:42px;display:flex;align-items:center;justify-content:space-between;z-index:6}
+.cb{width:42px;height:42px;border-radius:50%;border:2.5px solid rgba(255,255,255,.8);display:grid;place-items:center;font:900 19px var(--fn);background:rgba(255,255,255,.06)}
+.tt{font:40px/1 var(--fl);color:var(--gold);text-shadow:0 3px 0 var(--gsh),0 0 20px rgba(253,211,64,.35)}
+
+.h1{position:absolute;left:20px;right:20px;top:82px;text-align:center;font:27px/1.1 var(--fl);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);z-index:3}
+.h1 em{font-style:normal;color:var(--gold)}
+.sub{position:absolute;left:24px;right:24px;text-align:center;font:700 14px/1.3 var(--fn);color:rgba(255,255,255,.78);z-index:3}
+
+/* Haupt-Button (weiße Pille mit Goldrand wie "Weiter") */
+.go{position:absolute;left:20px;right:20px;bottom:40px;height:62px;border-radius:31px;background:#fff;color:#111;
+  font:900 19px var(--fn);box-shadow:0 0 0 6px rgba(253,211,64,.6),0 0 34px rgba(253,211,64,.45);z-index:7;
+  transition:transform .15s,opacity .3s}
+.go:active{transform:scale(.96)}
+.go.off{opacity:0;pointer-events:none;transform:translateY(20px)}
+.go.pulse{animation:goP 1.4s ease-in-out infinite}
+@keyframes goP{50%{box-shadow:0 0 0 9px rgba(253,211,64,.75),0 0 50px rgba(253,211,64,.7)}}
+
+/* Namens-Chips */
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 13px;border-radius:15px;font:800 14px var(--fn);margin:3px;max-width:160px;white-space:nowrap;overflow:hidden}
+
+/* Zuschauer-Zeile nach der Auslosung */
+.bet{position:absolute;left:16px;right:16px;text-align:center;z-index:4;opacity:0;transform:translateY(10px);transition:.45s}
+.bet.on{opacity:1;transform:none}
+.bet p{font:800 13px var(--fn);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+
+/* VS-Übergang (vereinfachte Kopie des VS-Bildschirms der App) */
+.vs{position:absolute;inset:0;z-index:20;pointer-events:none}
+.vs .hf{position:absolute;left:0;right:0;height:52%;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .55s cubic-bezier(.2,.9,.25,1.1)}
+.vs .t{top:0;background:linear-gradient(170deg,#f2475b,#c81e36);transform:translateY(-105%)}
+.vs .b{bottom:0;background:linear-gradient(170deg,#3a63ff,#1f3bc2);transform:translateY(105%)}
+.vs .t>div{transform:rotate(180deg);text-align:center}
+.vs.on .hf{transform:none}
+.vs small{display:block;font:900 12px var(--fn);letter-spacing:.3em;color:rgba(255,255,255,.75)}
+.vs b{display:block;font:64px/1.05 var(--fl);color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap;max-width:340px;overflow:hidden}
+.vs .vsx{position:absolute;left:50%;top:50%;font:130px/1 var(--fl);color:var(--gold);text-shadow:0 7px 0 #6b2f00,0 0 40px rgba(0,0,0,.4);
+  transform:translate(-50%,-50%) scale(0) rotate(-12deg);transition:transform .5s .45s cubic-bezier(.3,1.6,.5,1)}
+.vs.on .vsx{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}
+.vs .again{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);pointer-events:auto;opacity:0;transition:opacity .4s 1.6s;
+  background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.6);border-radius:22px;height:44px;padding:0 20px;font:800 15px var(--fn)}
+.vs.on .again{opacity:1}
+
+/* Entwurfs-Leiste (gehört nicht zur App) */
+.tb{width:270px;font:600 13px/1.45 var(--fn);color:#ddd}
+.tb h2{font:26px/1.1 var(--fl);color:var(--gold);margin-bottom:8px}
+.tb p{margin-bottom:12px;color:#bbb}
+.tb .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.tb .row span{width:100%;font-weight:800;color:#fff}
+.tb a{display:inline-block;padding:6px 12px;border-radius:14px;border:1.5px solid #666;color:#eee;text-decoration:none;font-weight:800}
+.tb a.on{background:var(--gold);border-color:var(--gold);color:#111}
+.tb .nav{margin-top:16px;border-top:1px solid #333;padding-top:12px}
+.tb .nav a{border:0;padding:3px 0;color:var(--gold);display:block}
+@media (max-width:560px){
+  .tb{position:fixed;left:6px;right:6px;bottom:4px;width:auto;z-index:50;background:rgba(0,0,0,.7);border-radius:14px;padding:6px 8px;font-size:11px}
+  .tb h2,.tb p,.tb .nav,.tb .row span{display:none}
+  .tb .row{display:inline-flex;margin:0 6px 0 0}
+  .tb a{padding:3px 8px}
+}
