@@ -113,12 +113,12 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* ?-Kachel von Old Nick macht Block 30.
 
 ## Block 36 – Busfahren (6 Punkte, davon 1 online)
-- [ ] Verlauf unten weg (in der Pyramide und bei „Meine Karten“)
-- [ ] Kacheln „Pyramide“ und „Meine Karten“ oben weg, ebenso die eigene „Meine Karten“-Seite. Neue Anordnung auf einer Seite: Pyramide → darunter die eigenen Karten → darunter die Spieler
-- [ ] Deckt ein Spieler eine Karte auf und verteilt Schlücke, muss er das sofort tun. Der Host kann erst weiter, wenn die Schlücke verteilt sind **und** der Empfänger bestätigt hat, dass er getrunken hat (online synchron)
-- [ ] Glücksrad: auf jedem Feld steht immer ein Name (eine Seite war leer)
-- [ ] „Busfahrer ermitteln“: kurz eine Zusammenfassung zeigen, wer noch wie viele Karten offen hat, damit nachvollziehbar ist, wer Bus fahren muss
-- [ ] Beim Merken der Karten nur erklären: Zahl bzw. Bild (Ass, König, Dame, Bube) merken – das Zeichen (Pik, Herz …) muss man sich nicht merken
+- [x] Verlauf unten weg (in der Pyramide und bei „Meine Karten“)
+- [x] Kacheln „Pyramide“ und „Meine Karten“ oben weg, ebenso die eigene „Meine Karten“-Seite. Neue Anordnung auf einer Seite: Pyramide → darunter die eigenen Karten → darunter die Spieler
+- [x] Deckt ein Spieler eine Karte auf und verteilt Schlücke, muss er das sofort tun. Der Host kann erst weiter, wenn die Schlücke verteilt sind **und** der Empfänger bestätigt hat, dass er getrunken hat (online synchron)
+- [x] Glücksrad: auf jedem Feld steht immer ein Name (eine Seite war leer)
+- [x] „Busfahrer ermitteln“: kurz eine Zusammenfassung zeigen, wer noch wie viele Karten offen hat, damit nachvollziehbar ist, wer Bus fahren muss
+- [x] Beim Merken der Karten nur erklären: Zahl bzw. Bild (Ass, König, Dame, Bube) merken – das Zeichen (Pik, Herz …) muss man sich nicht merken
 
 *Grenzen:* nur Busfahren (`#gm14`, `bp…`). Profilbilder in der Lobby macht Block 31.
 

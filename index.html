@@ -7661,7 +7661,7 @@ var hs=document.createElement('h3');hs.className='v166h';bd.querySelector('h3').
 function pt(a,r){a=a*Math.PI/180;return(r*Math.sin(a)).toFixed(2)+' '+(-r*Math.cos(a)).toFixed(2)}
 function wheel(b){var n=b.c.length,s=360/n,R=96,h='',t='',wi=b.c.indexOf(b.p),rot=360*6-(wi+.5+(+b.r||0))*s;
   b.c.forEach(function(id,i){var a0=i*s,a1=a0+s,m=a0+s/2,fa=((m+rot)%360+360)%360,nm=(b.nm&&b.nm[id])||bpPnm(id),fs=Math.min(13,Math.max(8,66/(Math.max(nm.length,3)*.62)));
-    h+='<path data-i="'+id+'" fill="'+bpCol(id)+'" d="M0 0L'+pt(a0,R)+'A'+R+' '+R+' 0 0 1 '+pt(a1,R)+'Z"/>';
+    h+='<path data-i="'+id+'" fill="'+bpCol(id)+'" d="M0 0L'+pt(a0,R)+'A'+R+' '+R+' 0 0 1 '+pt(m,R)+'A'+R+' '+R+' 0 0 1 '+pt(a1,R)+'Z"/>';
       t+=(fa>180.5?'<g transform="rotate('+(m+90).toFixed(2)+')"><text x="-86" y="0" text-anchor="start"':'<g transform="rotate('+(m-90).toFixed(2)+')"><text x="86" y="0" text-anchor="end"')+' style="font-size:'+fs.toFixed(1)+'px">'+skEsc(nm)+'</text></g>'});
   wh.innerHTML='<i class="pt"></i><svg class="w" viewBox="-100 -100 200 200"><circle r="99" fill="#fff"/>'+h+t+'</svg><b class="hub">🚌</b>';
   var sv=wh.querySelector('svg');
@@ -8542,8 +8542,149 @@ html .ht[onclick="hsGo(10)"]{--g:#9b4dff!important;--gl:color-mix(in srgb,#9b4df
 <script id="v184js"></script>
 <!-- ===== Ende Block 35 ===== -->
 <!-- ===== Platz fuer Block 36 (v185): nur hier dran arbeiten ===== -->
-<style id="v185"></style>
-<script id="v185js"></script>
+<style id="v185">/* v185 CSS (Block 36, 16.12.): Busfahren – eine Seite (Pyramide, eigene Karten, Spieler), Warte-Hinweis, Übersicht vor dem Busfahrer, Legende beim Merken weg */
+#gm14 #bnTabs{display:none!important}
+#gm14 #bnP .bxh{margin:14px 0 4px}
+#gm14 #bnP .bxh.v185mh{text-align:center}
+#gm14 #bnP .v185c{gap:12px;margin:6px 0 4px}
+#gm14 #bnP .v185c .bfc.lg{width:66px;height:92px;font-size:22px;border-radius:10px}
+#gm14 #bnP .v185c .bfc.lg.bk{font-size:24px}
+#gm14 #bnP .v185c .bfc.lg:not(.flp)::after{border-radius:13px}
+#gm14 #bnP>.bt{margin-top:4px}
+#gm14 #bnP>.bt:disabled{opacity:.45}
+#gm14 .v185wt{text-align:center;font:800 10.5px/1.35 var(--fn);color:#ffe066;margin:0 0 4px;overflow-wrap:anywhere}
+#gm14 #bnGv .mb>.bt.g{display:none}
+#gm14 .v166lg{display:none}
+/* Übersicht vor dem Busfahrer */
+#gm14 #b-bd>.v185sum{display:none}
+#gm14 #b-bd.v185s>*{display:none!important}
+#gm14 #b-bd.v185s>.v185sum{display:block!important;width:100%;max-width:252px;margin:0 auto}
+#gm14 .v185sum .big{font-size:44px;line-height:1.1}
+#gm14 .v185sum h3{margin:4px 0 8px}
+#gm14 .v185rs{text-align:left}
+#gm14 .v185rs .bpp{margin-top:3px;padding:4px 8px}
+#gm14 .v185rs .bpp .sqn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gm14 .v185rs .bpp.mx{border-color:#ffe066;box-shadow:0 0 0 1.5px #ffe066}
+#gm14 .v185n{min-width:18px;text-align:right;font:900 14px var(--fn)}
+#gm14 .v185rs .bpp.mx .v185n{color:#ffe066}
+#gm14 .v185x{font:800 11px/1.4 var(--fn);margin:8px 0 6px;text-align:center}
+#gm14 .v185sum.v185m .big{display:none}
+#gm14 .v185sum.v185m h3{margin:0 0 4px;font-size:14px}
+#gm14 .v185sum.v185m .v185x{margin:4px 0}
+#gm14 .v185sum.v185m .v185rs .bpp{padding:2px 8px;margin-top:2px}
+#gm14 .v185bar{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden;position:relative}
+#gm14 .v185bar::after{content:"";position:absolute;inset:0;background:#ffe066;transform-origin:left;animation:v185b 4s linear forwards}
+@keyframes v185b{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){#gm14 .v185bar::after{animation:none;transform:none}}
+</style>
+<script id="v185js">
+/* v185js (Block 36, 16.12.): Busfahren
+   - Pyramide, eigene Karten und Spieler auf einer Seite (keine Reiter, kein Verlauf)
+   - Schlücke sofort verteilen (Fenster geht von selbst auf, kein „Später“); Host kann erst weiter,
+     wenn alle verteilt und getrunken (bestätigt) haben; „Getrunken“ wird bei Verlust nachgeschickt
+   - „Busfahrer ermitteln“: erst kurz Übersicht, wer noch wie viele verdeckte Karten hat
+   - Merken: nur Zahl bzw. Bild (und Platz), nicht das Zeichen; Symbol-Legende weg; Spielregeln angepasst */
+(function(){try{
+var T=function(d,e){return LANG=='en'?e:d};
+var nm=function(id){return skEsc(bpPnm(id))};
+var sumQ=function(q){return(q||[]).reduce(function(a,x){return a+x[2]},0)};
+var hid=function(p){return(p.u||[]).filter(function(u){return!u}).length};
+/* wer muss noch verteilen (g) oder Trinken bestätigen (q) – nur Spieler, die gerade da sind */
+function pendS(s){return s.pl.filter(function(p){return p.o!==0&&(p.g>0||(p.q&&p.q.length))})}
+function pendH(H){return H.pl.filter(function(p){return bpPres(p)&&(p.g>0||(p.q&&p.q.length))})}
+
+/* --- 1) Host: nächste Karte erst, wenn alles verteilt und getrunken ist --- */
+var _nc=window.bpNextCard;window.bpNextCard=function bpNextCard(){var H=BPH;
+  if(H&&H.ph=='pyr'&&H.pn>=1&&pendH(H).length){toast(T('Erst müssen alle Schlücke verteilt und getrunken sein','All sips must be handed out and drunk first'));try{TFH('warn')}catch(e){}return}
+  return _nc.apply(this,arguments)};
+
+/* --- 2) Eine Seite: Pyramide → eigene Karten → Spieler --- */
+function pyrHtml(s){var rows=[[9],[7,8],[4,5,6],[0,1,2,3]];
+  var pyr='<div class="bfpy">'+rows.map(function(r){return'<div class="bfrow">'+r.map(function(i){return i<s.pn?bcd(s.pr[i],'sm'+(i==s.pn-1?' cur':'')):bbk('sm')}).join('')+'</div>'}).join('')+'</div>';
+  var L=s.pn==0?1:BPL[s.pn-1],lv=T('Ebene '+L+' von 4 · '+bpSc(L)+' pro Karte','Level '+L+' of 4 · '+bpSc(L)+' per card');
+  var msg=s.pn==0?(bpIsH?T('Alle haben ihre Karten im Kopf. Deck die erste Karte auf.','Everyone has their cards in mind. Reveal the first card.'):T('Warte, bis der Host die erste Karte aufdeckt.','Wait until the host reveals the first card.'))
+    :T('Karte '+s.pn+' von 10: <b>'+bpRn(s.pr[s.pn-1][0])+'</b>','Card '+s.pn+' of 10: <b>'+bpRn(s.pr[s.pn-1][0])+'</b>');
+  var pd=s.pn>=1?pendS(s):[],wt='';
+  if(pd.length)wt='<div class="v185wt">⏳ '+T('Warte auf: ','Waiting for: ')+pd.map(function(p){return nm(p.i)+(p.g>0?' 🍻':'')+(p.q&&p.q.length?' 🍺':'')}).join(', ')+'</div>';
+  var btn=s.pn==0?T('Erste Karte aufdecken','Reveal first card'):s.pn<10?T('Nächste Karte aufdecken','Reveal next card'):T('Busfahrer ermitteln','Find the bus driver');
+  return'<div class="bpl">'+lv+'</div>'+pyr+'<div class="bpm">'+msg+'</div>'+wt+(bpIsH?'<button class="bt"'+(pd.length?' disabled':'')+' onclick="bpNextCard()">'+btn+'</button>':'')}
+function myHtml(s,me){if(!me)return'';
+  var cards=me.u.map(function(u,i){return u?bcd(u,'lg'):bbk('lg','onclick="bpTap('+i+')"')}).join(''),h=hid(me);
+  var ins=s.pn==0?'':(h?T('Hast du eine Karte mit <b>'+bpRn(s.pr[s.pn-1][0])+'</b>? Dann tippe sie an.','Do you have a <b>'+bpRn(s.pr[s.pn-1][0])+'</b>? Then tap it.'):'');
+  return'<div class="bxh v185mh">'+T('DEINE KARTEN','YOUR CARDS')+'</div><div class="bpcards v185c">'+cards+'</div><div class="bpm">'+ins+(ins?'<br>':'')+T('Noch verdeckt: '+h,'Still hidden: '+h)+'</div>'
+    +bpIn.map(function(x){return'<div class="bfmsg '+(x[0]=='no'?'no':'ok')+'" style="min-height:0">'+x[1]+'</div>'}).join('')
+    +(me.g?'<button class="bt" onclick="bpGiveOpen()">🍻 '+T(bpSc(me.g)+' verteilen','Hand out '+bpSc(me.g))+'</button>':'')}
+function plHtml(s){return'<div class="bxh">'+T('SPIELER','PLAYERS')+'</div>'+s.pl.map(function(p){
+  return'<div class="bpp'+(p.o===0?' off':'')+'">'+bpDot(p.i,p.n)+'<span class="sqn">'+skEsc(p.n)+(p.i==bpMe.id?' ('+T('du','you')+')':'')+'</span>'
+    +(p.q&&p.q.length?'<em class="bpg dr">🍺'+sumQ(p.q)+'</em>':'')+(p.g?'<em class="bpg">🍻'+p.g+'</em>':'')
+    +(p.u||[]).map(function(u){return u?bcd(u,'mn'):bbk('mn')}).join('')+'</div>'}).join('')}
+var gvT=0;
+function autoGive(me){if(!me||me.g<1||!bpS||bpS.ph!='pyr'||bnGv.classList.contains('on')||Date.now()-gvT<2500)return;bpGiveOpen();try{TFH('ok')}catch(e){}}
+window.bpPyDraw=function bpPyDraw(s){var me=s.pl.find(function(p){return p.i==bpMe.id});
+  bnTabs.style.display='none';bnM.style.display='none';bnP.style.display='';
+  sqSet(bnP,pyrHtml(s)+myHtml(s,me)+plHtml(s));
+  if(bnGv.classList.contains('on'))bpGiveDraw();else autoGive(me)};
+window.bpSetTab=function bpSetTab(){bpTab='p';if(bpS&&bpS.ph=='pyr')bpPyDraw(bpS)};
+var _go=window.bpGiveOk;window.bpGiveOk=function bpGiveOk(){gvT=Date.now();return _go.apply(this,arguments)};
+
+/* --- 3) Getrunken bestätigen: nur die bestätigten Einträge löschen, bei Verlust nachschicken --- */
+var drT=0;
+window.bpDrunk=function bpDrunk(){var s=bpS,me=s&&s.pl.find(function(p){return p.i==bpMe.id});if(!me)return;var q=me.q||[];
+  bpQAck=JSON.stringify(q);bnDr.classList.remove('on');drT=Date.now();
+  if(bpIsH){var p=BPH&&BPH.pl.find(function(x){return x.id==bpMe.id});if(p){p.q=(p.q||[]).slice(q.length);bpBc()}}
+  else if(bpNet)bpNet.send({k:'dr',f:bpMe.id,n:q.length,j:bpQAck})};
+var _msg=window.bpMsg;window.bpMsg=function bpMsg(m){var H=BPH;
+  if(H&&m&&typeof m=='object'&&m.k=='dr'&&typeof m.j=='string'){var p=H.pl.find(function(x){return x.id==String(m.f||'')});if(!p)return;p.seen=Date.now();
+    var n=Math.max(0,Math.floor(+m.n)||0);if(n&&JSON.stringify((p.q||[]).slice(0,n))===m.j){p.q=p.q.slice(n);bpBc()}return}
+  return _msg.apply(this,arguments)};
+var _pu=window.bpPulse;window.bpPulse=function bpPulse(){var r=_pu.apply(this,arguments);try{
+  var s=bpS;if(!bpMode||!s||s.ph!='pyr')return r;var me=s.pl.find(function(p){return p.i==bpMe.id});if(!me)return r;
+  if(!bpIsH&&bpNet&&me.q&&me.q.length&&JSON.stringify(me.q)===bpQAck&&Date.now()-drT>2500){drT=Date.now();bpNet.send({k:'dr',f:bpMe.id,n:me.q.length,j:bpQAck})}
+  autoGive(me)}catch(e){}return r};
+
+/* --- 4) Busfahrer ermitteln: erst kurz zeigen, wer noch wie viele Karten verdeckt hat --- */
+var bd=document.getElementById('b-bd'),sm=document.createElement('div');sm.className='v185sum';bd.insertBefore(sm,bd.firstChild);
+var sk='',sT=null,sOn=false,SMS=4000;
+function sumDraw(s){var rows=s.pl.slice().sort(function(a,c){return hid(c)-hid(a)}),mx=rows.length?hid(rows[0]):0,nmx=rows.filter(function(p){return hid(p)==mx}).length;
+  var h='<div class="big">🃏</div><h3>'+T('Wer hat noch verdeckte Karten?','Who still has hidden cards?')+'</h3><div class="v185rs">'+rows.map(function(p){var n=hid(p);
+    return'<div class="bpp'+(n==mx?' mx':'')+'">'+bpDot(p.i,p.n)+'<span class="sqn">'+skEsc(p.n)+(p.i==bpMe.id?' ('+T('du','you')+')':'')+'</span>'
+      +(p.u||[]).map(function(u){return u?bcd(u,'mn'):bbk('mn')}).join('')+'<b class="v185n">'+n+'</b></div>'}).join('')+'</div>'
+    +'<p class="v185x">'+(nmx>1?T('Gleichstand mit '+mx+' verdeckten Karten – das Glücksrad entscheidet.','Tie with '+mx+' hidden cards – the wheel decides.')
+      :T('Die meisten verdeckten Karten ('+mx+') hat '+nm(rows[0].i)+'.','Most hidden cards ('+mx+'): '+nm(rows[0].i)+'.'))+'</p><i class="v185bar"></i>';
+  sm.classList.toggle('v185m',s.pl.length>6);sqSet(sm,h)}
+var _bd=window.bpBdDraw;window.bpBdDraw=function bpBdDraw(s){var b=s&&s.bd;if(!b)return _bd.apply(this,arguments);
+  var k=b.p+'|'+JSON.stringify(s.pr||[]);
+  if(k!=sk){sk=k;sOn=true;clearTimeout(sT);bd.classList.add('v185s');sm.dataset.h='';
+    sT=setTimeout(function(){sOn=false;bd.classList.remove('v185s');if(bpMode&&bpS&&bpS.ph=='bd')_bd.call(window,bpS)},SMS)}
+  if(sOn){sumDraw(s);return}
+  return _bd.apply(this,arguments)};
+var _st=window.bpStop;window.bpStop=function bpStop(){sk='';sOn=false;clearTimeout(sT);try{bd.classList.remove('v185s')}catch(e){}return _st.apply(this,arguments)};
+
+/* --- 5) Karten merken: nur Zahl bzw. Bild (und Platz), nicht das Zeichen --- */
+var _pk=window.bpPeekDraw;window.bpPeekDraw=function bpPeekDraw(s){var r=_pk.apply(this,arguments);try{var me=s.pl.find(function(p){return p.i==bpMe.id});
+  if(me&&!me.r)bnPm.textContent=T('Merk dir nur die Zahl bzw. das Bild (Ass, König, Dame, Bube) und ob die Karte links oder rechts liegt. Das Zeichen (Pik, Herz …) musst du dir nicht merken.',
+    'Just remember the number or picture (Ace, King, Queen, Jack) and whether the card is on the left or right. You don’t need to remember the suit (spades, hearts …).')}catch(e){}return r};
+
+/* --- 6) Spielregeln an den neuen Ablauf anpassen --- */
+function fix(o,list){if(!o||typeof o.h!='string')return;list.forEach(function(x){o.h=o.h.split(x[0]).join(x[1])})}
+fix(HELP.bus,[
+  ['Nur dort sieht man die Pyramide und fährt später den Bus.','Es steuert die Pyramide.'],
+  ['Merkt euch Wert und Platz (links oder rechts).','Merkt euch die Zahl bzw. das Bild (Ass, König, Dame, Bube) und den Platz (links oder rechts). Das Zeichen (Pik, Herz …) müsst ihr euch nicht merken.'],
+  [' (Reiter „Meine Karten“)',' (unter der Pyramide)'],
+  ['Tippt auf „Schlücke verteilen“ und wählt die Mitspieler.','Das Fenster zum Verteilen geht sofort auf, wählt die Mitspieler. Wer Schlücke bekommt, trinkt und tippt auf „Getrunken“.'],
+  ['Wenn alle durch sind, deckt der Host die nächste Karte auf.','Der Host kann die nächste Karte erst aufdecken, wenn alle Schlücke verteilt und getrunken sind.'],
+  ['Er hat oben zwei Reiter, „Pyramide“ für alle Karten und „Meine Karten“ für seine eigenen zwei Karten.','Alles steht auf einer Seite: oben die Pyramide, darunter die eigenen zwei Karten, unten alle Spieler.'],
+  ['Bei Gleichstand entscheidet das Los.','Vorher seht ihr kurz, wer noch wie viele Karten verdeckt hat. Bei Gleichstand entscheidet das Glücksrad.']]);
+fix(I18N.help&&I18N.help.bus,[
+  ['only there you see the pyramid and later ride the bus.','it controls the pyramid.'],
+  ['Remember the value and the position (left or right).','Remember the number or picture (Ace, King, Queen, Jack) and the position (left or right). You don’t need to remember the suit (spades, hearts …).'],
+  [' (tab “My cards”)',' (below the pyramid)'],
+  ['Tap “Hand out sips” and choose the players.','The hand-out window opens right away, choose the players. Whoever gets sips drinks and taps “Drank it”.'],
+  ['Once everyone is done, the host reveals the next card.','The host can only reveal the next card once all sips are handed out and drunk.'],
+  ['The host has two tabs at the top, “Pyramid” for the full view and “My cards” for his own two cards.','Everything is on one page: the pyramid at the top, your own two cards below, all players at the bottom.'],
+  ['A tie is settled by a random draw.','First you briefly see who still has how many hidden cards. A tie is settled by the wheel.']]);
+}catch(e){console.error('v185',e)}})();
+</script>
 <!-- ===== Ende Block 36 ===== -->
 <!-- ===== Platz fuer Block 37 (v186): nur hier dran arbeiten ===== -->
 <style id="v186"></style>
