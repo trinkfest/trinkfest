@@ -33,9 +33,9 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 ---
 
 ## Block 28 – Startseite: Logo, Schnee, Duell-Cover (3 Punkte, Design)
-- [ ] TrinkFest-Logo oben links aufwerten: Schatten, mehr LED-/Neon-Wirkung und Effekte (z. B. leichtes Glühen/Flackern), bleibt gut lesbar
-- [ ] Schnee im Hintergrund (leise, ruckelfrei, respektiert „Bewegung reduzieren“, liegt hinter allen Kacheln)
-- [ ] Duelle-Cover: Schwerter unten nicht abgeschnitten; die zwei offen liegenden Karten bekommen ein Herz (eine Karte) und ein Pik (andere Karte)
+- [x] TrinkFest-Logo oben links aufwerten: Schatten, mehr LED-/Neon-Wirkung und Effekte (z. B. leichtes Glühen/Flackern), bleibt gut lesbar
+- [x] Schnee im Hintergrund (leise, ruckelfrei, respektiert „Bewegung reduzieren“, liegt hinter allen Kacheln)
+- [x] Duelle-Cover: Schwerter unten nicht abgeschnitten; die zwei offen liegenden Karten bekommen ein Herz (eine Karte) und ein Pik (andere Karte)
 
 *Grenzen:* Untere Leiste und Favoriten-/Einstellungs-Kacheln oben rechts macht Block 29. Cover-Entwürfe liegen in `docs/cover-entwuerfe/`.
 

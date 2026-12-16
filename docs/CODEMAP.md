@@ -32,7 +32,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 **Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213, 7300 · `trace` 4326, 7425 · `simon` 4356 · `bomb` 4415, 6295 · `stop` 4434, 6308, 7463 · `circle` 4459, 6293 · `four` 4476, 6375, 7038, 7475 · `ttt` 4498 · `flag` 4681, 7543 · `cap` 4682, 7544 · `rps` 4690, 7433 · `arm` 4691, 6394, 7466 · `exen` 4695, 6436 · `where` 4785
 
 ## Globale Bausteine
-- **Startseite / Navigation:** `hub` 2322 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3080, 5505 · `openG` 3504 · `closeG` 3505 · `hSet` 2327 · `showHelp` 3386
+- **Startseite / Navigation:** `hub` 2322, 8543 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3080, 5505 · `openG` 3504 · `closeG` 3505 · `hSet` 2327 · `showHelp` 3386
 - **Modus Party/Normal:** `setMode` 2186 · `tfSw` 5436 · `modeBanks` 3816 · `refreshText` 3846
 - **Sprache DE/EN:** `I18N` 3595 · `dlT` 4069
 - **Spieler (global):** `PLY` 4832 · `plBtn` 4840 · `plxH` 5224 · `plxOpen` 5237 · `plxBuild` 5227, 5724 · `plxClose` 5245
@@ -171,32 +171,32 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v175` | 8297 | v175 CSS (Block 26, 10.12.): Busfahren-Karten mit Regenbogen-Rand, Emoji-Raten mit LED-Lichterkette am Rand, Emoji-Cover ohne Zusatz-Zoom, Hinweise |
 | `v175js` | 8324 | v175js (Block 26, 10.12.): - Busfahren: Glücksrad bekommt die Namen aller Busfahrer-Kandidaten vom Host mit (bd.nm), falls ein Handy einen Namen nicht kennt |
 | `v176` | 8508 | v176 (Block 27, 10.12.): Emoji-Raten-Kachel mit dem normalen Neon-Rand wie alle Kacheln (v150), nur in Violett, ohne Animation |
-| `v177` | 8513 | – |
-| `v177js` | 8514 | – |
-| `v178` | 8517 | – |
-| `v178js` | 8518 | – |
-| `v179` | 8521 | – |
-| `v179js` | 8522 | – |
-| `v180` | 8525 | – |
-| `v180js` | 8526 | – |
-| `v181` | 8529 | – |
-| `v181js` | 8530 | – |
-| `v182` | 8533 | – |
-| `v182js` | 8534 | – |
-| `v183` | 8537 | – |
-| `v183js` | 8538 | – |
-| `v184` | 8541 | – |
-| `v184js` | 8542 | – |
-| `v185` | 8545 | – |
-| `v185js` | 8546 | – |
-| `v186` | 8549 | – |
-| `v186js` | 8550 | – |
-| `v187` | 8553 | – |
-| `v187js` | 8554 | – |
-| `v188` | 8557 | – |
-| `v188js` | 8558 | – |
-| `v189` | 8561 | – |
-| `v189js` | 8562 | – |
+| `v177` | 8513 | v177 (Block 28, 16.12.): Startseite – TrinkFest-Logo mit Neon-Glühen + leichtem Flackern, Schnee hinter den Kacheln, Duell-Cover (Schwerter ganz sichtbar; Herz |
+| `v177js` | 8535 | v177js (Block 28, 16.12.): Schnee auf der Startseite – 36 Flocken in #sn177 als erstes Kind von .hub (liegt damit hinter Logo und Kacheln). Pausiert, solange ei |
+| `v178` | 8553 | – |
+| `v178js` | 8554 | – |
+| `v179` | 8557 | – |
+| `v179js` | 8558 | – |
+| `v180` | 8561 | – |
+| `v180js` | 8562 | – |
+| `v181` | 8565 | – |
+| `v181js` | 8566 | – |
+| `v182` | 8569 | – |
+| `v182js` | 8570 | – |
+| `v183` | 8573 | – |
+| `v183js` | 8574 | – |
+| `v184` | 8577 | – |
+| `v184js` | 8578 | – |
+| `v185` | 8581 | – |
+| `v185js` | 8582 | – |
+| `v186` | 8585 | – |
+| `v186js` | 8586 | – |
+| `v187` | 8589 | – |
+| `v187js` | 8590 | – |
+| `v188` | 8593 | – |
+| `v188js` | 8594 | – |
+| `v189` | 8597 | – |
+| `v189js` | 8598 | – |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
