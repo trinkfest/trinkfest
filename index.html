@@ -4335,7 +4335,7 @@ DLRUN.trace=function(c){
   function draw(){
    dlMidSet(c,score());pads={};
    [a,b].forEach(p=>{dlP(c,p).innerHTML=`<div class="dnt tt"></div>`;const o=dlPad(c,p,{top:40,nar:0,bot:50,under:dlFrame(c.col(p))});o.locked=false;pads[p]=o});
-   let tl=DRAW;const tk=()=>{[a,b].forEach(p=>hostTxt(p,`<small>${dlT('Zeichne die Form!','Draw the shape!')}</small><b>${tl}</b>`));if(tl==0){reveal();return}tl--;dlLater(tk,1000)};tk()}
+   let tl=sh.h?8:DRAW;const tk=()=>{[a,b].forEach(p=>hostTxt(p,`<small>${dlT('Zeichne die Form!','Draw the shape!')}</small><b>${tl}</b>`));if(tl==0){reveal();return}tl--;dlLater(tk,1000)};tk()}
   function reveal(){
    [a,b].forEach(p=>{pads[p].locked=true;pads[p].on=false});
    const pc={};[a,b].forEach(p=>{pc[p]=trScore(sh.s,pads[p].strokes)});const wn=Math.abs(pc[a]-pc[b])>=.05?(pc[a]>pc[b]?a:b):null;
@@ -9202,8 +9202,47 @@ window.dlDraw=function dlDraw(){var ids=dlAct().map(function(g){return g.id}),al
 </script>
 <!-- ===== Ende Block 38 ===== -->
 <!-- ===== Platz fuer Block 39 (v188): nur hier dran arbeiten ===== -->
-<style id="v188"></style>
-<script id="v188js"></script>
+<style id="v188">/* v188 CSS (Block 39): Duell-Minispiele */
+/* Schere Stein Papier: lange Namen brechen untereinander um */
+#gm15 .drps .dxw{max-width:100%}
+#gm15 .drps .dxr{flex-wrap:wrap;justify-content:center;max-width:100%}
+#gm15 .drps .dxr button{max-width:100%;overflow-wrap:anywhere}
+/* Drei gewinnt: Name am Zug gross, Dreh-Knopf groesser */
+#gm15 .dxfour .dside .dsn{left:8px;right:8px;bottom:60px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:none}
+#gm15 .dxfour .dside.turn .dsn{font-size:34px;line-height:1.2}
+#gm15 .dxfour .d13rot{width:50px;height:50px;left:8px;bottom:6px;font-size:30px;border-width:2px}
+/* Tic Tac Toe: grosses Unentschieden, fuer beide Seiten lesbar */
+#gm15 #dxT.dim{opacity:1;filter:none}
+#gm15 #dxT.dim>.dxc{opacity:.3}
+#gm15 #dxT .dmsg.d4m{z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:none;padding:14px 16px;background:rgba(0,0,0,.86);border:2px solid #ffd54a;border-radius:18px}
+#gm15 #dxT .d4m b{font:900 26px/1.15 var(--fn);color:#ffd54a}
+#gm15 #dxT .d4m small{font:800 13px var(--fn);color:#fff}
+/* Hauptstaedte: Spielstand auf beiden Seiten mittig zur Bildschirmmitte hin, weg von den Knoepfen */
+#gm15 .v188cap .v164q .dqrow{position:relative;padding-top:32px}
+#gm15 .v188cap .v164q .dqp{grid-column:1/-1;position:absolute;left:50%;top:0;margin:0;transform:translateX(-50%)}
+</style>
+<script id="v188js">/* v188js (Block 39) */
+(function(){try{
+/* Schere Stein Papier: Frage ueber der Gewinner-Auswahl */
+var r0=DLRUN.rps;DLRUN.rps=function(c){var r=r0.apply(this,arguments);var x=c.mid.querySelector('.dxr');
+ if(x&&!c.mid.querySelector('.dxq'))x.insertAdjacentHTML('beforebegin','<div class="dxq">'+dlT('Wer hat gewonnen?','Who won?')+'</div>');return r};
+/* Linien nachfahren: schwere Formen 8 s (Zeit selbst steht im Spielcode), Erklaerung dazu */
+DLM.forEach(function(g){if(g.id=='trace'){g.d='Zeichnet die Form *aus dem Gedächtnis*!|*5 s* zum Zeichnen, schwere Formen *8 s*.|Genauer = Punkt, *3 Punkte* gewinnen.';g.den='Redraw the shape *from memory*!|*5 s* to draw, hard shapes *8 s*.|More accurate = point, *3 points* win.'}});
+/* Drei gewinnt: leeres Brett = Rundenstart -> Tisch zum Startspieler drehen; langen Namen verkleinern */
+var g0=dlTurnGlow;
+dlTurnGlow=function(c,cur){g0(c,cur);if(!c.dar.classList.contains('dxfour'))return;
+ var d=document.getElementById('dxD4');
+ if(d&&!d.querySelector('.d4disc')){var s=c.side(cur).getBoundingClientRect(),a=c.dar.getBoundingClientRect();d.style.transition='none';d.classList.toggle('d13flip',s.top+s.height/2<a.top+a.height/2);void d.offsetWidth;d.style.transition=''}
+ [c.a,c.b].forEach(function(p){var n=c.side(p).querySelector('.dsn');if(!n)return;n.style.fontSize='';if(p!=cur)return;var f=34;while(f>18&&n.scrollWidth>n.clientWidth)n.style.fontSize=(--f)+'px'})};
+/* Tic Tac Toe: Unentschieden gross, oben gespiegelt */
+var t0=DLRUN.ttt;DLRUN.ttt=function(c){var r=t0.apply(this,arguments);
+ c.dar.addEventListener('pointerdown',function(){var m=document.querySelector('#dxT .dmsg.d4m');if(!m||m.querySelector('b'))return;
+  var last=/Münzwurf|coin/.test(m.textContent),w=dlT('Unentschieden','Draw');
+  m.innerHTML='<b class="r180">'+w+'</b>'+(last?'<small>'+dlT('Münzwurf entscheidet','Coin toss decides')+'</small>':'')+'<b>'+w+'</b>'});return r};
+/* Hauptstaedte: Markierung fuer das eigene CSS */
+var k0=DLRUN.cap;DLRUN.cap=function(c){c.dar.classList.add('v188cap');return k0.apply(this,arguments)};
+}catch(e){console.error('v188',e)}})();
+</script>
 <!-- ===== Ende Block 39 ===== -->
 <!-- ===== Platz fuer Block 40 (v189): nur hier dran arbeiten ===== -->
 <style id="v189"></style>

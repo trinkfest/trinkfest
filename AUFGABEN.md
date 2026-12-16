@@ -139,13 +139,13 @@ Hinweis: 13 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls 
 *Grenzen:* Minispiele SSP, Linien, Drei gewinnt, Tic Tac Toe, Hauptstädte macht Block 39. Auslosung macht Block 40. Cover macht Block 28.
 
 ## Block 39 – Duelle: Minispiele (7 Punkte)
-- [ ] Schere Stein Papier: über der Gewinner-Auswahl steht „Wer hat gewonnen?“
-- [ ] Linien nachfahren: bei den schweren Formen 7–8 Sekunden Zeit zum Zeichnen
-- [ ] Drei gewinnt: Name des Spielers, der dran ist, deutlich größer
-- [ ] Drei gewinnt: zum Start ist der Tisch zum Startspieler gedreht (Beispiel: David beginnt → sein Name groß, Tisch zu seiner Seite)
-- [ ] Drei gewinnt: Dreh-Knopf größer
-- [ ] Tic Tac Toe: bei Unentschieden kurz groß „Unentschieden“ anzeigen, dann nächste Runde
-- [ ] Hauptstädte: Spielstand auf beiden Seiten gespiegelt und nicht mehr auf dem „Ich wusste es“-Button
+- [x] Schere Stein Papier: über der Gewinner-Auswahl steht „Wer hat gewonnen?“
+- [x] Linien nachfahren: bei den schweren Formen 7–8 Sekunden Zeit zum Zeichnen
+- [x] Drei gewinnt: Name des Spielers, der dran ist, deutlich größer
+- [x] Drei gewinnt: zum Start ist der Tisch zum Startspieler gedreht (Beispiel: David beginnt → sein Name groß, Tisch zu seiner Seite)
+- [x] Drei gewinnt: Dreh-Knopf größer
+- [x] Tic Tac Toe: bei Unentschieden kurz groß „Unentschieden“ anzeigen, dann nächste Runde
+- [x] Hauptstädte: Spielstand auf beiden Seiten gespiegelt und nicht mehr auf dem „Ich wusste es“-Button
 
 *Grenzen:* nur die genannten `DLRUN`-Minispiele (`rps`, `trace`, `four`, `ttt`, `cap`). Testen mit `npm run -s test-duel`.
 
