@@ -8546,8 +8546,29 @@ html .ht[onclick="hsGo(10)"]{--g:#9b4dff!important;--gl:color-mix(in srgb,#9b4df
 <script id="v185js"></script>
 <!-- ===== Ende Block 36 ===== -->
 <!-- ===== Platz fuer Block 37 (v186): nur hier dran arbeiten ===== -->
-<style id="v186"></style>
-<script id="v186js"></script>
+<style id="v186">/* v186 (Block 37): Pferderennen – erstes Menü wie bei den anderen Online-Spielen (Raum erstellen / Raum beitreten / Auf einem Handy spielen), danach Setzen */
+#gm2 #hrOnB,#gm2 #hrOmBk,#gm2 #hrOmT{display:none}
+</style>
+<script id="v186js">/* ===== v186 (Block 37): Pferderennen – Online-Start zuerst: „Raum erstellen“ / „Raum beitreten“ / „Auf einem Handy spielen“, erst danach das Setzen ===== */
+(function(){try{
+var g=document.getElementById('gm2'),$=function(i){return document.getElementById(i)},HR=window.HR168,
+ L=function(d,e){return LANG=='en'?e:d};
+if(!g||!HR||!$('r-om')||!$('hrOnB'))return;
+var om=$('r-om'),t=document.createElement('p');t.className='one v144bd';t.id='hrOmT2';om.insertBefore(t,om.firstChild);
+var lb=document.createElement('button');lb.className='bt g';lb.id='hrLcB';om.insertBefore(lb,$('hrNote'));
+function tx(){t.textContent=MODE=='cards'?L('Setzt Punkte auf ein Pferd – wer zuerst im Ziel ist, gewinnt.','Bet points on a horse – first to the finish wins.'):L('Setzt Schlücke auf ein Pferd – wer zuerst im Ziel ist, gewinnt.','Bet sips on a horse – first to the finish wins.');
+ lb.textContent=L('Auf einem Handy spielen','Play on one phone')}
+/* „Auf einem Handy spielen“ → bisheriges Setzen-Menü */
+lb.onclick=function(){try{TFH('light')}catch(e){}view2('su');rrows()};
+/* Öffnen: erst das Online-Menü (wenn kein Raum läuft) */
+var _or=window.openR;window.openR=function openR(){var r=_or.apply(this,arguments);if(!HR.mode&&g.dataset.v=='su')$('hrOnB').click();tx();return r};
+/* Zurück: Setzen → erstes Menü, erstes Menü → Spiel schließen */
+var _cr=window.closeR;window.closeR=function closeR(){var v=g.dataset.v;
+ if(!HR.mode){if(v=='su'){$('hrOnB').click();tx();return}if(v=='om'){g.dataset.v='x';return _cr.apply(this,arguments)}}
+ return _cr.apply(this,arguments)};
+g.addEventListener('click',tx,true);tx();
+}catch(e){console.error('v186',e)}})();
+</script>
 <!-- ===== Ende Block 37 ===== -->
 <!-- ===== Platz fuer Block 38 (v187): nur hier dran arbeiten ===== -->
 <style id="v187"></style>
