@@ -11,7 +11,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 ## Spiele
 | Panel | Spiel | Präfix | Zeile Panel | Einstieg (Funktion Zeile) |
 |---|---|---|---|---|
-| `#gm` | Circle (Kingscup) | Kartenregeln R (Zeile 2356), flip, again | 1993 | `flip` 3513 · `again` 3519 |
+| `#gm` | Circle (Kingscup) | Kartenregeln R (Zeile 2356), flip, again | 1993 | `flip` 3513, 8600 · `again` 3519 |
 | `#gm2` | Pferderennen | r… | 1998 | `rstart` 3533, 6693, 6752, 7939 · `rdraw` 3538, 6699, 7937 · `rpay` 3529 |
 | `#gm3` | Old Nick | b… | 2003 | `bstart` 3559, 7583 · `bok` 3580, 6501 · `bend` 3583, 7587 |
 | `#gm4` | Ass ziehen | a… | 2008 | `astart` 2385, 7598 · `adraw` 2386, 6503 · `aok` 2390 |
@@ -32,12 +32,12 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 **Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4157 · `tug` 4195 · `hockey` 4213, 7300 · `trace` 4326, 7425 · `simon` 4356 · `bomb` 4415, 6295 · `stop` 4434, 6308, 7463 · `circle` 4459, 6293 · `four` 4476, 6375, 7038, 7475 · `ttt` 4498 · `flag` 4681, 7543 · `cap` 4682, 7544 · `rps` 4690, 7433 · `arm` 4691, 6394, 7466 · `exen` 4695, 6436 · `where` 4785
 
 ## Globale Bausteine
-- **Startseite / Navigation:** `hub` 2322 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3080, 5505 · `openG` 3504 · `closeG` 3505 · `hSet` 2327 · `showHelp` 3386
+- **Startseite / Navigation:** `hub` 2322 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3080, 5505 · `openG` 3504 · `closeG` 3505, 8617 · `hSet` 2327 · `showHelp` 3386, 8621
 - **Modus Party/Normal:** `setMode` 2186 · `tfSw` 5436 · `modeBanks` 3816 · `refreshText` 3846
 - **Sprache DE/EN:** `I18N` 3595 · `dlT` 4069
 - **Spieler (global):** `PLY` 4832 · `plBtn` 4840 · `plxH` 5224 · `plxOpen` 5237 · `plxBuild` 5227, 5724 · `plxClose` 5245
 - **Ton / Vibration / Stimme:** `TFSnd` 5412 · `TFS` 5421 · `TFH` 5314 · `tfVoice` 5458 · `tfVoiceN` 5459, 5605 · `tfBeep` 5604
-- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3587, 5155, 6745
+- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3587, 5155, 6745, 8602
 - **Premium / Werbung:** `openPW` 3400 · `proDraw` 3398, 5853
 
 ## Änderungsblöcke (vNNN, neueste unten)
@@ -183,20 +183,20 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v181js` | 8530 | – |
 | `v182` | 8533 | – |
 | `v182js` | 8534 | – |
-| `v183` | 8537 | – |
-| `v183js` | 8538 | – |
-| `v184` | 8541 | – |
-| `v184js` | 8542 | – |
-| `v185` | 8545 | – |
-| `v185js` | 8546 | – |
-| `v186` | 8549 | – |
-| `v186js` | 8550 | – |
-| `v187` | 8553 | – |
-| `v187js` | 8554 | – |
-| `v188` | 8557 | – |
-| `v188js` | 8558 | – |
-| `v189` | 8561 | – |
-| `v189js` | 8562 | – |
+| `v183` | 8537 | v183 (Block 34, 16.12.): Circle – chaotischer Kreis, gezogene Karte fliegt auf einen Stapel, Kreis aufbrechen = Kingscup |
+| `v183js` | 8558 | – |
+| `v184` | 8630 | – |
+| `v184js` | 8631 | – |
+| `v185` | 8634 | – |
+| `v185js` | 8635 | – |
+| `v186` | 8638 | – |
+| `v186js` | 8639 | – |
+| `v187` | 8642 | – |
+| `v187js` | 8643 | – |
+| `v188` | 8646 | – |
+| `v188js` | 8647 | – |
+| `v189` | 8650 | – |
+| `v189js` | 8651 | – |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4069 (45×) · `toast()` 2354 (27×) · `c()` 5451 (23×) · `xL()` 4870 (21×) · `bpL()` 3148 (19×) · `dlLater()` 4143 (17×) · `bpBc()` 3204 (15×) · `dlBuzz()` 4141 (14×) · `plBtn()` 4840 (12×) · `plNames()` 4839 (12×) · `sqSet()` 2981 (12×) · `tfRound()` 3470 (11×) · `sqNetInit()` 3015 (11×) · `hBc()` 3073 (11×)
