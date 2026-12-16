@@ -16,7 +16,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm3` | Old Nick | b… | 2003 | `bstart` 3557, 7581 · `bok` 3578, 6499 · `bend` 3581, 7585 |
 | `#gm4` | Ass ziehen | a… | 2008 | `astart` 2385, 7596 · `adraw` 2386, 6501 · `aok` 2390 |
 | `#gm5` | Zungenbrecher | z… | 2013 | `zstart` 2401, 6867 · `zgood` 2402 · `zbad` 2403 |
-| `#gm6` | Emoji-Raten (online) | em…, e… | 2034 | `estart` 2417 · `eflip` 2416 · `emHostGo` 2438 · `emJoinGo` 2440 |
+| `#gm6` | Emoji-Raten (online) | em…, e… | 2034 | `estart` 2417, 8548, 8555 · `eflip` 2416 · `emHostGo` 2438 · `emJoinGo` 2440 |
 | `#gm7` | Sekundenschätzen | s…, sk… | 2048 | `sstart` 2534, 6027 |
 | `#gm8` | Tick Tac Boom | bx… | 2051 | `bxstart` 2564 · `bxnext` 2565, 7995 · `bxexp` 2593 · `bxend` 2600 |
 | `#gm9` | Wer würde eher? | wr… | 2062 | `wrstart` 2614 · `wrnext` 2615, 6835, 6850, 7987 |
@@ -181,21 +181,22 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v180js` | 8524 | – |
 | `v181` | 8527 | v181 (Block 32): Kategorie-Menüs |
 | `v181js` | 8535 | v181 (Block 32): englische Namen der umbenannten Boom-Kategorien |
-| `v182` | 8541 | – |
-| `v182js` | 8542 | – |
-| `v183` | 8545 | – |
-| `v183js` | 8546 | – |
-| `v184` | 8549 | – |
-| `v184js` | 8550 | – |
-| `v185` | 8553 | – |
-| `v185js` | 8554 | – |
-| `v186` | 8557 | – |
-| `v186js` | 8558 | – |
-| `v187` | 8561 | – |
-| `v187js` | 8562 | – |
-| `v188` | 8565 | – |
-| `v188js` | 8566 | – |
-| `v189` | 8569 | – |
-| `v189js` | 8570 | – |
+| `v182` | 8561 | – |
+| `v182js` | 8562 | – |
+| `v183` | 8565 | – |
+| `v183js` | 8566 | – |
+| `v184` | 8569 | – |
+| `v184js` | 8570 | – |
+| `v185` | 8573 | – |
+| `v185js` | 8574 | – |
+| `v186` | 8577 | – |
+| `v186js` | 8578 | – |
+| `v187` | 8581 | – |
+| `v187js` | 8582 | – |
+| `v188` | 8585 | – |
+| `v188js` | 8586 | – |
+| `v189` | 8589 | – |
+| `v189js` | 8590 | – |
 
-_(Code-Karte fehlt – `graphify update analyse`)_
+## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
+`skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)

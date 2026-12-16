@@ -8530,11 +8530,31 @@ html .ht[onclick="hsGo(10)"]{--g:#9b4dff!important;--gl:color-mix(in srgb,#9b4df
 #gm8 #b8-su #bxcg .bxc,#gm8 #b8-su #bxall{border-color:#fa9e1d}
 #gm8 #b8-su #bxcg .bxc.on,#gm8 #b8-su #bxall.on{background:rgba(250,158,29,.72);border-color:#fa9e1d;color:var(--fg);box-shadow:0 0 0 1px #fa9e1d inset,0 0 10px rgba(250,158,29,.55)}
 #gm9 #w-su .wrcg .bxc.on{background:#8f83ff;border-color:#b3a9ff;color:#fff;box-shadow:0 0 0 1px #b3a9ff inset,0 0 12px rgba(160,146,255,.85)}
-#gm6 #eoOpt .bxc.on{background:#9b4dff;border-color:#c296ff;color:#fff;box-shadow:0 0 0 1px #c296ff inset,0 0 12px rgba(155,77,255,.85)}
+#gm6 #eoOpt .bxc.on,#gm6 #e-su .bxc.on{background:#9b4dff;border-color:#c296ff;color:#fff;box-shadow:0 0 0 1px #c296ff inset,0 0 12px rgba(155,77,255,.85)}
 </style>
 <script id="v181js">
 /* v181 (Block 32): englische Namen der umbenannten Boom-Kategorien */
 Object.entries({"Geographie":"Geography","Natur":"Nature"}).forEach(([d,e])=>{I18N.D[d]=e;i18D.set(d,e)});
+/* Emoji-Raten an einem Handy: Kategorien, 3/5/10 Runden, Ergebnis am Ende */
+(()=>{const CN={Person:'🧑 Person',Film:'🎬 Film',Serie:'📺 Serie'},sel=new Set();let max=10,nr=0;
+const box=document.createElement('div');ego.before(box);
+const end=document.createElement('div');end.className='vw en';end.id='e-le';document.getElementById('e-pl').after(end);
+const rc=document.createElement('span');document.querySelector('#e-pl .elb').after(rc);rc.className='elb';rc.id='emRc';
+const chip=(on,fn,tx)=>`<button class="bxc${on?' on':''}" onclick="${fn}">${tx}</button>`;
+const draw=()=>{box.innerHTML=`<div class="bxh">ANZAHL RUNDEN</div><div class="bxcg" style="grid-template-columns:repeat(3,1fr)">${[3,5,10].map(n=>chip(max==n,`emLcN(${n})`,n)).join('')}</div><div class="bxh">KATEGORIEN</div><div class="bxcg" style="grid-template-columns:repeat(3,1fr)">${Object.keys(CN).map(k=>chip(sel.has(k),`emLcC('${k}')`,CN[k])).join('')}</div><div class="bxn">${sel.size?'':'Wähle mindestens eine Kategorie'}</div>`};
+const chk=window.echk;window.echk=function(){chk.apply(this,arguments);if(!sel.size)ego.disabled=true};
+window.emLcN=n=>{max=n;draw()};
+window.emLcC=k=>{sel.has(k)?sel.delete(k):sel.add(k);draw();echk()};
+const st=window.estart;window.estart=function(){nr=0;return st.apply(this,arguments)};
+const nx=window.enext;window.enext=function(){
+ if(nr>=max){const r=EMP.map((n,i)=>[n,emWins[i]]).sort((a,b)=>b[1]-a[1]);
+  end.innerHTML=`<div class="big">🏆</div><h3>Geschafft!</h3>${r.map(x=>`<div class="sqrk"><span class="sqn">${skEsc(x[0])}</span><b>🏆 ${x[1]}</b></div>`).join('')}<button class="bt" onclick="estart()">Nochmal spielen</button><button class="bt g" onclick="closeE()">Zurück zum Menü</button>`;
+  view6('le');return}
+ if(!EQQ.length)EQQ=bshuf([...EMQ.keys()].filter(k=>(!sel.size||sel.has(EMQ[k][0]))&&qOK(EMQ[k][1],EMQ[k][2])));
+ nr++;rc.textContent=nr+' / '+max;return nx.apply(this,arguments)};
+const st2=window.estart;window.estart=function(){const r=st2.apply(this,arguments);view6('pl');return r};
+const bk=window.emBack;window.emBack=function(){if(gm6.dataset.v=='le'){view6('su');return}return bk.apply(this,arguments)};
+draw();echk()})();
 </script>
 <!-- ===== Ende Block 32 ===== -->
 <!-- ===== Platz fuer Block 33 (v182): nur hier dran arbeiten ===== -->

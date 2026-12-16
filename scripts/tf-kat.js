@@ -25,3 +25,24 @@ const { open, args } = require('./tf-pw.js');
     await t.close();
   }
 })();
+
+// Emoji-Raten an einem Handy: Auswahl, Rundenzahl, Ende
+(async () => {
+  const a = args();
+  for (const [w, h] of [[390, 844], [375, 667]]) for (const lang of ['de', 'en']) {
+    const t = await open({ lang }), p = t.page; await p.setViewportSize({ width: w, height: h });
+    await p.evaluate(() => { openE(); view6('su'); EMP = ['Anna', 'Maximiliane1']; erows(); EMP = ['Anna', 'Maximiliane1']; echk() }); await t.run(900);
+    const vor = await p.evaluate(() => ({ gesperrt: ego.disabled, an: document.querySelectorAll('#e-su .bxc.on').length }));
+    await p.click('#e-su .bxc >> text=3'); await p.click('#e-su .bxc >> nth=4'); await t.run(400);
+    if (a.shot && w == 375 && lang == 'de') await p.screenshot({ path: `${a.shot}/einhandy.png`, scale: 'css' });
+    const r = await p.evaluate(() => {
+      const gesperrt = ego.disabled; estart(); const k = [], z = [];
+      for (let i = 0; i < 6 && gm6.dataset.v == 'pl'; i++) { k.push(EMQ[emCur][0]); z.push(emRc.textContent); if (i == 0) { ewin(1); edone() } else { eflip(); eflip() } }
+      return { gesperrt, k, z, view: gm6.dataset.v, ende: document.getElementById('e-le').innerText.replace(/\n+/g, ' | ') };
+    });
+    const over = await p.evaluate(() => [...document.querySelectorAll('#gm6 #e-le button, #gm6 #e-su .bxc')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1).length);
+    await t.run(600); await p.evaluate(() => emBack());
+    console.log(w, lang, 'EIN HANDY', JSON.stringify(vor), JSON.stringify(r), 'über Rand', over, 'zurück', await p.evaluate(() => gm6.dataset.v), 'Fehler', t.errs);
+    await t.close();
+  }
+})();
