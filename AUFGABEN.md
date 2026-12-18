@@ -43,11 +43,11 @@ Hinweis: 8 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls i
 
 ## Block 43 – Schätzfragen auf einem Handy + Busfahren-Sperre (3 Punkte)
 **Schätzfragen**
-- [ ] „Auf einem Handy spielen“: keine eigene Spielerseite mehr dazwischen. Es geht direkt auf die Seite mit Spielern **und** Kategorien. Dort oben die alte Spieleranzeige von der Vorseite statt der jetzigen
-- [ ] Auswahl „Anzahl Fragen“: der gewählte Wert leuchtet blau wie die gewählten Kategorien
+- [x] „Auf einem Handy spielen“: keine eigene Spielerseite mehr dazwischen. Es geht direkt auf die Seite mit Spielern **und** Kategorien. Dort oben die alte Spieleranzeige von der Vorseite statt der jetzigen
+- [x] Auswahl „Anzahl Fragen“: der gewählte Wert leuchtet blau wie die gewählten Kategorien
 
 **Busfahren (online)**
-- [ ] Nach „Nächste Karte aufdecken“ ist die Kachel 5 Sekunden ausgegraut und zählt in der Kachel 5 → 1 herunter; danach wieder antippbar (damit jeder Zeit hat zu drücken, wenn er die Karte hat)
+- [x] Nach „Nächste Karte aufdecken“ ist die Kachel 5 Sekunden ausgegraut und zählt in der Kachel 5 → 1 herunter; danach wieder antippbar (damit jeder Zeit hat zu drücken, wenn er die Karte hat)
 
 *Grenzen:* nur `#gm13` (`sq…`/`h…`) und `#gm14` (`bp…`). Online-Raum/Supabase nicht ändern; die Sperre ist nur am Knopf.
 

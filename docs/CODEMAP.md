@@ -201,20 +201,19 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v190js` | 9261 | v190js (Block 41): Text, der nicht in seine Kachel passt, wird verkleinert (bis 45 %, nicht unter 7 px). |
 | `v191` | 9281 | – |
 | `v191js` | 9282 | – |
-| `v192` | 9285 | – |
-| `v192js` | 9286 | – |
-| `v193` | 9289 | – |
-| `v193js` | 9290 | – |
-| `v194` | 9293 | – |
-| `v194js` | 9294 | – |
-| `v195` | 9297 | – |
-| `v195js` | 9298 | – |
-| `v196` | 9301 | – |
-| `v196js` | 9302 | – |
-| `v197` | 9305 | – |
-| `v197js` | 9306 | – |
-| `v198` | 9309 | – |
-| `v198js` | 9310 | – |
+| `v192` | 9285 | v192 (Block 43): Schätzfragen auf einem Handy (Spieler + Kategorien auf einer Seite, Anzahl blau), Busfahren 5-s-Sperre |
+| `v192js` | 9293 | v192js (Block 43) - Schätzfragen „Auf einem Handy spielen“: ohne eigene Spielerseite (q-lc) direkt in die Lobby; oben der Spieler-Knopf - Busfahren: nach |
+| `v193` | 9332 | – |
+| `v193js` | 9333 | – |
+| `v194` | 9336 | – |
+| `v194js` | 9337 | – |
+| `v195` | 9340 | – |
+| `v195js` | 9341 | – |
+| `v196` | 9344 | – |
+| `v196js` | 9345 | – |
+| `v197` | 9348 | – |
+| `v197js` | 9349 | – |
+| `v198` | 9352 | – |
+| `v198js` | 9353 | – |
 
-## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)
+_(Code-Karte fehlt – `graphify update analyse`)_
