@@ -79,11 +79,11 @@ Hinweis: 8 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls i
 *Grenzen:* nur die genannten `DLRUN`-Minispiele. Testen mit `npm run -s test-duel`.
 
 ## Block 48 – Neues Spiel „Zufall“ (1 große Sache, Design)
-- [ ] Neues Spiel „Zufall“ mit drei Modi, oben umschaltbar:
+- [x] Neues Spiel „Zufall“ mit drei Modi, oben umschaltbar:
   - **Glücksrad**: Rad mit den Spielernamen (oder eigenen Feldern), drehen, zeigt wer trinkt (Entwurf `docs/auslosung-entwuerfe/1-gluecksrad.html`)
   - **Slot-Maschine**: drei Walzen – Wer / Was / Wie viele Schlücke (Entwurf `docs/auslosung-entwuerfe/3-slot.html` als Vorlage nutzen)
   - **Pickr** (nicht „Chooser“): alle legen einen Finger aufs Display, nach ein paar Sekunden wird einer ausgewählt (Mehrfach-Touch, `TFH` beim Auswählen)
-- [ ] Kachel + Cover auf der Startseite, Spielerliste wie bei den anderen Spielen, ?-Erklärung, DE/EN
+- [x] Kachel + Cover auf der Startseite, Spielerliste wie bei den anderen Spielen, ?-Erklärung, DE/EN
 
 *Grenzen:* eigenes Panel `#gm18`. Die Duell-Auslosung (v189) bleibt unberührt.
 
