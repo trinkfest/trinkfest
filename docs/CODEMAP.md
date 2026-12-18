@@ -199,22 +199,21 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v189js` | 9249 | – |
 | `v190` | 9252 | v190 (Block 41, 16.12.2026): Namen nicht mehr mit „…“ abschneiden, sondern umbrechen/verkleinern (v190js). Duell-Ergebnis „bekommt N Strafpunkte“ bricht um. |
 | `v190js` | 9261 | v190js (Block 41): Text, der nicht in seine Kachel passt, wird verkleinert (bis 45 %, nicht unter 7 px). |
-| `v191` | 9281 | – |
-| `v191js` | 9282 | – |
-| `v192` | 9285 | – |
-| `v192js` | 9286 | – |
-| `v193` | 9289 | – |
-| `v193js` | 9290 | – |
-| `v194` | 9293 | – |
-| `v194js` | 9294 | – |
-| `v195` | 9297 | – |
-| `v195js` | 9298 | – |
-| `v196` | 9301 | – |
-| `v196js` | 9302 | – |
-| `v197` | 9305 | – |
-| `v197js` | 9306 | – |
-| `v198` | 9309 | – |
-| `v198js` | 9310 | – |
+| `v191` | 9281 | v191 (Block 42): Pferderennen-? im Menü; Emoji-Raten „an einem Handy“ ohne Scrollen |
+| `v191js` | 9322 | v191 (Block 42): Zurück-Abfrage nur während einer laufenden Runde (Sekunden schätzen, Pferderennen); Emoji-Raten ohne Scrollen |
+| `v192` | 9355 | – |
+| `v192js` | 9356 | – |
+| `v193` | 9359 | – |
+| `v193js` | 9360 | – |
+| `v194` | 9363 | – |
+| `v194js` | 9364 | – |
+| `v195` | 9367 | – |
+| `v195js` | 9368 | – |
+| `v196` | 9371 | – |
+| `v196js` | 9372 | – |
+| `v197` | 9375 | – |
+| `v197js` | 9376 | – |
+| `v198` | 9379 | – |
+| `v198js` | 9380 | – |
 
-## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)
+_(Code-Karte fehlt – `graphify update analyse`)_

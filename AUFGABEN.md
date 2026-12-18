@@ -34,10 +34,10 @@ Hinweis: 8 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls i
 ---
 
 ## Block 42 – Zurück-Abfrage, Pferderennen-?, Emoji raten auf einem Handy (4 Punkte)
-- [ ] Sekunden schätzen: Zurück-Knopf fragt nur dann „Wirklich zurück zum Menü?“, wenn eine Runde läuft. Vor dem Rundenstart geht er ohne Frage zurück
-- [ ] Pferderennen: genauso (vor dem Start keine Abfrage)
-- [ ] Pferderennen: auf der Menüseite (vor dem Rennen) fehlt das ?-Zeichen oben rechts mit Erklärung → ergänzen wie bei den anderen Spielen
-- [ ] Emoji raten „an einem Handy“: nichts darf scrollen, alles passt auf einen Bildschirm (390×844 und 375×667); der „Zurück“-Knopf ist ganz und gut sichtbar
+- [x] Sekunden schätzen: Zurück-Knopf fragt nur dann „Wirklich zurück zum Menü?“, wenn eine Runde läuft. Vor dem Rundenstart geht er ohne Frage zurück
+- [x] Pferderennen: genauso (vor dem Start keine Abfrage)
+- [x] Pferderennen: auf der Menüseite (vor dem Rennen) fehlt das ?-Zeichen oben rechts mit Erklärung → ergänzen wie bei den anderen Spielen
+- [x] Emoji raten „an einem Handy“: nichts darf scrollen, alles passt auf einen Bildschirm (390×844 und 375×667); der „Zurück“-Knopf ist ganz und gut sichtbar
 
 *Grenzen:* nur `#gm7`, `#gm2`, `#gm6`. Gemeinsame Kopfleiste nur im eigenen Spiel per `#gm…`-CSS anpassen.
 

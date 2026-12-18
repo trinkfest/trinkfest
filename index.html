@@ -9278,8 +9278,78 @@ if(gs)new MutationObserver(function(){gn=0;if(!gr)gr=requestAnimationFrame(gf)})
 </script>
 <!-- ===== Ende Block 41 ===== -->
 <!-- ===== Platz fuer Block 42 (v191): nur hier dran arbeiten ===== -->
-<style id="v191"></style>
-<script id="v191js"></script>
+<style id="v191">/* v191 (Block 42): Pferderennen-? im Menü; Emoji-Raten „an einem Handy“ ohne Scrollen */
+#gm2[data-v=om] .qm{display:grid}
+/* Emoji-Raten, Setzen-Seite: kompakter */
+#gm6 #e-su.on{padding-top:8px;padding-bottom:calc(8px + var(--sab,0px));justify-content:center}
+#gm6 #e-su.on>*{flex-shrink:0;margin-top:0;margin-bottom:0}
+#gm6 #e-su>p.one{font-size:13px;line-height:1.3;margin-bottom:6px}
+#gm6 #e-su .plb{margin:4px 0 0}
+#gm6 #e-su .bxh{margin:8px 0 4px}
+#gm6 #e-su .bxn{margin-top:5px}
+#gm6 #e-su.on>.bt{margin-top:6px;padding-top:11px;padding-bottom:11px}
+/* Emoji-Raten, Spiel: Karte schrumpft zuerst, bleibt aber lesbar */
+#gm6 #e-pl.on{padding-bottom:calc(10px + var(--sab,0px))}
+#gm6 #e-pl.on>*{flex-shrink:0}
+#gm6 #e-pl.on>.ecd{flex:0 1 190px;min-height:128px}
+#gm6 #e-pl.on>.v175lh{min-height:0}
+#gm6 #e-pl.on>.emtm{margin-top:6px}
+#gm6 #e-pl.on>.elb{margin:8px 0 4px}
+#gm6 #e-pl.on>#emRc{margin:0 0 5px}
+/* ab 7 Spielern drei Spalten */
+#gm6 #e-pl .enm.v191m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#gm6 #e-pl .enm.v191m button{width:auto;min-width:0;margin:0;padding:8px 3px;font-size:11px}
+#gm6 #e-pl.on .enm button,#gm6 #e-pl.on .enm button *{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+/* Notfall (sehr wenig Platz): noch enger */
+#gm6 #e-pl.on.v191e>.ecd{min-height:104px}
+#gm6 #e-pl.on.v191e .eem{font-size:34px}
+#gm6 #e-pl.on.v191e .enm button{padding-top:5px;padding-bottom:5px}
+#gm6 #e-pl.on.v191e .v175lh{zoom:.85}
+#gm6 #e-su.on.v191e>p.one{display:none}
+/* Endstand (ein Handy): kompakt, ab 7 Spielern zwei Spalten */
+#gm6 #e-le.on{justify-content:center;padding-top:6px;padding-bottom:calc(10px + var(--sab,0px))}
+#gm6 #e-le.on>*{flex-shrink:0}
+#gm6 #e-le .big{font-size:34px;line-height:1.1;margin:0}
+#gm6 #e-le h3{margin:2px 0 4px}
+#gm6 #e-le .sqrk{margin-top:4px;padding:5px 8px}
+#gm6 #e-le .sqrk .sqn{white-space:normal;overflow-wrap:anywhere}
+#gm6 #e-le.on>.bt{margin-top:6px;padding-top:11px;padding-bottom:11px}
+#gm6 #e-le.on.v191m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5px;align-content:center}
+#gm6 #e-le.on.v191m>:not(.sqrk){grid-column:1/-1}
+#gm6 #e-le.v191m .sqrk{gap:4px;padding:6px;font-size:11px}
+#gm6 #e-le.v191m .sqrk b{font-size:11px}
+</style>
+<script id="v191js">/* v191 (Block 42): Zurück-Abfrage nur während einer laufenden Runde (Sekunden schätzen, Pferderennen); Emoji-Raten ohne Scrollen */
+(function(){try{
+var $=function(i){return document.getElementById(i)},g2=$('gm2'),g7=$('gm7'),g6=$('gm6');
+/* läuft gerade eine Runde? */
+function running(g){var v=g.dataset.v,H=window.HR168;
+ if(g===g7)return v=='pl'&&!g.querySelector(':scope>.tfov');
+ if(H&&H.mode){var p=H.S&&H.S.ph;return p=='bet'||p=='race'}
+ return v=='pl'}
+/* läuft vor der alten Abfrage (v136, hängt an document): ohne Runde direkt zurück */
+window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.foam .sr');
+ if(!b||b.classList.contains('qm')||b.classList.contains('rt'))return;
+ var g=b.closest('.gm');if((g!==g2&&g!==g7)||!g.classList.contains('on'))return;
+ var H=window.HR168,on=g===g2&&H&&H.mode;
+ /* online im Rennen: nur die eigene „Spiel verlassen?“-Frage des Pferderennens, nicht zwei nacheinander */
+ if(running(g)&&!on)return;
+ e.stopImmediatePropagation();e.preventDefault();try{TFH('light')}catch(x){}
+ if(on&&!running(g)){$('hrLvOk').click();return}
+ if(g===g2)closeR();else closeS()},true);
+
+/* ===== Emoji-Raten: passt immer auf einen Bildschirm ===== */
+var su=$('e-su'),pl=$('e-pl'),en=$('enm'),raf=0;
+function fitV(v){if(!v.classList.contains('on')||!g6.classList.contains('on'))return;
+ v.classList.remove('v191e');
+ if(v.scrollHeight>v.clientHeight+1)v.classList.add('v191e')}
+function upd(){raf=0;var le=$('e-le'),ml=!!le&&le.querySelectorAll('.sqrk').length>6;if(le&&le.classList.contains('v191m')!=ml)le.classList.toggle('v191m',ml);var m=en.children.length>6;if(en.classList.contains('v191m')!=m)en.classList.toggle('v191m',m);fitV(su);fitV(pl)}
+function kick(){if(!raf)raf=requestAnimationFrame(upd)}
+new MutationObserver(function(ms){if(ms.some(function(m){var t=m.target;return !(m.type=='attributes'&&(t===su||t===pl||t===en))||m.oldValue===null||/\bon\b/.test(t.className)!=/\bon\b/.test(m.oldValue)}))kick()})
+ .observe(g6,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-v'],attributeOldValue:true});
+window.addEventListener('resize',kick);
+}catch(e){console.error('v191',e)}})();
+</script>
 <!-- ===== Ende Block 42 ===== -->
 <!-- ===== Platz fuer Block 43 (v192): nur hier dran arbeiten ===== -->
 <style id="v192"></style>
