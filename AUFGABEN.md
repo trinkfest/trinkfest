@@ -70,11 +70,11 @@ Hinweis: 8 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls i
 *Grenzen:* nur `#gm15` Menü/Wetten + neues `DLRUN`-Spiel. Andere Minispiele macht Block 47. Auslosung (v189) nicht anfassen.
 
 ## Block 47 – Duelle: Minispiele (5 Punkte)
-- [ ] Air Hockey: Puck bewegt sich geschmeidiger (flüssig, ohne Ruckeln/Springen, auch am iPhone mit 60/120 Hz)
-- [ ] Münze ziehen: erzielte Punkte überschneiden sich nicht mit der Tippen-Kachel, auch bei zweistelligen Punkten (Spiel per `npm run -s find -- Münze` suchen)
-- [ ] Linie nachfahren: in der Erklärung die kleine Schrift zur längeren Zeit bei schweren Formen weg (die längere Zeit selbst bleibt)
-- [ ] Tic Tac Toe: Dreh-Knopf genau zentriert
-- [ ] Hauptstädte raten: viel häufiger europäische Länder (z. B. ca. 70 % Europa), sonst zu schwer
+- [x] Air Hockey: Puck bewegt sich geschmeidiger (flüssig, ohne Ruckeln/Springen, auch am iPhone mit 60/120 Hz)
+- [x] Münze ziehen: erzielte Punkte überschneiden sich nicht mit der Tippen-Kachel, auch bei zweistelligen Punkten (Spiel per `npm run -s find -- Münze` suchen)
+- [x] Linie nachfahren: in der Erklärung die kleine Schrift zur längeren Zeit bei schweren Formen weg (die längere Zeit selbst bleibt)
+- [x] Tic Tac Toe: Dreh-Knopf genau zentriert
+- [x] Hauptstädte raten: viel häufiger europäische Länder (z. B. ca. 70 % Europa), sonst zu schwer
 
 *Grenzen:* nur die genannten `DLRUN`-Minispiele. Testen mit `npm run -s test-duel`.
 

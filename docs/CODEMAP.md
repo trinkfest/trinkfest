@@ -29,7 +29,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm11` | Einstellungen |  | 2071 | `view11` 2642 · `hapToggle` 5317 · `sndToggle` 5422 · `pfSave` 3858 |
 | `#gm12` | Anmelden | au…, auth… | 2111 | `authEmail` 2670 · `authOAuth` 2666 · `auMode` 2664 |
 
-**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4155 · `tug` 4193 · `hockey` 4211, 7298 · `trace` 4324, 7423 · `simon` 4354 · `bomb` 4413, 6293 · `stop` 4432, 6306, 7461 · `circle` 4457, 6291 · `four` 4474, 6373, 7036, 7473 · `ttt` 4496, 9238 · `flag` 4679, 7541 · `cap` 4680, 7542, 9243 · `rps` 4688, 7431, 9227 · `arm` 4689, 6392, 7464 · `exen` 4693, 6434 · `where` 4783 · `blink` 9516
+**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4155 · `tug` 4193 · `hockey` 4211, 7298, 9569 · `trace` 4324, 7423 · `simon` 4354 · `bomb` 4413, 6293 · `stop` 4432, 6306, 7461 · `circle` 4457, 6291 · `four` 4474, 6373, 7036, 7473 · `ttt` 4496, 9238 · `flag` 4679, 7541 · `cap` 4680, 7542, 9243 · `rps` 4688, 7431, 9227 · `arm` 4689, 6392, 7464 · `exen` 4693, 6434 · `where` 4783 · `blink` 9516
 
 ## Globale Bausteine
 - **Startseite / Navigation:** `hub` 2322, 8541 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3078, 5503, 9435 · `openG` 3502 · `closeG` 3503, 8891 · `hSet` 2327 · `showHelp` 3384, 8895, 9458
@@ -209,12 +209,12 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v194js` | 9471 | v194js (Block 45): Old Nick – nach „Weiterspielen“ wird nach jeder richtigen Karte wieder gefragt |
 | `v195` | 9483 | v195 (Block 46): Duelle – Blinzel-Verbot, „Setzt auf den Sieger“ direkt unter der VS-Kachel, weiches Leuchten unter „Tipps stehen“ |
 | `v195js` | 9498 | v195js (Block 46): Duell-Minispiel „Blinzel-Verbot“ (in echt), Verlierer trinkt 3 Schlücke |
-| `v196` | 9554 | – |
-| `v196js` | 9555 | – |
-| `v197` | 9558 | – |
-| `v197js` | 9559 | – |
-| `v198` | 9562 | – |
-| `v198js` | 9563 | – |
+| `v196` | 9554 | Block 47 (v196): Duell-Minispiele |
+| `v196js` | 9565 | v196js (Block 47): Duell-Minispiele |
+| `v197` | 9692 | – |
+| `v197js` | 9693 | – |
+| `v198` | 9696 | – |
+| `v198js` | 9697 | – |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)
