@@ -88,9 +88,9 @@ Hinweis: 8 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls i
 *Grenzen:* eigenes Panel `#gm18`. Die Duell-Auslosung (v189) bleibt unberührt.
 
 ## Block 49 – Neues Spiel „Pass the Phone“ (1 große Sache, Inhalte + Cover)
-- [ ] Aufbau wie „Wer würde eher“, aber nur Fragen in der Form „Gib das Handy an die Person, die …“. Die Person trinkt einen Schluck, tippt „Getrunken“ (wie in den anderen Spielen), dann kommt die nächste Frage
-- [ ] Kategorien **Spicy, Lustig, Peinlich** (Auswahl wie bei Wer würde eher), Mitspieler wie in den anderen Spielen, je Kategorie mind. 60 Fragen, DE und EN
-- [ ] Cooles Cover im Stil der anderen Cover + Kachel auf der Startseite, ?-Erklärung
+- [x] Aufbau wie „Wer würde eher“, aber nur Fragen in der Form „Gib das Handy an die Person, die …“. Die Person trinkt einen Schluck, tippt „Getrunken“ (wie in den anderen Spielen), dann kommt die nächste Frage
+- [x] Kategorien **Spicy, Lustig, Peinlich** (Auswahl wie bei Wer würde eher), Mitspieler wie in den anderen Spielen, je Kategorie mind. 60 Fragen, DE und EN
+- [x] Cooles Cover im Stil der anderen Cover + Kachel auf der Startseite, ?-Erklärung
 
 *Grenzen:* eigenes Panel `#gm19`. „Wer würde eher“ (`#gm9`) nicht ändern, nur als Vorlage nutzen.
 
