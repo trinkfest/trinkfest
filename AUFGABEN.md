@@ -52,8 +52,8 @@ Hinweis: 8 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls i
 *Grenzen:* nur `#gm13` (`sq…`/`h…`) und `#gm14` (`bp…`). Online-Raum/Supabase nicht ändern; die Sperre ist nur am Knopf.
 
 ## Block 44 – Circle: dichterer Kreis, Ende beim Bruch (2 Punkte, Spiellogik)
-- [ ] Kreis geht nicht an so vielen Stellen auf: weniger Lücken, Karten insgesamt näher beieinander, damit die Runden tendenziell länger dauern
-- [ ] Ist der Kreis gebrochen, hört das Spiel auf (Ende-Bildschirm, wer den Kreis gebrochen hat, Kings Cup trinken), statt weiterzugehen
+- [x] Kreis geht nicht an so vielen Stellen auf: weniger Lücken, Karten insgesamt näher beieinander, damit die Runden tendenziell länger dauern
+- [x] Ist der Kreis gebrochen, hört das Spiel auf (Ende-Bildschirm, wer den Kreis gebrochen hat, Kings Cup trinken), statt weiterzugehen
 
 *Grenzen:* nur `#gm` (Circle). Kartenregeln (`R`) nicht ändern. „Kreis auf“ = eine Lücke, sodass er nicht mehr geschlossen ist (siehe „Geklärt“).
 

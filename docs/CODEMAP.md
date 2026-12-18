@@ -32,7 +32,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 **Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4155 · `tug` 4193 · `hockey` 4211, 7298 · `trace` 4324, 7423 · `simon` 4354 · `bomb` 4413, 6293 · `stop` 4432, 6306, 7461 · `circle` 4457, 6291 · `four` 4474, 6373, 7036, 7473 · `ttt` 4496, 9238 · `flag` 4679, 7541 · `cap` 4680, 7542, 9243 · `rps` 4688, 7431, 9227 · `arm` 4689, 6392, 7464 · `exen` 4693, 6434 · `where` 4783
 
 ## Globale Bausteine
-- **Startseite / Navigation:** `hub` 2322, 8541 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3078, 5503 · `openG` 3502 · `closeG` 3503, 8891 · `hSet` 2327 · `showHelp` 3384, 8895
+- **Startseite / Navigation:** `hub` 2322, 8541 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3078, 5503, 9435 · `openG` 3502 · `closeG` 3503, 8891 · `hSet` 2327 · `showHelp` 3384, 8895, 9458
 - **Modus Party/Normal:** `setMode` 2186 · `tfSw` 5434 · `modeBanks` 3814 · `refreshText` 3844
 - **Sprache DE/EN:** `I18N` 3593 · `dlT` 4067
 - **Spieler (global):** `PLY` 4830 · `plBtn` 4838 · `plxH` 5222 · `plxOpen` 5235 · `plxBuild` 5225, 5722 · `plxClose` 5243
@@ -203,18 +203,18 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v191js` | 9322 | v191 (Block 42): Zurück-Abfrage nur während einer laufenden Runde (Sekunden schätzen, Pferderennen); Emoji-Raten ohne Scrollen |
 | `v192` | 9355 | v192 (Block 43): Schätzfragen auf einem Handy (Spieler + Kategorien auf einer Seite, Anzahl blau), Busfahren 5-s-Sperre |
 | `v192js` | 9363 | v192js (Block 43) - Schätzfragen „Auf einem Handy spielen“: ohne eigene Spielerseite (q-lc) direkt in die Lobby; oben der Spieler-Knopf - Busfahren: nach |
-| `v193` | 9402 | – |
-| `v193js` | 9403 | – |
-| `v194` | 9406 | – |
-| `v194js` | 9407 | – |
-| `v195` | 9410 | – |
-| `v195js` | 9411 | – |
-| `v196` | 9414 | – |
-| `v196js` | 9415 | – |
-| `v197` | 9418 | – |
-| `v197js` | 9419 | – |
-| `v198` | 9422 | – |
-| `v198js` | 9423 | – |
+| `v193` | 9402 | v193 (Block 44, 18.12.): Circle – dichterer Kreis (weniger Stellen, an denen er aufgeht), Kreis gebrochen = Spielende |
+| `v193js` | 9407 | v193js (Block 44): Circle – Karten quer und enger um den Becher (Radius 68 statt 85), dadurch berührt jede Karte mehrere Nachbarn und keine einzelne Karte öf |
+| `v194` | 9463 | – |
+| `v194js` | 9464 | – |
+| `v195` | 9467 | – |
+| `v195js` | 9468 | – |
+| `v196` | 9471 | – |
+| `v196js` | 9472 | – |
+| `v197` | 9475 | – |
+| `v197js` | 9476 | – |
+| `v198` | 9479 | – |
+| `v198js` | 9480 | – |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)
