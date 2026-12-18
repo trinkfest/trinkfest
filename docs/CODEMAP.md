@@ -32,7 +32,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 **Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4155 · `tug` 4193 · `hockey` 4211, 7298 · `trace` 4324, 7423 · `simon` 4354 · `bomb` 4413, 6293 · `stop` 4432, 6306, 7461 · `circle` 4457, 6291 · `four` 4474, 6373, 7036, 7473 · `ttt` 4496, 9238 · `flag` 4679, 7541 · `cap` 4680, 7542, 9243 · `rps` 4688, 7431, 9227 · `arm` 4689, 6392, 7464 · `exen` 4693, 6434 · `where` 4783
 
 ## Globale Bausteine
-- **Startseite / Navigation:** `hub` 2322, 8541 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3078, 5503 · `openG` 3502 · `closeG` 3503, 8891 · `hSet` 2327 · `showHelp` 3384, 8895
+- **Startseite / Navigation:** `hub` 2322, 8541 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3078, 5503, 9322 · `openG` 3502 · `closeG` 3503, 8891 · `hSet` 2327 · `showHelp` 3384, 8895, 9345
 - **Modus Party/Normal:** `setMode` 2186 · `tfSw` 5434 · `modeBanks` 3814 · `refreshText` 3844
 - **Sprache DE/EN:** `I18N` 3593 · `dlT` 4067
 - **Spieler (global):** `PLY` 4830 · `plBtn` 4838 · `plxH` 5222 · `plxOpen` 5235 · `plxBuild` 5225, 5722 · `plxClose` 5243
@@ -203,18 +203,17 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v191js` | 9282 | – |
 | `v192` | 9285 | – |
 | `v192js` | 9286 | – |
-| `v193` | 9289 | – |
-| `v193js` | 9290 | – |
-| `v194` | 9293 | – |
-| `v194js` | 9294 | – |
-| `v195` | 9297 | – |
-| `v195js` | 9298 | – |
-| `v196` | 9301 | – |
-| `v196js` | 9302 | – |
-| `v197` | 9305 | – |
-| `v197js` | 9306 | – |
-| `v198` | 9309 | – |
-| `v198js` | 9310 | – |
+| `v193` | 9289 | v193 (Block 44, 18.12.): Circle – dichterer Kreis (weniger Stellen, an denen er aufgeht), Kreis gebrochen = Spielende |
+| `v193js` | 9294 | v193js (Block 44): Circle – Karten quer und enger um den Becher (Radius 68 statt 85), dadurch berührt jede Karte mehrere Nachbarn und keine einzelne Karte öf |
+| `v194` | 9350 | – |
+| `v194js` | 9351 | – |
+| `v195` | 9354 | – |
+| `v195js` | 9355 | – |
+| `v196` | 9358 | – |
+| `v196js` | 9359 | – |
+| `v197` | 9362 | – |
+| `v197js` | 9363 | – |
+| `v198` | 9366 | – |
+| `v198js` | 9367 | – |
 
-## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)
+_(Code-Karte fehlt – `graphify update analyse`)_

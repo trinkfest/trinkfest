@@ -9286,8 +9286,65 @@ if(gs)new MutationObserver(function(){gn=0;if(!gr)gr=requestAnimationFrame(gf)})
 <script id="v192js"></script>
 <!-- ===== Ende Block 43 ===== -->
 <!-- ===== Platz fuer Block 44 (v193): nur hier dran arbeiten ===== -->
-<style id="v193"></style>
-<script id="v193js"></script>
+<style id="v193">
+/* v193 (Block 44, 18.12.): Circle – dichterer Kreis (weniger Stellen, an denen er aufgeht), Kreis gebrochen = Spielende */
+/* Schriftzug „Kingscup“ in den Becher; er ist so breit wie der Kreis und darf das Antippen der Karten nicht blockieren */
+#gm .ct{margin-top:14px;pointer-events:none}
+</style>
+<script id="v193js">
+/* v193js (Block 44): Circle – Karten quer und enger um den Becher (Radius 68 statt 85), dadurch berührt jede Karte
+   mehrere Nachbarn und keine einzelne Karte öffnet den Kreis. Karten liegen reihum übereinander (wie aufgefächert),
+   jede bleibt zu mind. 20 % sichtbar. Bricht der Kreis doch, ist das Spiel vorbei (Ende-Bildschirm). */
+(function(){try{
+var $=function(i){return document.getElementById(i)},LG=function(d,e){return LANG=='en'?e:d},NRM=function(){return typeof MODE!='undefined'&&MODE=='cards'};
+var RM=function(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+var CW=26,CH=39,NC=32,PI=Math.PI,RAD=68,H0=null;
+function rnd(a,b){return a+Math.random()*(b-a)}
+/* wie hingeworfen, aber eher quer zum Kreis (90° ± 50°) und dicht beieinander */
+function lay(){var c=[];for(var i=0;i<NC;i++){var a=(i+rnd(-.3,.3))*2*PI/NC,r=RAD+rnd(-4,4),t=a+(90+rnd(-50,50))*PI/180;t=((t+PI)%(2*PI)+2*PI)%(2*PI)-PI;c.push({a:a,x:r*Math.sin(a),y:-r*Math.cos(a),rot:t})}return c}
+function cor(c){var hw=CW/2-.5,hh=CH/2-.5,co=Math.cos(c.rot),si=Math.sin(c.rot);return [[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(function(p){return [c.x+p[0]*co-p[1]*si,c.y+p[0]*si+p[1]*co]})}
+function hit(pa,pb){for(var s=0;s<2;s++){var P=s?pb:pa;for(var i=0;i<4;i++){var p=P[i],q=P[(i+1)%4],nx=q[1]-p[1],ny=p[0]-q[0],a1=1e9,a2=-1e9,b1=1e9,b2=-1e9,k,d;
+ for(k=0;k<4;k++){d=pa[k][0]*nx+pa[k][1]*ny;a1=Math.min(a1,d);a2=Math.max(a2,d);d=pb[k][0]*nx+pb[k][1]*ny;b1=Math.min(b1,d);b2=Math.max(b2,d)}if(a2<b1||b2<a1)return false}}return true}
+function adj(c){var k=c.map(cor),A=c.map(function(){return []});for(var i=0;i<NC;i++)for(var j=i+1;j<NC;j++)if(hit(k[i],k[j])){A[i].push(j);A[j].push(i)}return A}
+function ring(c,A,al){var L=[];for(var st=0;st<NC;st++){if(!al[st]||L[st]!=null)continue;L[st]=c[st].a;var q=[st];while(q.length){var u=q.shift();for(var m=0;m<A[u].length;m++){var v=A[u][m];if(!al[v])continue;var d=c[v].a-c[u].a;d=((d+PI)%(2*PI)+2*PI)%(2*PI)-PI;var lv=L[u]+d;if(L[v]==null){L[v]=lv;q.push(v)}else if(Math.abs(L[v]-lv)>PI)return true}}}return false}
+/* Stellen, an denen der Kreis aufgeht (Karten, deren Ziehen allein ihn öffnet); -1 = gar nicht geschlossen */
+function crit(c,A){var al=[],i,n=0;for(i=0;i<NC;i++)al.push(1);if(!ring(c,A,al))return -1;for(i=0;i<NC;i++){al[i]=0;if(!ring(c,A,al))n++;al[i]=1}return n}
+/* sichtbarer Anteil jeder Karte (Punkte auf der Karte, nicht unter höherer Karte oder dem Becher) */
+function inC(c,x,y){var dx=x-c.x,dy=y-c.y,co=Math.cos(c.rot),si=Math.sin(c.rot);return Math.abs(dx*co+dy*si)<CW/2&&Math.abs(-dx*si+dy*co)<CH/2}
+function vis(c,z){var v=[],i,j,u,w;for(i=0;i<NC;i++){var s=0,co=Math.cos(c[i].rot),si=Math.sin(c[i].rot);
+ for(u=-4;u<=4;u++)for(w=-4;w<=4;w++){var lx=u*2.8,ly=w*4.2,x=c[i].x+lx*co-ly*si,y=c[i].y+lx*si+ly*co,cov=Math.abs(x)<30&&Math.abs(y)<37;
+  for(j=0;j<NC&&!cov;j++)if(z[j]>z[i]&&inC(c[j],x,y))cov=true;if(!cov)s++}v.push(s/81)}return v}
+/* reihum übereinander, von zufälliger Karte aus; die am stärksten verdeckte Karte nach oben, bis jede genug zeigt */
+function zord(c){var z=[],s=Math.floor(Math.random()*NC),i,it,v,w;for(i=0;i<NC;i++)z[(s+i)%NC]=i;
+ for(it=0;it<12;it++){v=vis(c,z);w=0;for(i=1;i<NC;i++)if(v[i]<v[w])w=i;if(v[w]>=.2)break;z[w]=Math.max.apply(null,z)+1}
+ v=vis(c,z);var o=z.map(function(x,k){return [x,k]}).sort(function(a,b){return a[0]-b[0]});o.forEach(function(p,r){z[p[1]]=r+1});
+ return {z:z,min:Math.min.apply(null,v)}}
+function pick(){var best=null,n,c,A,k,o,sc;for(n=0;n<20;n++){c=lay();A=adj(c);k=crit(c,A);if(k<0)continue;o=zord(c);
+  sc=(o.min>=.2?0:1000)+k*10-o.min;if(!best||sc<best.sc)best={c:c,A:A,z:o.z,sc:sc,k:k,min:o.min};if(k==0&&o.min>=.2)break}return best}
+function T(c){return 'translate('+c.x.toFixed(1)+'px,'+c.y.toFixed(1)+'px) rotate('+c.rot.toFixed(3)+'rad)'}
+function relay(){var S=window.v183S&&v183S();if(!S||!S.c)return;var b=pick(),i;if(!b)return;var c=b.c;
+ S.c=c;S.A=b.A;S.v193={krit:b.k,sichtbar:+b.min.toFixed(2)};var rm=RM();
+ for(i=0;i<NC;i++){var el=$('c'+i);if(!el)continue;if(el.getAnimations)el.getAnimations().forEach(function(a){try{a.cancel()}catch(e){}});
+  el.style.transform=T(c[i]);el.style.zIndex=b.z[i];var sp=el.querySelector('.ff span');if(sp)sp.style.transform='rotate('+(-c[i].rot).toFixed(3)+'rad)';
+  if(!rm&&el.animate)el.animate([{transform:'translate(0px,0px) rotate('+(c[i].rot+rnd(-2,2)).toFixed(2)+'rad) scale(.5)',opacity:0},{transform:T(c[i]),opacity:1}],{duration:460,delay:Math.round(rnd(0,380)),easing:'cubic-bezier(.2,.8,.25,1)',fill:'backwards'})}}
+var _st=window.start;
+window.start=function(){try{var h=document.querySelector('#v-en h3');if(h&&H0!=null)h.textContent=H0;H0=null}catch(e){}var r=_st.apply(this,arguments);try{relay()}catch(e){console.warn('v193',e)}return r};
+/* Kreis gebrochen: Anzeige bleibt, der Knopf führt aber zum Ende-Bildschirm statt zur Karten-Regel */
+function endBr(b,k){var nm=String(b.who||''),t;
+ if(NRM())t=k?(k==1?LG('Du hast den Kreis gebrochen: 1 Strafpunkt aus dem Königstopf. Das Spiel ist vorbei.','You broke the circle: 1 penalty point from the king pot. The game is over.'):LG('Du hast den Kreis gebrochen: alle '+k+' Strafpunkte aus dem Königstopf. Das Spiel ist vorbei.','You broke the circle: all '+k+' penalty points from the king pot. The game is over.')):LG('Du hast den Kreis gebrochen. Der Königstopf war noch leer: 3 Strafpunkte. Das Spiel ist vorbei.','You broke the circle. The king pot was still empty: 3 penalty points. The game is over.');
+ else t=k?LG('Du hast den Kreis gebrochen. Trink den Kingscup aus – das Spiel ist vorbei!','You broke the circle. Drink the Kingscup – the game is over!'):LG('Du hast den Kreis gebrochen. Der Kingscup war noch leer: 3 Schlücke – das Spiel ist vorbei!','You broke the circle. The Kingscup was still empty: 3 sips – the game is over!');
+ try{endF=true;lo.textContent=nm;why.textContent=t;var h=document.querySelector('#v-en h3');if(h){if(H0==null)H0=h.textContent;h.textContent=LG('Kreis gebrochen!','Circle broken!')}}catch(e){}
+ try{tfRound(1)}catch(e){}view('en')}
+/* langer Name: erst bis 14px verkleinern, dann umbrechen statt abschneiden */
+function nmFit(e){var f=20;e.style.whiteSpace='nowrap';e.style.fontSize='';while(e.scrollWidth>e.clientWidth+1&&f>14){f--;e.style.fontSize=f+'px'}if(e.scrollWidth>e.clientWidth+1){e.style.whiteSpace='normal';e.style.overflowWrap='anywhere'}}
+var _md=window.modal;
+window.modal=function(c){var S=window.v183S&&v183S(),b=S&&S.brk,k=typeof kings=='number'?kings:0,r=_md.apply(this,arguments);
+ try{if(b){var o=$('v183br'),bt=o&&o.querySelector('.bt');if(bt){bt.textContent=LG('Zum Ergebnis','See result');bt.onclick=function(){o.classList.remove('on');endBr(b,k)}};var ne=o&&o.querySelector('.v183nm');if(ne)nmFit(ne)}}catch(e){console.warn('v193',e)}return r};
+/* Spielregeln (?): Hinweis, dass das Spiel dann vorbei ist */
+var _sh=window.showHelp;
+window.showHelp=function(k){var r=_sh.apply(this,arguments);try{if(k=='circle')[].forEach.call(document.querySelectorAll('#hlx ol li'),function(li){if(/Lücke|gap/.test(li.textContent)&&!/vorbei|over/.test(li.textContent))li.textContent+=LG(' Dann ist das Spiel vorbei.',' Then the game is over.')})}catch(e){}return r};
+}catch(e){console.warn('v193',e)}})();
+</script>
 <!-- ===== Ende Block 44 ===== -->
 <!-- ===== Platz fuer Block 45 (v194): nur hier dran arbeiten ===== -->
 <style id="v194"></style>
