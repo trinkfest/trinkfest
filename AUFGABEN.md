@@ -95,13 +95,13 @@ Hinweis: 8 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls i
 *Grenzen:* eigenes Panel `#gm19`. „Wer würde eher“ (`#gm9`) nicht ändern, nur als Vorlage nutzen.
 
 ## Block 50 – Zusammenführen (erst wenn 42–49 fertig sind, Sonnet)
-- [ ] Branches der Blöcke 42–49 nacheinander in `main` mergen (Reihenfolge egal)
-- [ ] Konflikte in `docs/CODEMAP.md` nicht von Hand lösen: `node scripts/graphify-prep.js && node scripts/codemap.js` und die neu erzeugte Datei nehmen; in `AUFGABEN.md` alle Häkchen übernehmen
-- [ ] Prüfen, ob sich Blöcke stören: Startseite (neue Kacheln 48 + 49 gleichzeitig), Duell 46/47
-- [ ] `npm run -s textrand` und `npm run -s overflow`, Fundstellen in v199 beheben
-- [ ] Notizen aus `docs/block-notizen/` als Einträge in `docs/STAND.md` und `README.md` übernehmen, Ordner danach löschen
-- [ ] Gesamttest: jedes geänderte Spiel einmal starten, die zwei neuen Spiele durchspielen, Konsole fehlerfrei (DE/EN)
-- [ ] Committen, pushen, Worktrees aufräumen; Timon sagen: `npm run ios`
+- [x] Branches der Blöcke 42–49 nacheinander in `main` mergen (Reihenfolge egal)
+- [x] Konflikte in `docs/CODEMAP.md` nicht von Hand lösen: `node scripts/graphify-prep.js && node scripts/codemap.js` und die neu erzeugte Datei nehmen; in `AUFGABEN.md` alle Häkchen übernehmen
+- [x] Prüfen, ob sich Blöcke stören: Startseite (neue Kacheln 48 + 49 gleichzeitig), Duell 46/47
+- [x] `npm run -s textrand` und `npm run -s overflow`, Fundstellen in v199 beheben
+- [x] Notizen aus `docs/block-notizen/` als Einträge in `docs/STAND.md` und `README.md` übernehmen, Ordner danach löschen
+- [x] Gesamttest: jedes geänderte Spiel einmal starten, die zwei neuen Spiele durchspielen, Konsole fehlerfrei (DE/EN)
+- [x] Committen, pushen, Worktrees aufräumen; Timon sagen: `npm run ios`
 
 ---
 

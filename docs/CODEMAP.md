@@ -23,9 +23,11 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm10` | Kartensaufen | ks… | 2066 | `ksstart` 2630 · `ksnext` 2631 |
 | `#gm13` | Schätzfragen (online/1 Handy) | sq…, h… | 2126 | `sqHostGo` 3029 · `sqJoinGo` 3032 · `sqLcGo` 3003 · `hStart` 3075, 8806 · `hNext` 3088 |
 | `#gm14` | Busfahren (online) | bp… | 2138 | `bpHostGo` 3164 · `bpJoinGo` 3167 · `bpStartO` 3213 · `bpBusDraw` 3351, 6575, 7715 |
-| `#gm15` | Duell (16 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4034, 6290 · `dlEnd` 4042 · `dlAfterGame` 4122 · `dlFsCount` 4050, 7460 · `dlResV` 1871, 6456, 9530 · `dlT` 4067 |
+| `#gm15` | Duell (17 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4034, 6290 · `dlEnd` 4042 · `dlAfterGame` 4122 · `dlFsCount` 4050, 7460 · `dlResV` 1871, 6456, 9530 · `dlT` 4067 |
 | `#gm16` | Würfelfieber | wf… | 2017 | `wfStart` 4881 · `wfRoll` 4906 |
 | `#gm17` | Kartenchaos (online) | kc… | 2025 | `kcHostGo` 4949 · `kcJoinGo` 4951 · `kcStartO` 4990 · `kcNext` 4988 · `kcTake` 4986 |
+| `#gm18` | Zufall (Glücksrad, Slot, Pickr) | zf…, pk… | – | `openZF` 9895 · `spin` 9944 · `pull` 8864, 10003 · `pkPick` 10044 |
+| `#gm19` | Pass the Phone | pp… | – | `openPP` 10178 · `ppStart` 10162 · `ppDrank` 10165 · `ppBack` 10171 |
 | `#gm11` | Einstellungen |  | 2071 | `view11` 2642 · `hapToggle` 5317 · `sndToggle` 5422 · `pfSave` 3858 |
 | `#gm12` | Anmelden | au…, auth… | 2111 | `authEmail` 2670 · `authOAuth` 2666 · `auMode` 2664 |
 

@@ -31,7 +31,7 @@ async function open(o = {}) {
   if (o.clock) await page.clock.runFor(5000); else await page.waitForTimeout(4500);
   await page.evaluate(([lang, mode]) => {
     document.querySelectorAll('.tfov,.md.on').forEach(x => x.remove());
-    if (lang) LANG = lang; if (mode) MODE = mode == 'normal' ? 'cards' : 'party';
+    if (lang) LANG = lang; if (mode) MODE = mode == 'normal' ? 'cards' : 'beer';
   }, [o.lang, o.mode]);
   const run = ms => o.clock ? page.clock.runFor(ms) : page.waitForTimeout(ms);
   const close = async () => { await browser.close(); srv.close() };

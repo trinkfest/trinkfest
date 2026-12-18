@@ -449,3 +449,10 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Circle: chaotischer Kreis, Stapel, Kreis aufbrechen = Kingscup. Old Nick: Abgeben/Weiterspielen; Ass ziehen mit großen Karten. Busfahren auf einer Seite mit „Getrunken“-Bestätigung.
 - Duelle: Wett-Bildschirm neu, Trink-Duell seltener, Minispiele verbessert; Auslosungs-Entwürfe in `docs/auslosung-entwuerfe/` (Slot-Maschine gewählt).
 - v190: Prüfung „Schrift über Kachelrand“ (`npm run -s textrand`); lange Namen werden umgebrochen oder verkleinert statt mit „…“ abgeschnitten.
+
+### v191–v198 – Blöcke 42–50 (zusammengeführt am 18.12.2026)
+- Zurück fragt bei Sekunden schätzen und Pferderennen nur noch in laufender Runde; Pferderennen-Menü mit ?; Emoji raten an einem Handy ohne Scrollen.
+- Schätzfragen an einem Handy direkt in Spieler + Kategorien, Anzahl leuchtet blau; Busfahren online: Aufdecken-Knopf 5 s gesperrt mit 5→1.
+- Circle: dichterer Kreis (Züge bis Bruch ca. 2 → 7,5), gebrochener Kreis beendet das Spiel. Old Nick fragt nach jeder richtigen Karte neu; Ass ziehen mit kleinerem Stapel.
+- Duelle: neues Minispiel „Blinzel-Verbot“, „Setzt auf den Sieger“ unter der VS-Kachel, flüssigeres Air Hockey, Münzen-Punkte ohne Überlappung, Hauptstädte ca. 70 % Europa.
+- Neue Spiele: „Zufall“ (Glücksrad, Slot-Maschine, Pickr, `#gm18`) und „Pass the Phone“ (Spicy/Lustig/Peinlich, 193 Fragen, `#gm19`).
