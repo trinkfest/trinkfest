@@ -1,0 +1,2 @@
+# Block 48 – Zufall (v197, 18.12.2026)
+Neues Spiel „Zufall“ (EN „Random“), Panel `#gm18`, alles in `v197`/`v197js`. Modi oben umschaltbar: Glücksrad (Spieler oder eigene Felder, ✎), Slot-Maschine (Wer/Was/Wie viele), Pickr (Mehrfach-Touch, `TFH` beim Auswählen). Kachel vor „Wer würde eher?“, Index = `G.length` zur Laufzeit (`ZF_I`). Cover DE/EN: `scripts/zufall-cover.js`, Entwürfe in `docs/cover-entwuerfe/`. Test: `node scripts/tf-zufall.js`. Offen: `tf-pw.js` setzt Party als `MODE='party'` statt `'beer'`.

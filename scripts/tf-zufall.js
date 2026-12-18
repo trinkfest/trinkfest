@@ -1,0 +1,111 @@
+/* Test für das Spiel „Zufall“ (#gm18, Block 48 / v197).
+   Öffnet die Kachel auf der Startseite, spielt Glücksrad (Spieler + eigene Felder), Slot-Maschine und Pickr
+   (Pickr mit simulierten Mehrfach-Touches über CDP) und misst „Schrift über Kachelrand“ wie tf-textrand.js.
+   npm run -s test-zufall [-- --only 390 --lang de --mode normal --shot pfad.png] */
+const { open, args } = require('./tf-pw');
+const fs = require('fs'), path = require('path');
+const a = args();
+const SIZES = [[390, 844], [375, 667]].filter(s => !a.only || s[0] == +a.only);
+const LANGS = a.lang ? [a.lang] : ['de', 'en'], MODES = a.mode ? [a.mode] : ['party'];
+const NAMES = ['Maximilian-Alexander', 'Anna', 'Christopher-Sebastian', 'Bo', 'Franziska-Johanna', 'Cem'];
+/* Messfunktion aus tf-textrand.js übernehmen (eine Quelle) */
+const src = fs.readFileSync(path.join(__dirname, 'tf-textrand.js'), 'utf8');
+const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\nconst GAMES'));
+
+(async () => {
+  const fails = [], finds = [], errsAll = [];
+  const ok = (c, m) => { if (!c) fails.push(m) };
+  for (const [W, H] of SIZES) for (const lang of LANGS) for (const mode of MODES) {
+    const t = await open({ lang, mode }), p = t.page, tag = `${W} ${lang} ${mode}`;
+    await p.setViewportSize({ width: W, height: H });
+    await p.evaluate(([nm, ms]) => { window.__ms = new Function('return ' + ms)(); if (MODE == 'party') MODE = 'beer'; PLY.length = 0; PLY.push(...nm); hmList(); tp0.innerHTML = hSp() }, [NAMES, MEASURE]);
+    await t.run(400);
+    const meas = async v => { const r = await p.evaluate(v => __ms(v), v); r.forEach(x => finds.push(tag + ' | ' + x.view + ' | ' + x.box + ' | ' + x.txt + ' | ' + x.d)) };
+    /* Startseite: Kachel da? */
+    const tile = await p.evaluate(() => { const e = document.querySelector('#tp0 .ht[onclick="hsGo(' + ZF_I + ')"]'); return e ? { l: e.getAttribute('aria-label'), img: !!e.querySelector('img') } : null });
+    ok(tile && tile.img && tile.l == (lang == 'en' ? 'Random' : 'Zufall'), tag + ': Kachel fehlt/ohne Cover ' + JSON.stringify(tile));
+    await p.evaluate(() => document.querySelector('#tp0 .ht[onclick="hsGo(' + ZF_I + ')"]').click());
+    await t.run(700);
+    ok(await p.evaluate(() => gm18.classList.contains('on') && gm18.dataset.v == 'su'), tag + ': Panel nicht offen');
+    await meas('Zufall Menü');
+    /* Hilfe */
+    await p.evaluate(() => showHelp('zf')); await t.run(400);
+    ok(await p.evaluate(() => { const h = document.getElementById('hlx'); return !!h && /Pickr/.test(h.textContent) }), tag + ': Hilfe fehlt');
+    await meas('Zufall Hilfe');
+    await p.evaluate(() => hlp.classList.remove('on'));
+    /* Glücksrad mit Spielern */
+    await p.evaluate(() => { document.querySelector('#zfMg [data-m=w]').click(); zfStart() }); await t.run(500);
+    await meas('Glücksrad');
+    const geo = await p.evaluate(() => { const r = e => e.getBoundingClientRect(), g = r(gm18), go = r(zfGo), wh = r(zfWh), sg = r(zfSeg); return { gb: g.bottom, go: go.bottom, wt: wh.top, sb: sg.bottom, S: wh.width } });
+    ok(geo.go <= geo.gb + 1 && geo.wt > geo.sb, tag + ': Glücksrad passt nicht ' + JSON.stringify(geo));
+    await p.evaluate(() => zfGo.click()); await t.run(5800);
+    const r1 = await p.evaluate(() => { const e = document.querySelector('#zfRes .zfpill [data-t]'); return e && e.dataset.t });
+    ok(r1 && NAMES.some(n => r1.includes(n)), tag + ': Glücksrad ohne Ergebnis ' + r1);
+    await meas('Glücksrad Ergebnis');
+    /* eigene Felder */
+    await p.evaluate(() => document.querySelector('.zfsg [data-s=c]').click()); await t.run(300);
+    await p.evaluate(() => document.querySelector('.zfsg [data-s=c]').click()); await t.run(300); // zweites Tippen öffnet Editor
+    ok(await p.evaluate(() => zfMd.classList.contains('on')), tag + ': Felder-Editor geht nicht auf');
+    await meas('Felder-Editor');
+    await p.evaluate(() => { zfAdd.click(); const l = zfFl.querySelectorAll('input'), i = l[l.length - 1]; i.value = 'Exen mit Partner'; i.dispatchEvent(new Event('input', { bubbles: true })); zfOk.click() }); await t.run(300);
+    await p.evaluate(() => zfGo.click()); await t.run(5800);
+    const r2 = await p.evaluate(() => ({ t: (document.querySelector('#zfRes .zfpill [data-t]') || { dataset: {} }).dataset.t, n: zfRot.querySelectorAll('.zfseg2').length }));
+    ok(r2.t && r2.n == 9, tag + ': Eigene Felder ' + JSON.stringify(r2));
+    await meas('Glücksrad Felder');
+    /* Dreh-Knopf */
+    await p.evaluate(() => zfRt.click()); await t.run(700);
+    ok(await p.evaluate(() => /matrix\(-1/.test(getComputedStyle(document.querySelector('#zfSt .zfin')).transform)), tag + ': Dreh-Knopf dreht nicht');
+    const rtPos = await p.evaluate(() => { const q = document.querySelector('#gm18 .foam .qm').getBoundingClientRect(), b = zfRt.getBoundingClientRect(); return Math.abs(q.top - b.top) < 1.5 && b.right < q.left && b.width > 10 });
+    ok(rtPos, tag + ': Dreh-Knopf nicht neben dem ?');
+    await p.evaluate(() => zfRt.click()); await t.run(600);
+    /* Slot-Maschine */
+    await p.evaluate(() => document.querySelector('#zfSeg [data-m=s]').click()); await t.run(500);
+    await meas('Slot');
+    const g2 = await p.evaluate(() => { const r = e => e.getBoundingClientRect(); return { go: r(zfGo).bottom, gb: r(gm18).bottom, cab: r(zfCab).top, sb: r(zfSeg).bottom, lev: r(zfLev).right, w: innerWidth } });
+    ok(g2.go <= g2.gb + 1 && g2.cab > g2.sb && g2.lev <= g2.w, tag + ': Slot passt nicht ' + JSON.stringify(g2));
+    await p.evaluate(() => zfLev.click()); await t.run(4800);
+    const r3 = await p.evaluate(() => { const e = document.querySelector('#zfRes .zfsen'); return e && e.textContent });
+    ok(r3 && r3.length > 8, tag + ': Slot ohne Ergebnis ' + r3);
+    await meas('Slot Ergebnis');
+    if (a.shot && W == 390 && lang == 'de') await p.screenshot({ path: a.shot.replace('.png', '-slot.png') });
+    /* Pickr mit 3 simulierten Fingern */
+    await p.evaluate(() => document.querySelector('#zfSeg [data-m=p]').click()); await t.run(500);
+    await meas('Pickr');
+    const c = await p.context().newCDPSession(p);
+    await c.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+    const pk = await p.evaluate(() => { const r = zfPk.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height } });
+    const P = [[.25, .3], [.7, .45], [.4, .75]].map(([fx, fy], i) => ({ x: pk.x + pk.w * fx, y: pk.y + pk.h * fy, id: i + 1 }));
+    await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [P[0]] });
+    await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: P.slice(0, 2) });
+    await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: P });
+    await t.run(300);
+    const n3 = await p.evaluate(() => zfPk.querySelectorAll('.zff').length);
+    ok(n3 == 3, tag + ': Pickr erkennt nicht 3 Finger, sondern ' + n3);
+    /* ein Finger hebt ab während des Countdowns -> Zeit neu */
+    await t.run(1500);
+    await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [P[2]] });
+    await t.run(1800);
+    const mid = await p.evaluate(() => ({ live: zfPk.querySelectorAll('.zff:not(.out)').length, win: zfPk.querySelectorAll('.zff.win').length }));
+    ok(mid.live == 2 && mid.win == 0, tag + ': Pickr nach Abheben ' + JSON.stringify(mid));
+    await t.run(2600);
+    const pr = await p.evaluate(() => ({ win: zfPk.querySelectorAll('.zff.win').length, out: zfPk.querySelectorAll('.zff.out').length, lbl: (zfPk.querySelector('.zfwl') || {}).textContent, spot: zfSpot.classList.contains('on') }));
+    ok(pr.win == 1 && pr.out == 1 && pr.lbl && pr.spot, tag + ': Pickr wählt nicht aus ' + JSON.stringify(pr));
+    await meas('Pickr Ergebnis');
+    if (a.shot && W == 390 && lang == 'de') await p.screenshot({ path: a.shot.replace('.png', '-pickr.png') });
+    await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await t.run(3000);
+    ok(await p.evaluate(() => !zfPk.querySelector('.zff')), tag + ': Pickr setzt nicht zurück');
+    /* zurück: Spiel -> Menü -> Startseite */
+    await p.evaluate(() => zfBack()); await t.run(300);
+    ok(await p.evaluate(() => gm18.dataset.v == 'su'), tag + ': Zurück ins Menü geht nicht');
+    await p.evaluate(() => zfBack()); await t.run(500);
+    ok(await p.evaluate(() => !gm18.classList.contains('on')), tag + ': Schließen geht nicht');
+    if (t.errs.length) errsAll.push(tag + ': ' + t.errs.slice(0, 3).join(' | '));
+    console.log(tag, 'fertig');
+    await t.close();
+  }
+  console.log(finds.length ? 'Schrift über Rand:\n' + finds.join('\n') : 'Keine Schrift über Kachelrand');
+  console.log(fails.length ? 'FEHLER:\n' + fails.join('\n') : 'Alle Prüfungen ok');
+  console.log(errsAll.length ? 'JS-Fehler:\n' + errsAll.join('\n') : 'Keine JS-Fehler');
+  process.exit(fails.length || errsAll.length ? 1 : 0);
+})();
