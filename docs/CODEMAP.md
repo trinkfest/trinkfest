@@ -205,16 +205,15 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v192js` | 9286 | – |
 | `v193` | 9289 | – |
 | `v193js` | 9290 | – |
-| `v194` | 9293 | – |
-| `v194js` | 9294 | – |
-| `v195` | 9297 | – |
-| `v195js` | 9298 | – |
-| `v196` | 9301 | – |
-| `v196js` | 9302 | – |
-| `v197` | 9305 | – |
-| `v197js` | 9306 | – |
-| `v198` | 9309 | – |
-| `v198js` | 9310 | – |
+| `v194` | 9293 | v194 (Block 45): Ass ziehen – Stapel etwas kleiner, Rand frei fürs Leuchten |
+| `v194js` | 9301 | v194js (Block 45): Old Nick – nach „Weiterspielen“ wird nach jeder richtigen Karte wieder gefragt |
+| `v195` | 9313 | – |
+| `v195js` | 9314 | – |
+| `v196` | 9317 | – |
+| `v196js` | 9318 | – |
+| `v197` | 9321 | – |
+| `v197js` | 9322 | – |
+| `v198` | 9325 | – |
+| `v198js` | 9326 | – |
 
-## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)
+_(Code-Karte fehlt – `graphify update analyse`)_
