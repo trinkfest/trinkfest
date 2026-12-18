@@ -64,8 +64,8 @@ Hinweis: 8 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls i
 *Grenzen:* nur `#gm3` (`b…`) und `#gm4` (`a…`).
 
 ## Block 46 – Duelle: neues Minispiel „Blinzel-Verbot“ + Wett-Anzeige (2 Punkte)
-- [ ] Neues Reallife-Minispiel **„Blinzel-Verbot“** (EN z. B. „No Blinking“): die zwei schauen sich in die Augen, wer zuerst blinzelt, muss 3 Schlücke trinken (Normal-Modus: Strafpunkte wie bei den anderen). Unter dem Reallife-Knopf einfügen, mit Erklärung im Menü, Ergebnis per Tippen auf den Verlierer wie bei den anderen Reallife-Spielen
-- [ ] „Setzt auf den Sieger“ steht **vor den Spielen direkt unter der VS-Kachel**. Der Schatten der „Tipps stehen“-Kacheln ist nicht abgeschnitten und läuft weich in den Hintergrund aus
+- [x] Neues Reallife-Minispiel **„Blinzel-Verbot“** (EN z. B. „No Blinking“): die zwei schauen sich in die Augen, wer zuerst blinzelt, muss 3 Schlücke trinken (Normal-Modus: Strafpunkte wie bei den anderen). Unter dem Reallife-Knopf einfügen, mit Erklärung im Menü, Ergebnis per Tippen auf den Verlierer wie bei den anderen Reallife-Spielen
+- [x] „Setzt auf den Sieger“ steht **vor den Spielen direkt unter der VS-Kachel**. Der Schatten der „Tipps stehen“-Kacheln ist nicht abgeschnitten und läuft weich in den Hintergrund aus
 
 *Grenzen:* nur `#gm15` Menü/Wetten + neues `DLRUN`-Spiel. Andere Minispiele macht Block 47. Auslosung (v189) nicht anfassen.
 
