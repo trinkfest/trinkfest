@@ -201,19 +201,20 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v190js` | 9261 | v190js (Block 41): Text, der nicht in seine Kachel passt, wird verkleinert (bis 45 %, nicht unter 7 px). |
 | `v191` | 9281 | v191 (Block 42): Pferderennen-? im Menü; Emoji-Raten „an einem Handy“ ohne Scrollen |
 | `v191js` | 9322 | v191 (Block 42): Zurück-Abfrage nur während einer laufenden Runde (Sekunden schätzen, Pferderennen); Emoji-Raten ohne Scrollen |
-| `v192` | 9355 | – |
-| `v192js` | 9356 | – |
-| `v193` | 9359 | – |
-| `v193js` | 9360 | – |
-| `v194` | 9363 | – |
-| `v194js` | 9364 | – |
-| `v195` | 9367 | – |
-| `v195js` | 9368 | – |
-| `v196` | 9371 | – |
-| `v196js` | 9372 | – |
-| `v197` | 9375 | – |
-| `v197js` | 9376 | – |
-| `v198` | 9379 | – |
-| `v198js` | 9380 | – |
+| `v192` | 9355 | v192 (Block 43): Schätzfragen auf einem Handy (Spieler + Kategorien auf einer Seite, Anzahl blau), Busfahren 5-s-Sperre |
+| `v192js` | 9363 | v192js (Block 43) - Schätzfragen „Auf einem Handy spielen“: ohne eigene Spielerseite (q-lc) direkt in die Lobby; oben der Spieler-Knopf - Busfahren: nach |
+| `v193` | 9402 | – |
+| `v193js` | 9403 | – |
+| `v194` | 9406 | – |
+| `v194js` | 9407 | – |
+| `v195` | 9410 | – |
+| `v195js` | 9411 | – |
+| `v196` | 9414 | – |
+| `v196js` | 9415 | – |
+| `v197` | 9418 | – |
+| `v197js` | 9419 | – |
+| `v198` | 9422 | – |
+| `v198js` | 9423 | – |
 
-_(Code-Karte fehlt – `graphify update analyse`)_
+## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
+`skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)

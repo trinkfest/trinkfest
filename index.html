@@ -9352,8 +9352,51 @@ window.addEventListener('resize',kick);
 </script>
 <!-- ===== Ende Block 42 ===== -->
 <!-- ===== Platz fuer Block 43 (v192): nur hier dran arbeiten ===== -->
-<style id="v192"></style>
-<script id="v192js"></script>
+<style id="v192">/* v192 (Block 43): Schätzfragen auf einem Handy (Spieler + Kategorien auf einer Seite, Anzahl blau), Busfahren 5-s-Sperre */
+#gm13 #v192pl{display:none}
+#gm13.loc #v192pl{display:block}
+#gm13.loc #q-lb>.bxh,#gm13.loc #sqPl{display:none}
+html #gm13 .bxc.on[onclick^="sqCfgSet('n'"]{color:#fff;background:rgba(79,195,255,.28);border-color:#4fc3ff;box-shadow:0 0 0 1px #4fc3ff inset,0 0 11px 1px rgba(79,195,255,.7)}
+#gm14 #bnP>.bt.v192lk{opacity:.5;filter:grayscale(1)}
+#gm14 #bnP>.bt.v192lk::after{content:attr(data-v192);display:inline-block;min-width:20px;margin-left:8px;border:2px solid currentColor;border-radius:99px;line-height:18px;font-variant-numeric:tabular-nums;vertical-align:middle}
+</style>
+<script id="v192js">/* v192js (Block 43)
+   - Schätzfragen „Auf einem Handy spielen“: ohne eigene Spielerseite (q-lc) direkt in die Lobby; oben der Spieler-Knopf
+   - Busfahren: nach jedem Aufdecken ist der Host-Knopf 5 s gesperrt und zählt 5 → 1 (nur am Knopf) */
+(function(){try{
+var lb=document.getElementById('q-lb'),box=document.createElement('div');box.id='v192pl';
+lb.insertBefore(box,document.getElementById('sqPc').parentNode);
+function names(){return plNames().map(function(x){return x.trim().replace(/\s+/g,' ').slice(0,12)}).filter(Boolean)}
+window.sqLcOpen=function sqLcOpen(){var n=names();sqLcNames=n;sqBegin('local','LOKAL',n[0],null)};
+/* wird nach dem Schliessen der Spielerliste aufgerufen: Mitspieler neu setzen, Auswahl bleibt */
+window.sqLcRows=function sqLcRows(){var H=SQH;if(sqMode!='local'||!H||H.ph!='lobby')return;var n=names();sqLcNames=n;sqMe.n=n[0];H.pl=[];
+ n.forEach(function(x,i){hAdd(i?sqRid():H.host,x);H.pl[i].loc=1});hBc()};
+var draw=window.sqLobbyDraw;window.sqLobbyDraw=function sqLobbyDraw(){var r=draw.apply(this,arguments),loc=sqMode=='local';
+ if(loc)sqSet(box,plBtn('sqLcRows'));
+ var b=lb.querySelector(':scope>button.bt.g');if(b&&b.dataset.v192!=String(loc)){b.dataset.v192=loc;b.textContent=loc?'Zurück':'Raum verlassen'}
+ return r};
+var back=window.sqBack;window.sqBack=function sqBack(){if(gm13.dataset.v=='lb'&&sqMode=='local'){sqStop();view13('su');return}return back.apply(this,arguments)};
+}catch(e){console.error('v192 sq',e)}
+try{
+var LK=5000,lk=null,tm=null;
+function paint(){
+ if(lk&&Date.now()>=lk.until){lk=null;clearInterval(tm);tm=null}
+ var b=bnP.querySelector('button[onclick="bpNextCard()"]');if(!b)return;
+ var s=bpS,left=lk&&bpIsH&&s&&s.ph=='pyr'&&s.code==lk.code&&s.pn==lk.pn?Math.ceil((lk.until-Date.now())/1000):0;
+ if(left>0){if(!b.classList.contains('v192lk')){b.v192was=b.disabled;b.classList.add('v192lk')}b.disabled=true;b.dataset.v192=left}
+ else if(b.classList.contains('v192lk')){b.classList.remove('v192lk');delete b.dataset.v192;b.disabled=b.v192was}}
+var next=window.bpNextCard;window.bpNextCard=function bpNextCard(){var H=BPH;
+ if(!H||H.ph!='pyr')return next.apply(this,arguments);
+ if(lk&&lk.code==H.code&&lk.pn==H.pn&&Date.now()<lk.until)return;
+ if(H.pn>=10)return next.apply(this,arguments);
+ var old=lk,pn=H.pn;lk={code:H.code,pn:pn+1,until:Date.now()+LK};
+ var r=next.apply(this,arguments);
+ if(H.pn==pn)lk=old;else{clearInterval(tm);tm=setInterval(paint,200);paint()}
+ return r};
+var py=window.bpPyDraw;window.bpPyDraw=function bpPyDraw(){var r=py.apply(this,arguments);paint();return r};
+}catch(e){console.error('v192 bp',e)}
+})();
+</script>
 <!-- ===== Ende Block 43 ===== -->
 <!-- ===== Platz fuer Block 44 (v193): nur hier dran arbeiten ===== -->
 <style id="v193"></style>
