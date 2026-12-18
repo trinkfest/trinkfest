@@ -1,0 +1,2 @@
+# Block 49 (v198, 18.12.2026) – neues Spiel „Pass the Phone“
+Panel `#gm19` per JS (Kopfzeile + Deko von #gm9 geklont, #gm9 unverändert), Spiel-Nr. **19** in G/GEN/CVB/CVBE/HMS.beer/HBO (nach 9)/HALLA/HR[3,4]/HK, `hsGo` umhüllt (19 → `openPP`). Kategorien Spicy/Lustig/Peinlich mit 65/64/64 Fragen DE+EN, „Getrunken“ → nächste Frage, ?-Hilfe `HELP.pass`, Dreh-Knopf (RTG), Zurück-Abfrage im Spiel. Cover als SVG (`docs/cover-entwuerfe/pass-the-phone*`), DE/EN. Test: `node scripts/tf-pass.js`. Dateien: index.html, scripts/tf-pass.js, docs/cover-entwuerfe/.
