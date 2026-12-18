@@ -23,13 +23,13 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm10` | Kartensaufen | ks… | 2066 | `ksstart` 2630 · `ksnext` 2631 |
 | `#gm13` | Schätzfragen (online/1 Handy) | sq…, h… | 2126 | `sqHostGo` 3029 · `sqJoinGo` 3032 · `sqLcGo` 3003 · `hStart` 3075, 8806 · `hNext` 3088 |
 | `#gm14` | Busfahren (online) | bp… | 2138 | `bpHostGo` 3164 · `bpJoinGo` 3167 · `bpStartO` 3213 · `bpBusDraw` 3351, 6575, 7715 |
-| `#gm15` | Duell (16 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4034, 6290 · `dlEnd` 4042 · `dlAfterGame` 4122 · `dlFsCount` 4050, 7460 · `dlResV` 1871, 6456 · `dlT` 4067 |
+| `#gm15` | Duell (16 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4034, 6290 · `dlEnd` 4042 · `dlAfterGame` 4122 · `dlFsCount` 4050, 7460 · `dlResV` 1871, 6456, 9530 · `dlT` 4067 |
 | `#gm16` | Würfelfieber | wf… | 2017 | `wfStart` 4881 · `wfRoll` 4906 |
 | `#gm17` | Kartenchaos (online) | kc… | 2025 | `kcHostGo` 4949 · `kcJoinGo` 4951 · `kcStartO` 4990 · `kcNext` 4988 · `kcTake` 4986 |
 | `#gm11` | Einstellungen |  | 2071 | `view11` 2642 · `hapToggle` 5317 · `sndToggle` 5422 · `pfSave` 3858 |
 | `#gm12` | Anmelden | au…, auth… | 2111 | `authEmail` 2670 · `authOAuth` 2666 · `auMode` 2664 |
 
-**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4155 · `tug` 4193 · `hockey` 4211, 7298 · `trace` 4324, 7423 · `simon` 4354 · `bomb` 4413, 6293 · `stop` 4432, 6306, 7461 · `circle` 4457, 6291 · `four` 4474, 6373, 7036, 7473 · `ttt` 4496, 9238 · `flag` 4679, 7541 · `cap` 4680, 7542, 9243 · `rps` 4688, 7431, 9227 · `arm` 4689, 6392, 7464 · `exen` 4693, 6434 · `where` 4783
+**Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4155 · `tug` 4193 · `hockey` 4211, 7298 · `trace` 4324, 7423 · `simon` 4354 · `bomb` 4413, 6293 · `stop` 4432, 6306, 7461 · `circle` 4457, 6291 · `four` 4474, 6373, 7036, 7473 · `ttt` 4496, 9238 · `flag` 4679, 7541 · `cap` 4680, 7542, 9243 · `rps` 4688, 7431, 9227 · `arm` 4689, 6392, 7464 · `exen` 4693, 6434 · `where` 4783 · `blink` 9516
 
 ## Globale Bausteine
 - **Startseite / Navigation:** `hub` 2322, 8541 · `hmDraw` 2183 · `hsGo` 2341 · `pick` 2358, 3078, 5503, 9435 · `openG` 3502 · `closeG` 3503, 8891 · `hSet` 2327 · `showHelp` 3384, 8895, 9458
@@ -207,14 +207,14 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v193js` | 9407 | v193js (Block 44): Circle – Karten quer und enger um den Becher (Radius 68 statt 85), dadurch berührt jede Karte mehrere Nachbarn und keine einzelne Karte öf |
 | `v194` | 9463 | v194 (Block 45): Ass ziehen – Stapel etwas kleiner, Rand frei fürs Leuchten |
 | `v194js` | 9471 | v194js (Block 45): Old Nick – nach „Weiterspielen“ wird nach jeder richtigen Karte wieder gefragt |
-| `v195` | 9483 | – |
-| `v195js` | 9484 | – |
-| `v196` | 9487 | – |
-| `v196js` | 9488 | – |
-| `v197` | 9491 | – |
-| `v197js` | 9492 | – |
-| `v198` | 9495 | – |
-| `v198js` | 9496 | – |
+| `v195` | 9483 | v195 (Block 46): Duelle – Blinzel-Verbot, „Setzt auf den Sieger“ direkt unter der VS-Kachel, weiches Leuchten unter „Tipps stehen“ |
+| `v195js` | 9498 | v195js (Block 46): Duell-Minispiel „Blinzel-Verbot“ (in echt), Verlierer trinkt 3 Schlücke |
+| `v196` | 9554 | – |
+| `v196js` | 9555 | – |
+| `v197` | 9558 | – |
+| `v197js` | 9559 | – |
+| `v198` | 9562 | – |
+| `v198js` | 9563 | – |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)

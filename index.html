@@ -9480,8 +9480,75 @@ try{i18F.push([/^✓ Richtig! Serie (\d+)$/,function(m){return '✓ Correct! Ser
 </script>
 <!-- ===== Ende Block 45 ===== -->
 <!-- ===== Platz fuer Block 46 (v195): nur hier dran arbeiten ===== -->
-<style id="v195"></style>
-<script id="v195js"></script>
+<style id="v195">/* v195 (Block 46): Duelle – Blinzel-Verbot, „Setzt auf den Sieger“ direkt unter der VS-Kachel, weiches Leuchten unter „Tipps stehen“ */
+#gm15 #d-tp>h3{margin-top:0;padding-top:6px}
+#gm15 #d-tp>.bt,#gm15 #d-tp.v187r>.bt{margin:auto 4px 8px}
+#gm15 #d-tp>.bt:not(:disabled){animation:v195gl 2.4s ease-in-out infinite}
+/* Leuchten bleibt innerhalb des Rands (unten 22 px, seitlich 18 px Platz) und läuft weich aus */
+@keyframes v195gl{
+ 0%,100%{box-shadow:0 0 0 3px rgba(var(--gr),.9),0 2px 9px 2px rgba(var(--gr),.32),0 3px 16px 1px rgba(var(--gr),.14)}
+ 50%{box-shadow:0 0 0 3px rgba(var(--gr),.65),0 2px 11px 3px rgba(var(--gr),.45),0 3px 17px 1px rgba(var(--gr),.22)}}
+@media (prefers-reduced-motion:reduce){#gm15 #d-tp>.bt:not(:disabled){animation:none;box-shadow:0 0 0 3px rgba(var(--gr),.9),0 3px 14px 2px rgba(var(--gr),.25)}}
+/* Blinzel-Verbot: zwei große Augen */
+#gm15 .dirp .v195eyes{width:190px;max-width:80%;height:auto;overflow:visible}
+#gm15 .v195eyes .v195lid{transform-box:fill-box;transform-origin:center top;transform:scaleY(0);animation:v195bl 4.2s ease-in-out infinite}
+@keyframes v195bl{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){#gm15 .v195eyes .v195lid{animation:none}}
+</style>
+<script id="v195js">/* v195js (Block 46): Duell-Minispiel „Blinzel-Verbot“ (in echt), Verlierer trinkt 3 Schlücke */
+(function(){try{
+var SIPS=3;
+/* Symbol (Kachel 64x64) */
+DLIC.blink='<defs><linearGradient id="dkbli" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b3fd1"/><stop offset="1" stop-color="#34105e"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#dkbli)"/><rect x="3" y="3" width="58" height="24" rx="12" fill="#fff" opacity=".13"/>'
+ +[18,46].map(function(x){return '<ellipse cx="'+x+'" cy="35" rx="12.5" ry="14" fill="#fff" stroke="#1c0a33" stroke-width="2"/><circle cx="'+x+'" cy="36" r="7" fill="#2fb6e8"/><circle cx="'+x+'" cy="36" r="3.6" fill="#10101a"/><circle cx="'+(x+2.6)+'" cy="33" r="2" fill="#fff"/><path d="M'+(x-11)+' 17q11-7 22 0" fill="none" stroke="#ffd54a" stroke-width="3" stroke-linecap="round"/>'}).join('');
+/* Spiel nach Armdrücken einsortieren (bei den anderen „In echt“-Spielen) */
+if(!DLM.some(function(g){return g.id=='blink'})){
+ var G={id:'blink',nocd:1,e:'👀',n:'Blinzel-Verbot',en:'No Blinking',t:'irl'};
+ var txt=function(de){return function(){var c=dlCd();return de
+   ?'Schaut euch *in die Augen*!|Wer zuerst *blinzelt*, verliert'+(c?' und bekommt *Strafpunkte*.':': *'+SIPS+' Schlücke* am Rundenende.')+'|Danach antippen, wer *geblinzelt* hat.'
+   :'Look each other *in the eyes*!|First to *blink* loses'+(c?' and gets *penalty points*.':': *'+SIPS+' sips* at the end of the round.')+'|Then tap who *blinked*.'}};
+ Object.defineProperty(G,'d',{get:txt(true),enumerable:true});Object.defineProperty(G,'den',{get:txt(false),enumerable:true});
+ var at=DLM.map(function(g){return g.id}).indexOf('arm');DLM.splice(at<0?DLM.length:at+1,0,G)}
+
+/* Ablauf: beide „Bereit“ → Countdown → anstarren → Verlierer antippen */
+var eye=function(x){return '<g><ellipse cx="'+x+'" cy="52" rx="34" ry="38" fill="#fff" stroke="#1c0a33" stroke-width="4"/><circle cx="'+x+'" cy="55" r="18" fill="#2fb6e8"/><circle cx="'+x+'" cy="55" r="9" fill="#10101a"/><circle cx="'+(x+7)+'" cy="47" r="5" fill="#fff"/><ellipse class="v195lid" cx="'+x+'" cy="52" rx="35" ry="39" fill="#e8a574"/><path d="M'+(x-30)+' 8q30-18 60 0" fill="none" stroke="#ffd54a" stroke-width="7" stroke-linecap="round"/></g>'};
+var EYES='<svg class="v195eyes" viewBox="0 -6 180 100" aria-hidden="true">'+eye(47)+eye(133)+'</svg>';
+DLRUN.blink=function(c){
+ [c.a,c.b].forEach(function(p){dlP(c,p).innerHTML=''});
+ dlMidSet(c,'<div class="dirp">'+EYES+'<h4>'+dlT('Blinzel-Verbot','No Blinking')+'</h4><p>'+dlT('Schaut euch in die Augen. Beide tippen <b>Bereit</b>.','Look each other in the eyes. Both tap <b>Ready</b>.')+'</p></div>');
+ dlReady(c,function(){
+  var ok=false;
+  var btn=[c.a,c.b].map(function(p){return '<button class="pe" data-l="'+p+'" style="--k:'+c.col(p)+';--ks:'+dlHexA(c.col(p),.28)+'">'+skEsc(c.name(p))+'</button>'}).join('');
+  dlMidSet(c,'<div class="dirp">'+EYES+'<h4>'+dlT('Nicht blinzeln!','Don’t blink!')+'</h4><div class="dxwho dim"><div class="dxw"><div class="dxq">'+dlT('Wer hat geblinzelt?','Who blinked?')+'</div><div class="dxr">'+btn+'</div></div></div></div>');
+  [c.a,c.b].forEach(function(p){dlP(c,p).innerHTML=''});
+  c.dar.addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('[data-l]');if(!t||!ok)return;e.preventDefault();c.win(+t.dataset.l==c.a?c.b:c.a)});
+  dlLater(function(){ok=true;var w=c.mid.querySelector('.dxwho');if(w)w.classList.remove('dim')},1000);
+ },{goMs:650,go:dlT('LOS!','GO!'),label:dlT('SPIEL STARTET IN','GAME STARTS IN')});
+};
+
+/* Ergebnis-Bildschirm: eigene Farben und Sprüche statt der Münzen-Vorlage */
+var _rv=window.dlResV;window.dlResV=function dlResV(w){_rv.apply(this,arguments);
+ try{if((dlG(DLS.gi)||{}).id!='blink')return;var o=document.querySelector('#d-pl .dxr3');if(!o)return;
+  o.querySelectorAll('.rh').forEach(function(h){var win=h.classList.contains('w');
+   h.style.setProperty('--b1',win?'#a24dff':'#3a2a48');h.style.setProperty('--b2',win?'#3d1173':'#110a18');
+   h.querySelector('.rhero').textContent=win?'👀':'😑';
+   h.querySelector('.rs').textContent=win?dlT('Eiserner Blick!','Iron stare!'):dlT('Geblinzelt!','You blinked!');
+   var em=win?['👀','⭐','✨']:['💧','·'];
+   h.querySelectorAll('.rfx>i').forEach(function(i,k){i.textContent=em[k%em.length]})})}catch(e){}};
+
+/* Wertung: eine Blinzel-Niederlage zählt SIPS Schlücke statt DLPER (Strafpunkte-Modus wie alle anderen) */
+var extra=function(p){if(dlCd())return 0;return DLS.gl.reduce(function(n,id,i){var w=DLS.res[i];return n+(id=='blink'&&w!=null&&w!=p?SIPS-DLPER:0)},0)};
+window.dlRound=function dlRound(){var a=DLS.a,b=DLS.b,S=DLS.st,wa=DLS.res.filter(function(x){return x==a}).length,wb=DLG-wa,lc={},sp={};lc[a]=wb;lc[b]=wa;var rw=wa>wb?a:b;S[rw].rw++;
+ [a,b].forEach(function(p){sp[p]=lc[p]*DLPER+extra(p);S[p].l+=lc[p];S[p].dr+=sp[p]});
+ DLS.tipRes=dlBettors().map(function(i){var h=DLS.tips[i],ok=h==rw,n=ok?0:sp[h];S[i].bt+=n;S[i].dr+=n;return{i:i,h:h,n:n,ok:ok}});
+ DLS.rr={lc:lc,rw:rw,sp:sp};DLS.rnd++;try{tfRound(1)}catch(e){}dlV('rs')};
+/* Rundenende: Zahl der beiden Duellanten auf die echte Summe setzen (Reihenfolge: a, b, dann Tipper) */
+var _rs=window.dlRs;window.dlRs=function dlRs(){var r=_rs.apply(this,arguments);
+ try{var sp=DLS.rr.sp,lc=DLS.rr.lc,em=dlEl('rs').querySelectorAll('.rbd em'),k=0;
+  if(sp)[DLS.a,DLS.b].forEach(function(p){if(!lc[p])return;if(em[k])em[k].innerHTML=dlDrink(sp[p]);k++})}catch(e){}
+ return r};
+}catch(e){console.warn('v195',e)}})();
+</script>
 <!-- ===== Ende Block 46 ===== -->
 <!-- ===== Platz fuer Block 47 (v196): nur hier dran arbeiten ===== -->
 <style id="v196"></style>
