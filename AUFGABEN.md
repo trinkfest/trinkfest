@@ -58,8 +58,8 @@ Hinweis: 8 Sitzungen gleichzeitig verbrauchen viel vom Nutzungslimit. Notfalls i
 *Grenzen:* nur `#gm` (Circle). Kartenregeln (`R`) nicht ändern. „Kreis auf“ = eine Lücke, sodass er nicht mehr geschlossen ist (siehe „Geklärt“).
 
 ## Block 45 – Old Nick + Ass ziehen (2 Punkte)
-- [ ] Old Nick: Nach „Weiterspielen“ wird **nach jeder richtigen Karte** wieder gefragt „Abgeben“ oder „Weiterspielen“. Bisher springt es nach einer richtigen Karte zurück auf „Serie 1/3“ – das ist falsch
-- [ ] Ass ziehen: Stapel wieder etwas kleiner, sodass die Karten nicht am Rand kleben und das Leuchten rundherum gut zu sehen ist (390×844 und 375×667)
+- [x] Old Nick: Nach „Weiterspielen“ wird **nach jeder richtigen Karte** wieder gefragt „Abgeben“ oder „Weiterspielen“. Bisher springt es nach einer richtigen Karte zurück auf „Serie 1/3“ – das ist falsch
+- [x] Ass ziehen: Stapel wieder etwas kleiner, sodass die Karten nicht am Rand kleben und das Leuchten rundherum gut zu sehen ist (390×844 und 375×667)
 
 *Grenzen:* nur `#gm3` (`b…`) und `#gm4` (`a…`).
 

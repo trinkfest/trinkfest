@@ -9460,8 +9460,24 @@ window.showHelp=function(k){var r=_sh.apply(this,arguments);try{if(k=='circle')[
 </script>
 <!-- ===== Ende Block 44 ===== -->
 <!-- ===== Platz fuer Block 45 (v194): nur hier dran arbeiten ===== -->
-<style id="v194"></style>
-<script id="v194js"></script>
+<style id="v194">/* v194 (Block 45): Ass ziehen – Stapel etwas kleiner, Rand frei fürs Leuchten */
+#gm4{--v194w:min(var(--v184w),108px)}
+#gm4 #a-pl .stg{gap:22px}
+#gm4 #a-pl .pk,#gm4 #a-pl .dcw{width:var(--v194w);height:calc(var(--v194w) * 1.4)}
+#gm4 #a-pl .pkn{font-size:calc(var(--v194w) * .26)}
+#gm4 #a-pl .dcw .dcd{font-size:calc(var(--v194w) * .42)}
+#gm4 #a-pl .dcw .dcd small{font-size:calc(var(--v194w) * .38)}
+</style>
+<script id="v194js">/* v194js (Block 45): Old Nick – nach „Weiterspielen“ wird nach jeder richtigen Karte wieder gefragt */
+(function(){try{
+/* Serie bleibt stehen, die nächste richtige Karte reicht (bneed=1). Fehler/Abgeben setzen wie bisher zurück. */
+window.v184Go=function(){if(bph!='hold'||bbusy)return;bph='pick';bmet=false;bneed=1;bt=-1;brm.textContent='';bmark();bpanel()};
+var _bp=window.bpanel;window.bpanel=function(){var r=_bp.apply(this,arguments);
+ if(bph=='pick'&&!bmet&&bstreak>0&&bstreak>=bneed){var b=bctr.querySelectorAll('p b');if(b.length)b[b.length-1].textContent=bstreak+' ✓'}
+ if(bph=='hold'&&bstreak>3&&brm.textContent)brm.textContent='✓ Richtig! Serie '+bstreak;return r};
+try{i18F.push([/^✓ Richtig! Serie (\d+)$/,function(m){return '✓ Correct! Series '+m[1]}])}catch(e){}
+}catch(e){console.warn('v194',e)}})();
+</script>
 <!-- ===== Ende Block 45 ===== -->
 <!-- ===== Platz fuer Block 46 (v195): nur hier dran arbeiten ===== -->
 <style id="v195"></style>

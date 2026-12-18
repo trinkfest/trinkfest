@@ -205,16 +205,16 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v192js` | 9363 | v192js (Block 43) - Schätzfragen „Auf einem Handy spielen“: ohne eigene Spielerseite (q-lc) direkt in die Lobby; oben der Spieler-Knopf - Busfahren: nach |
 | `v193` | 9402 | v193 (Block 44, 18.12.): Circle – dichterer Kreis (weniger Stellen, an denen er aufgeht), Kreis gebrochen = Spielende |
 | `v193js` | 9407 | v193js (Block 44): Circle – Karten quer und enger um den Becher (Radius 68 statt 85), dadurch berührt jede Karte mehrere Nachbarn und keine einzelne Karte öf |
-| `v194` | 9463 | – |
-| `v194js` | 9464 | – |
-| `v195` | 9467 | – |
-| `v195js` | 9468 | – |
-| `v196` | 9471 | – |
-| `v196js` | 9472 | – |
-| `v197` | 9475 | – |
-| `v197js` | 9476 | – |
-| `v198` | 9479 | – |
-| `v198js` | 9480 | – |
+| `v194` | 9463 | v194 (Block 45): Ass ziehen – Stapel etwas kleiner, Rand frei fürs Leuchten |
+| `v194js` | 9471 | v194js (Block 45): Old Nick – nach „Weiterspielen“ wird nach jeder richtigen Karte wieder gefragt |
+| `v195` | 9483 | – |
+| `v195js` | 9484 | – |
+| `v196` | 9487 | – |
+| `v196js` | 9488 | – |
+| `v197` | 9491 | – |
+| `v197js` | 9492 | – |
+| `v198` | 9495 | – |
+| `v198js` | 9496 | – |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)
