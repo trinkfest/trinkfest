@@ -78,6 +78,7 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     await t.run(300);
     const n3 = await p.evaluate(() => zfPk.querySelectorAll('.zff').length);
     ok(n3 == 3, tag + ': Pickr erkennt nicht 3 Finger, sondern ' + n3);
+    ok(await p.evaluate(() => !!document.querySelector('#zfPk .zfph svg') && !/☝/.test(document.querySelector('#zfPk .zfph').textContent)), tag + ': Pickr-Hinweis ohne Handy-Symbol');
     /* ein Finger hebt ab während des Countdowns -> Zeit neu */
     await t.run(1500);
     await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [P[2]] });

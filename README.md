@@ -480,3 +480,6 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Umschalter „Spieler | Eigene Felder“ mittig und gleich breit; nochmal tippen öffnet Spieler bzw. Felder zum Bearbeiten.
 - Ergebnis: Name in der Spielerfarbe, darunter im selben Feld „ausgewählt“. Pickr im Menü mit Handy-Symbol (Finger auf dem Display).
 - Patch `scripts/patch-v203.js`, Test `tf-zufall.js` angepasst (Rad antippen, Mitte, keine Leiste/Knöpfe).
+
+### v204 – Pickr-Hinweis mit Handy-Symbol (20.12.2026)
+- Im Pickr-Spiel zeigt der Hinweis „Alle einen Finger aufs Display!“ jetzt das Handy-Symbol aus dem Menü statt ☝️. Patch `scripts/patch-v204.js`.

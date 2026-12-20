@@ -221,5 +221,6 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v201` | 10129 | v202 (20.12.2026): Zufall-Cover = Timons neues Bild, EN „RANDOM“ im selben Look (CV_DE/CV_EN, v197js). |
 | `v201js` | 10143 | v201js: Hintergrund von „Zufall“ in Cover-Türkis (palSet liest GCOL beim Öffnen) |
 | `v203` | 10147 | v203 (20.12.2026): Zufall ohne Umschalt-Leiste/Stift/Drehen-Knopf (Rad antippen), Umschalter Spieler/Eigene Felder mittig und gleich breit, Pickr-Symbol Handy |
+| `v204` | 10155 | v204 (20.12.2026): Pickr-Hinweis mit Handy-Symbol statt ☝️ |
 
 _(Code-Karte fehlt – `graphify update analyse`)_
