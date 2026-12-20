@@ -1,4 +1,4 @@
-/* Test für das Spiel „Zufall“ (#gm18, Block 48 / v197, seit v199 ohne Slot-Maschine und ohne Trinken).
+/* Test für das Spiel „Zufall“ (#gm18, Block 48 / v197, seit v199 ohne Slot/Trinken, seit v203 ohne Leiste/Knöpfe: Rad antippen).
    Öffnet die Kachel auf der Startseite, spielt Glücksrad (Spieler + eigene Felder) und Pickr
    (Pickr mit simulierten Mehrfach-Touches über CDP) und misst „Schrift über Kachelrand“ wie tf-textrand.js.
    npm run -s test-zufall [-- --only 390 --lang de --mode normal --shot pfad.png] */
@@ -36,10 +36,11 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     /* Glücksrad mit Spielern */
     await p.evaluate(() => { document.querySelector('#zfMg [data-m=w]').click(); zfStart() }); await t.run(500);
     await meas('Glücksrad');
-    const geo = await p.evaluate(() => { const r = e => e.getBoundingClientRect(), g = r(gm18), go = r(zfGo), wh = r(zfWh), sg = r(zfSeg); return { gb: g.bottom, go: go.bottom, wt: wh.top, sb: sg.bottom, S: wh.width } });
-    ok(geo.go <= geo.gb + 1 && geo.wt > geo.sb, tag + ': Glücksrad passt nicht ' + JSON.stringify(geo));
-    await p.evaluate(() => zfGo.click()); await t.run(5800);
-    const r1 = await p.evaluate(() => { const e = document.querySelector('#zfRes .zfpill [data-t]'); return e && e.dataset.t });
+    const geo = await p.evaluate(() => { const r = e => e.getBoundingClientRect(), g = r(gm18), wh = r(zfWh), rs = r(zfRes), sc = r(document.querySelector('.zfsg')), bs = [...document.querySelectorAll('.zfsg button')].map(r);
+      return { gb: g.bottom, rb: rs.bottom, wt: wh.top, sb: sc.bottom, S: wh.width, mid: Math.abs((sc.left + sc.right) / 2 - (g.left + g.right) / 2), bw: Math.abs(bs[0].width - bs[1].width), weg: !!(window.zfSeg || window.zfGo || window.zfEd) } });
+    ok(geo.rb <= geo.gb + 1 && geo.wt > geo.sb && geo.mid < 1.5 && geo.bw < 1 && !geo.weg && geo.S >= 200, tag + ': Glücksrad passt nicht ' + JSON.stringify(geo));
+    await p.evaluate(() => zfWh.click()); await t.run(5800);
+    const r1 = await p.evaluate(() => { const e = document.querySelector('#zfRes .zfpill [data-t]'), sm = document.querySelector('#zfRes .zfpill small'); return e && sm && /^(ausgewählt|selected)$/.test(sm.textContent) && e.dataset.t });
     ok(r1 && NAMES.some(n => r1.includes(n)), tag + ': Glücksrad ohne Ergebnis ' + r1);
     const nmW = await p.evaluate(() => document.querySelector('#zfRes .zfpn').offsetWidth);
     ok(nmW > 20, tag + ': Name im Ergebnis unsichtbar (Breite ' + nmW + ')');
@@ -50,7 +51,7 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     ok(await p.evaluate(() => zfMd.classList.contains('on')), tag + ': Felder-Editor geht nicht auf');
     await meas('Felder-Editor');
     await p.evaluate(() => { zfAdd.click(); const l = zfFl.querySelectorAll('input'), i = l[l.length - 1]; i.value = 'Exen mit Partner'; i.dispatchEvent(new Event('input', { bubbles: true })); zfOk.click() }); await t.run(300);
-    await p.evaluate(() => zfGo.click()); await t.run(5800);
+    await p.evaluate(() => zfWh.click()); await t.run(5800);
     const r2 = await p.evaluate(() => ({ t: (document.querySelector('#zfRes .zfpill [data-t]') || { dataset: {} }).dataset.t, n: zfRot.querySelectorAll('.zfseg2').length }));
     ok(r2.t && r2.n == 7, tag + ': Eigene Felder ' + JSON.stringify(r2));
     await meas('Glücksrad Felder');
@@ -62,10 +63,10 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     await p.evaluate(() => zfRt.click()); await t.run(600);
     /* v199: kein Slot, keine Trink-Texte, neues Cover */
     const v199 = await p.evaluate(() => { const t = gm18.textContent + document.getElementById('zfMn').textContent; const im = new Image(); im.src = document.querySelector('#tp0 .ht[onclick="hsGo(' + ZF_I + ')"] img').src;
-      return { seg: [...zfSeg.querySelectorAll('[data-m]')].map(b => b.dataset.m).join(''), mg: [...zfMg.querySelectorAll('[data-m]')].map(b => b.dataset.m).join(''), drink: /trink|drink|schluck|sip|🍺/i.test(t), cov: im.src.length } });
-    ok(v199.seg == 'wp' && v199.mg == 'wp' && !v199.drink && v199.cov > 100000, tag + ': v199 ' + JSON.stringify(v199));
+      return { pkIc: !!zfMg.querySelector('[data-m=p] svg'), mg: [...zfMg.querySelectorAll('[data-m]')].map(b => b.dataset.m).join(''), drink: /trink|drink|schluck|sip|🍺/i.test(t), cov: im.src.length } });
+    ok(v199.pkIc && v199.mg == 'wp' && !v199.drink && v199.cov > 100000, tag + ': v199 ' + JSON.stringify(v199));
     /* Pickr mit 3 simulierten Fingern */
-    await p.evaluate(() => document.querySelector('#zfSeg [data-m=p]').click()); await t.run(500);
+    await p.evaluate(() => { zfBack(); document.querySelector('#zfMg [data-m=p]').click(); zfStart() }); await t.run(500);
     await meas('Pickr');
     const c = await p.context().newCDPSession(p);
     await c.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });

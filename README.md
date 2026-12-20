@@ -474,3 +474,9 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 ### v202 – Neues Zufall-Cover von Timon (20.12.2026)
 - Zufall-Cover = Timons fertiges Bild (`docs/cover-entwuerfe/zufall-v202-original.jpg`): Neon-Rahmen abgeschnitten, Schriftzug 8 % kleiner und etwas höher, damit er auf der Kachel ganz zu sehen ist. Englisch „RANDOM“ im selben Look nachgebaut.
 - Generator `docs/cover-entwuerfe/zufall-cover-v202.js`, Einbau `scripts/patch-v202.js`. Spielfarben (türkis/pink, v201) bleiben.
+
+### v203 – Zufall einfacher (20.12.2026)
+- Keine Umschalt-Leiste mehr im Spiel (Glücksrad oder Pickr wählt man im Menü), kein Stift- und kein „Drehen“-Knopf: man tippt aufs Rad.
+- Umschalter „Spieler | Eigene Felder“ mittig und gleich breit; nochmal tippen öffnet Spieler bzw. Felder zum Bearbeiten.
+- Ergebnis: Name in der Spielerfarbe, darunter im selben Feld „ausgewählt“. Pickr im Menü mit Handy-Symbol (Finger auf dem Display).
+- Patch `scripts/patch-v203.js`, Test `tf-zufall.js` angepasst (Rad antippen, Mitte, keine Leiste/Knöpfe).

@@ -9810,8 +9810,8 @@ try{var f0=JSON.parse(localStorage.getItem('tf_fav')||'[]');if(f0.indexOf(ZI)>=0
 var _hs=window.hsGo;window.hsGo=function hsGo(i){if(i===ZI){openZF();return}return _hs.apply(this,arguments)};
 
 /* ---------- Hilfe (?) ---------- */
-HELP.zf={get t(){return T('Zufall','Random')},g:'Ziel: Der Zufall wählt jemanden aus.',h:'<ol><li><b>Modus:</b> Oben schaltest du jederzeit zwischen Glücksrad und Pickr um.</li><li><b>Glücksrad:</b> Auf dem Rad stehen eure Namen. Tippe auf „Drehen“ oder die Mitte. Bei wem der Zeiger stehen bleibt, der ist dran. Mit „Eigene Felder“ schreibst du selbst, was auf dem Rad steht (z. B. Ja/Nein, Essen oder Aufgaben). Der Stift ✎ öffnet die Spieler bzw. die Felder.</li><li><b>Pickr:</b> Jeder legt einen Finger aufs Display und lässt ihn liegen. Nach ein paar Sekunden wird einer ausgewählt. Hebt jemand vorher den Finger, beginnt die Zeit neu.</li><li><b>Dreh-Knopf:</b> Neben dem „?“ drehst du das Rad für die Leute gegenüber.</li></ol>'};
-try{(I18N.help||(I18N.help={})).zf={g:'Goal: Let chance pick someone.',h:'<ol><li><b>Mode:</b> Switch between Wheel and Pickr at the top at any time.</li><li><b>Wheel:</b> Your names are on the wheel. Tap “Spin” or the center. Whoever the pointer stops at is up. With “Own fields” you write what is on the wheel yourself (e.g. yes/no, food or tasks). The pencil ✎ opens the players or the fields.</li><li><b>Pickr:</b> Everyone puts a finger on the screen and keeps it there. After a few seconds one is picked. If someone lifts their finger early, the timer starts again.</li><li><b>Rotate button:</b> Next to the “?” you turn the wheel for the people opposite you.</li></ol>'}}catch(e){}
+HELP.zf={get t(){return T('Zufall','Random')},g:'Ziel: Der Zufall wählt jemanden aus.',h:'<ol><li><b>Modus:</b> Im Menü wählst du Glücksrad oder Pickr.</li><li><b>Glücksrad:</b> Auf dem Rad stehen eure Namen. Tippe aufs Rad – bei wem der Zeiger stehen bleibt, der ist ausgewählt. Mit „Eigene Felder“ schreibst du selbst, was auf dem Rad steht (z. B. Ja/Nein, Essen oder Aufgaben). Tippe noch einmal auf „Spieler“ bzw. „Eigene Felder“, um sie zu bearbeiten.</li><li><b>Pickr:</b> Jeder legt einen Finger aufs Display und lässt ihn liegen. Nach ein paar Sekunden wird einer ausgewählt. Hebt jemand vorher den Finger, beginnt die Zeit neu.</li><li><b>Dreh-Knopf:</b> Neben dem „?“ drehst du das Rad für die Leute gegenüber.</li></ol>'};
+try{(I18N.help||(I18N.help={})).zf={g:'Goal: Let chance pick someone.',h:'<ol><li><b>Mode:</b> Choose Wheel or Pickr in the menu.</li><li><b>Wheel:</b> Your names are on the wheel. Tap the wheel – whoever the pointer stops at is selected. With “Own fields” you write what is on the wheel yourself (e.g. yes/no, food or tasks). Tap “Players” or “Own fields” again to edit them.</li><li><b>Pickr:</b> Everyone puts a finger on the screen and keeps it there. After a few seconds one is picked. If someone lifts their finger early, the timer starts again.</li><li><b>Rotate button:</b> Next to the “?” you turn the wheel for the people opposite you.</li></ol>'}}catch(e){}
 
 /* ---------- Panel ---------- */
 var BK='<svg class="bk" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5L9 12l6 6.5"/></svg>';
@@ -9819,7 +9819,7 @@ var RT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 var gm=document.createElement('div');gm.className='gm';gm.id='gm18';gm.dataset.v='su';
 gm.innerHTML='<div class="foam"><i class="sr" role="button" tabindex="0" onclick="zfBack()" style="font-style:normal;font-weight:900;font-size:16px">'+BK+'</i><b class="logo" id="zfLogo">Zufall</b><i class="sr rt" role="button" tabindex="0" id="zfRt">'+RT+'</i><i class="sr qm" role="button" onclick="showHelp(\'zf\')" style="font-style:normal;font-weight:900;font-size:14px">?</i></div>'+
 '<div class="vw su on" id="zf-su"><p class="one" id="zfOne"></p><div id="zfRows"></div><div class="bxh" id="zfMh"></div><div class="zfmg" id="zfMg"></div><div class="zfmn" id="zfMn"></div><button class="bt" id="zfGoS" onclick="zfStart()"></button></div>'+
-'<div class="zfv" id="zf-pl"><div class="zfseg" id="zfSeg" role="tablist"></div><div class="zfst" id="zfSt"></div></div>'+
+'<div class="zfv" id="zf-pl"><div class="zfst" id="zfSt"></div></div>'+
 '<div class="zfmd" id="zfMd"><div class="zfmb"><h4 id="zfMdT"></h4><p id="zfMdP"></p><div class="zffl" id="zfFl"></div><button class="bt g" id="zfAdd"></button><button class="bt" id="zfOk"></button></div></div>';
 var after=document.getElementById('gm15')||document.querySelector('#s0 > .gm:last-of-type');
 if(after&&after.parentNode)after.parentNode.insertBefore(gm,after.nextSibling);else document.getElementById('s0').appendChild(gm);
@@ -9833,7 +9833,7 @@ var $=function(id){return document.getElementById(id)};
 /* ---------- Zustand ---------- */
 var LS=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null};
 var Z={m:/^[wp]$/.test(LS('tf_zf_m')||'')?LS('tf_zf_m'):'w',src:LS('tf_zf_src')=='c'?'c':'p',ang:0,busy:false,rot:false,tok:0,timers:[]};
-var MODES=[['w','🎡','Glücksrad','Wheel'],['p','☝️','Pickr','Pickr']];
+var MODES=[['w','🎡','Glücksrad','Wheel'],['p','<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="zfPkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b78"/><stop offset="1" stop-color="#16163a"/></linearGradient><g id="zfPkF"><rect x="-2.9" y="-24" width="5.8" height="25.6" rx="2.9" fill="#fff" stroke="#8d97ab" stroke-width=".55"/><rect x="-1.6" y="-1.2" width="3.2" height="2.2" rx="1" fill="#e6e9f0"/></g></defs><rect x="5.5" y="1.5" width="21" height="29" rx="4.2" fill="#20222e" stroke="#fff" stroke-width="1.3"/><rect x="7.6" y="4.2" width="16.8" height="23.6" rx="2" fill="url(#zfPkS)"/><circle cx="12" cy="11" r="2.8" fill="none" stroke="#44b8ff" stroke-width="1.2"/><circle cx="20" cy="11.5" r="2.8" fill="none" stroke="#ff5cbc" stroke-width="1.2"/><circle cx="12.5" cy="21" r="2.8" fill="none" stroke="#35d46a" stroke-width="1.2"/><circle cx="20" cy="21" r="3.6" fill="#ffd21f" fill-opacity=".3"/><circle cx="20" cy="21" r="2.8" fill="none" stroke="#ffd21f" stroke-width="1.3"/><use href="#zfPkF" transform="translate(12 11.6) rotate(-14)"/><use href="#zfPkF" transform="translate(20.2 21.6) rotate(26)"/></svg>','Pickr','Pickr']];
 var ORD=[0,6,2,7,3,1,5,8,4,9];
 function pcols(n){var used={},out=[],i,k;for(i=0;i<n;i++){k=(typeof PLC!='undefined'&&PLC[i]!=null)?PLC[i]:-1;if(k>=0&&DLPAL[k]&&!used[k]){used[k]=1;out[i]=DLPAL[k][0]}}
  var free=ORD.filter(function(k){return !used[k]}),j=0;for(i=0;i<n;i++)if(!out[i]){out[i]=DLPAL[free.length?free[j%free.length]:ORD[i%ORD.length]][0];j++}return out}
@@ -9853,14 +9853,11 @@ function tx(){$('zfLogo').textContent=T('Zufall','Random');
  $('zfRows').innerHTML='<button type="button" class="plb" onclick="zfPl()"><span>👥 '+T('Spieler','Players')+'</span><b>'+PLY.length+'</b><i>›</i></button>';
  $('zfMg').innerHTML=MODES.map(function(m){return '<button class="bxc'+(Z.m==m[0]?' on':'')+'" data-m="'+m[0]+'"><i>'+m[1]+'</i>'+T(m[2],m[3]).replace('-','-<wbr>').replace(' ',' <wbr>')+'</button>'}).join('');
  $('zfMn').textContent={w:T('Dreh am Rad – bei wem es stehen bleibt, der ist dran.','Spin the wheel – whoever it stops at is up.'),p:T('Alle legen einen Finger aufs Display.','Everyone puts a finger on the screen.')}[Z.m];
- $('zfSeg').innerHTML=MODES.map(function(m){return '<button role="tab" data-m="'+m[0]+'"><i>'+m[1]+'</i>'+T(m[2],m[3])+'</button>'}).join('')+'<u></u>';
  $('zfRt').setAttribute('aria-label',T('Spielfeld drehen','Rotate board'));$('zfRt').title=T('Spielfeld drehen','Rotate board');
  var bk=gm.querySelector('.foam .sr');bk.setAttribute('aria-label',T('Zurück','Back'));gm.querySelector('.foam .qm').setAttribute('aria-label',T('Spielregeln','Rules'));
  segDraw()}
-function segDraw(){var k=MODES.map(function(m){return m[0]}).indexOf(Z.m);[].forEach.call($('zfSeg').querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.m==Z.m);b.setAttribute('aria-selected',b.dataset.m==Z.m)});
- var u=$('zfSeg').querySelector('u');if(u)u.style.transform='translateX('+(k*100)+'%)';gm.dataset.m=Z.m}
+function segDraw(){gm.dataset.m=Z.m}
 $('zfMg').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;Z.m=b.dataset.m;LS('tf_zf_m',Z.m);hap('sel');tx()});
-$('zfSeg').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b||b.dataset.m==Z.m)return;if(Z.busy){hap('warn');return}Z.m=b.dataset.m;LS('tf_zf_m',Z.m);hap('sel');segDraw();stage()});
 
 /* ---------- Öffnen / Schließen / Ansichten ---------- */
 function view(v){gm.dataset.v=v;$('zf-su').classList.toggle('on',v=='su');$('zf-pl').classList.toggle('on',v=='pl');rtPlace()}
@@ -9880,21 +9877,21 @@ window.addEventListener('resize',function(){if(gm.classList.contains('on')){rtPl
 function stage(){Z.tok++;clearT();Z.busy=false;pkReset(true);var st=$('zfSt');st.classList.toggle('zfr',Z.rot);
  if(Z.m=='w')wheelBuild();else pkBuild();rtPlace()}
 function layout(){var st=$('zfSt'),h=st.clientHeight;if(!h)return;
- if(Z.m=='w'){var S=Math.max(150,Math.min(st.clientWidth,250,h-30-58-46-18));var wh=st.querySelector('.zfwh');wh.style.setProperty('--S',S+'px');wh.style.setProperty('--H',Math.round(S*.26)+'px')}}
+ if(Z.m=='w'){var S=Math.max(150,Math.min(st.clientWidth,270,h-34-58-14));var wh=st.querySelector('.zfwh');wh.style.setProperty('--S',S+'px');wh.style.setProperty('--H',Math.round(S*.26)+'px')}}
 
 /* ===== Glücksrad ===== */
 var PTR='<svg viewBox="0 0 38 46"><path d="M19 44 L4 10 A16 16 0 1 1 34 10 Z" fill="#fdd340" stroke="#6b2f00" stroke-width="3"/><circle cx="19" cy="13" r="5" fill="#6b2f00"/></svg>';
 function wList(){if(Z.src=='c'){var f=fields();return f.map(function(x,i){return{n:x,c:DLPAL[ORD[i%ORD.length]][0]}})}return players()}
 function wheelBuild(){var st=$('zfSt');
- st.innerHTML='<div class="zfin zfcan zfwm"><div class="zfsrc"><div class="zfsg"><button data-s="p">👥 '+T('Spieler','Players')+'</button><button data-s="c">✏️ '+T('Eigene Felder','Own fields')+'</button></div><button class="zfedb" id="zfEd" aria-label="'+T('Bearbeiten','Edit')+'">✎</button></div>'+
+ st.innerHTML='<div class="zfin zfcan zfwm"><div class="zfsrc"><div class="zfsg"><button data-s="p">👥 '+T('Spieler','Players')+'</button><button data-s="c">✏️ '+T('Eigene Felder','Own fields')+'</button></div></div>'+
  '<div class="zfwh" id="zfWh"><div class="zfptr" id="zfPtr">'+PTR+'</div><div id="zfRot" contenteditable="false"></div><button class="zfhub" id="zfHub">'+T('DREH','SPIN')+'</button></div>'+
- '<div class="zfres" id="zfRes"></div><button class="bt" id="zfGo">'+T('Drehen','Spin')+'</button></div>';
+ '<div class="zfres" id="zfRes"></div></div>';
  srcDraw();layout();wDraw();resHint();
  st.querySelector('.zfsg').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b||Z.busy)return;if(b.dataset.s==Z.src){edit();return}Z.src=b.dataset.s;LS('tf_zf_src',Z.src);hap('sel');srcDraw();wDraw();resHint()});
- $('zfEd').onclick=function(){if(!Z.busy)edit()};$('zfGo').onclick=spin;$('zfHub').onclick=spin}
+ $('zfWh').onclick=spin}
 function srcDraw(){[].forEach.call($('zfSt').querySelectorAll('.zfsg button'),function(b){b.classList.toggle('on',b.dataset.s==Z.src)})}
 function edit(){if(Z.src=='c')fieldsOpen();else zfPl()}
-function resHint(){var r=$('zfRes');if(r)r.innerHTML='<span class="zfhint">'+(Z.src=='c'?T('Was sagt das Rad?','What will the wheel say?'):T('Wer ist dran?','Who is up?'))+'</span>'}
+function resHint(){var r=$('zfRes');if(r)r.innerHTML='<span class="zfhint">'+T('Tippe aufs Rad!','Tap the wheel!')+'</span>'}
 function pt(r,deg){var a=(deg-90)*Math.PI/180;return [r*Math.cos(a),r*Math.sin(a)]}
 function wDraw(){var L=Z.wl=wList(),n=L.length,a=360/n,R=150,h='<svg viewBox="-165 -165 330 330"><defs><radialGradient id="zfShine" r=".9"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><circle r="162" fill="#6b2f00"/><circle r="157" fill="none" stroke="#fdd340" stroke-width="9"/>';
  L.forEach(function(p,i){var A=pt(R,i*a),B=pt(R,(i+1)*a),mid=(i+.5)*a,d='M0 0 L'+A[0]+' '+A[1]+' A'+R+' '+R+' 0 '+(a>180?1:0)+' 1 '+B[0]+' '+B[1]+' Z';
@@ -9913,7 +9910,7 @@ function wDraw(){var L=Z.wl=wList(),n=L.length,a=360/n,R=150,h='<svg viewBox="-1
  rotSet()}
 function rotSet(){var r=$('zfRot');if(r)r.style.transform='rotate('+Z.ang+'deg)'}
 function spin(){if(Z.busy)return;Z.busy=true;var tok=++Z.tok,L=Z.wl,n=L.length,a=360/n,w=rnd(n);hap('med');
- $('zfGo').disabled=true;$('zfWh').classList.remove('done');[].forEach.call($('zfRot').querySelectorAll('.zfseg2'),function(s){s.classList.remove('win')});
+$('zfWh').classList.remove('done');[].forEach.call($('zfRot').querySelectorAll('.zfseg2'),function(s){s.classList.remove('win')});
  $('zfRes').innerHTML='<span class="zfhint">…</span>';
  var target=-(w+.5)*a+(Math.random()-.5)*a*.7,base=Z.ang+360*5;target=base+(((target-base)%360)+360)%360;
  var from=Z.ang,dur=4200+rnd(900),t0=performance.now(),last=-1,ptr=$('zfPtr'),wh=$('zfWh');wh.classList.add('spin');
@@ -9923,9 +9920,9 @@ function spin(){if(Z.busy)return;Z.busy=true;var tok=++Z.tok,L=Z.wl,n=L.length,a
   if(under!=last){if(last>=0){tick();ptr.classList.add('fl');setTimeout(function(){ptr.classList.remove('fl')},60)}last=under}
   if(t<1)requestAnimationFrame(step);else{wh.classList.remove('spin');Z.ang=((Z.ang%360)+360)%360;rotSet();wDone(w)}})(t0)}
 function wDone(w){var p=Z.wl[w],g=$('zfRot').querySelector('.zfseg2[data-i="'+w+'"]');if(g)g.classList.add('win');$('zfWh').classList.add('done');hap('ok');
- var sub=Z.src=='c'?T('Das Rad hat entschieden','The wheel has spoken'):T('ist dran!','is up!');
+ var sub=T('ausgewählt','selected');
  $('zfRes').innerHTML='<div class="zfpill" style="--c:'+p.c+';--ci:'+ink(p.c)+'"><span class="zfpn" style="display:block;white-space:nowrap;overflow:hidden" data-t="'+esc(p.n)+'"></span><small>'+sub+'</small></div>';
- var pn=$('zfRes').querySelector('.zfpn');fit(pn,26,12);Z.busy=false;$('zfGo').disabled=false;$('zfGo').textContent=T('Nochmal drehen','Spin again')}
+ var pn=$('zfRes').querySelector('.zfpn');fit(pn,26,12);Z.busy=false}
 
 /* Eigene Felder bearbeiten */
 function fieldsOpen(){Z.fe=fields().slice();$('zfMdT').textContent=T('Eigene Felder','Own fields');$('zfMdP').textContent=T('Was soll auf dem Rad stehen? 2 bis 12 Felder.','What should be on the wheel? 2 to 12 fields.');
@@ -10147,4 +10144,12 @@ addEventListener('resize',function(){setTimeout(function(){fit();logo()},200)});
 /* v201js: Hintergrund von „Zufall“ in Cover-Türkis (palSet liest GCOL beim Öffnen) */
 try{GCOL[window.ZF_I]=['#0f7882','#052a33']}catch(e){console.warn('v201',e)}
 </script>
+<style id="v203">
+/* v203 (20.12.2026): Zufall ohne Umschalt-Leiste/Stift/Drehen-Knopf (Rad antippen), Umschalter Spieler|Eigene Felder mittig und gleich breit, Pickr-Symbol Handy */
+#gm18 .zfsrc{height:36px;width:100%}
+#gm18 .zfsg{width:100%;max-width:268px;padding:3px;border-radius:17px;box-sizing:border-box}
+#gm18 .zfsg button{flex:1 1 0;min-width:0;height:30px;padding:0 3px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:3px;text-align:center;white-space:nowrap}
+#gm18 .zfwh{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gm18 .zfmg .bxc i svg{display:block;width:27px;height:27px;margin:-2px auto 0}
+</style>
 </body></html>
