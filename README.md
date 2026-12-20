@@ -464,4 +464,9 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v200 – Zufall-Cover in Pink, Englisch „RANDOM“ (20.12.2026)
 - Gelbe Schrift im Zufall-Cover ersetzt durch eigene pinke Schrift (Lilita One), höher gesetzt, damit sie auf der Kachel ganz zu sehen ist; Holzbretter darunter nachgezeichnet. Englisch hat ein eigenes Cover „RANDOM“.
-- Bauen: `docs/cover-entwuerfe/zufall-v200-cover.js`, Einbau `scripts/patch-v200.js`.
+- Bauen: `docs/cover-entwuerfe/zufall-cover-v201.js (frühere Fassung)`, Einbau `scripts/patch-v200.js`.
+
+### v201 – Zufall in den Cover-Farben, Schrift wie Duell (20.12.2026)
+- Spiel „Zufall“ wie die anderen Spiele in den Farben seines Covers: Hintergrund türkis, Titel und Knöpfe pink.
+- Cover-Schrift im Duell-Stil (schräg, Buchstaben hüpfen, dicke 3D-Kante) mit gelben Strahl-Strichen; DE „ZUFALL“, EN „RANDOM“.
+- Generator `docs/cover-entwuerfe/zufall-cover-v201.js`, Einbau `scripts/patch-v201.js`.

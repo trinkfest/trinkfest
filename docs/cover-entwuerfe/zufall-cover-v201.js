@@ -1,4 +1,4 @@
-/* Zufall-Cover v200: Timons Bild, gelbe Schrift ersetzt durch eigene pinke Schrift (DE ZUFALL / EN RANDOM), höher gesetzt.
+/* Zufall-Cover v201 (Schrift wie Duell, gelbe Striche), vorher v200: Timons Bild, gelbe Schrift ersetzt durch eigene pinke Schrift (DE ZUFALL / EN RANDOM), höher gesetzt.
    node zcover.js <quelle.jpg> <TEXT> <ziel.png>   (Repo-Ordner als cwd, für Schrift + playwright-core) */
 const { chromium } = require(process.cwd() + '/node_modules/playwright-core');
 const fs = require('fs');
@@ -23,25 +23,31 @@ const im=new Image();im.onload=async()=>{await document.fonts.load('100px "Lilit
  x.restore();
  /* Schrift */
  const s=document.getElementById('s'),NS='http://www.w3.org/2000/svg';
- s.innerHTML='<defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6ee"/><stop offset=".28" stop-color="#ff7cc6"/><stop offset=".62" stop-color="#ff2f9e"/><stop offset="1" stop-color="#d40f7c"/></linearGradient>'+
+ s.innerHTML='<defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc4e6"/><stop offset=".35" stop-color="#ff6cc0"/><stop offset=".7" stop-color="#ff2196"/><stop offset="1" stop-color="#c80c72"/></linearGradient>'+
  '<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
  '<filter id="gl" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="22"/></filter><filter id="sg" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g id="t"></g>';
  const g=s.querySelector('#t');
  const mk=(attrs)=>{const e=document.createElementNS(NS,'text');e.textContent=T;e.setAttribute('x',750);e.setAttribute('text-anchor','middle');e.setAttribute('font-family','Lilita One');for(const k in attrs)e.setAttribute(k,attrs[k]);g.appendChild(e);return e};
- /* Größe: Breite max 1080, Höhe so, dass Unterkante bei ~1725 liegt */
- let fs=300;const probe=mk({'font-size':fs,y:0});let w=probe.getBBox().width;fs=Math.min(300,fs*1080/w);probe.remove();
- const base=1700;  /* Grundlinie, Unterkante inkl. Kante ca. base+28 */
- mk({'font-size':fs,y:base,fill:'#ff3aa8',filter:'url(#gl)',opacity:.75});
- for(let d=26;d>0;d-=2)mk({'font-size':fs,y:base+d,fill:d>20?'#3a0420':'#7a0c48',stroke:d>20?'#3a0420':'#7a0c48','stroke-width':22,'stroke-linejoin':'round'});
- mk({'font-size':fs,y:base,fill:'#fff',stroke:'#fff','stroke-width':22,'stroke-linejoin':'round'});
- mk({'font-size':fs,y:base,fill:'url(#pf)',stroke:'#b00a66','stroke-width':3});
- mk({'font-size':fs,y:base,fill:'url(#hl)'});
+ /* Wie das Duell-Cover: schräg, Buchstaben hüpfen leicht, dicke dunkle Kontur, tiefe 3D-Kante mit Verlauf, Glanz */
+ const n=T.length,ROT=[-3,2,-2,3,-3,2,-2,3].slice(0,n),OFF=[4,-8,3,-9,4,-5,6,-6].slice(0,n);
+ g.setAttribute('transform','translate(750 1600) skewX(-7) translate(-750 -1600)');
+ const mk2=(y,attrs,dx0)=>{const e=mk(attrs);e.setAttribute('y',y);e.setAttribute('dy',OFF.map((o,i)=>o-(i?OFF[i-1]:0)).join(' '));e.setAttribute('rotate',ROT.join(' '));if(dx0)e.setAttribute('x',750+dx0);return e};
+ let fs=330;const probe=mk2(0,{'font-size':fs});let w=probe.getBBox().width;fs=Math.min(330,fs*1000/w);probe.remove();
+ const base=1668,D=50,dx=.14,OUT='#3d0522';
+ const mix=(t)=>{const A=[255,70,170],B=[110,8,62];return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
+ mk2(base+24,{'font-size':fs,fill:'#ff3aa8',filter:'url(#gl)',opacity:.7});
+ for(let d=D;d>=0;d-=2)mk2(base+d,{'font-size':fs,fill:OUT,stroke:OUT,'stroke-width':38,'stroke-linejoin':'round'},d*dx);
+ for(let d=D-6;d>=2;d-=2){const c=mix(d/(D-6));mk2(base+d,{'font-size':fs,fill:c,stroke:c,'stroke-width':12,'stroke-linejoin':'round'},d*dx)}
+ mk2(base,{'font-size':fs,fill:'#ffe6f4',stroke:'#ffe6f4','stroke-width':12,'stroke-linejoin':'round'});
+ mk2(base,{'font-size':fs,fill:'url(#pf)'});
+ mk2(base,{'font-size':fs,fill:'url(#hl)'});
  const bb=g.getBBox();
- /* kleine Glanz-Striche links und rechts */
- let sp='';const L=bb.x-18,R=bb.x+bb.width+18,cy=base-fs*.36;
- [[-40,-58,-92],[0,-8,-100],[40,42,-92]].forEach(([dy,dy2,dx])=>{sp+='<path d="M'+L+' '+(cy+dy)+' L'+(L+dx)+' '+(cy+dy2)+'" stroke="#ffd1ec" stroke-width="12" stroke-linecap="round" filter="url(#sg)"/>';
-   sp+='<path d="M'+R+' '+(cy+dy)+' L'+(R-dx)+' '+(cy+dy2)+'" stroke="#ffd1ec" stroke-width="12" stroke-linecap="round" filter="url(#sg)"/>'});
- g.insertAdjacentHTML('beforeend',sp);
+ /* gelbe Strahl-Striche oben links und rechts, wie bei Duell */
+ let sp='';const L=bb.x+70,R=bb.x+bb.width-70,cy=bb.y+20;
+ const ray=(x1,y1,x2,y2,w)=>{const ang=Math.atan2(y2-y1,x2-x1),nx=-Math.sin(ang)*w,ny=Math.cos(ang)*w;
+   return '<path d="M'+(x1+nx*.25)+' '+(y1+ny*.25)+' L'+(x2+nx)+' '+(y2+ny)+' L'+(x2-nx)+' '+(y2-ny)+' L'+(x1-nx*.25)+' '+(y1-ny*.25)+' Z" fill="#ffd21f" stroke="'+OUT+'" stroke-width="8" stroke-linejoin="round"/>'};
+ [[-8,-22,-24,-118,16],[-34,-6,-108,-70,15],[-48,26,-138,8,13]].forEach(([dx1,dy1,dx2,dy2,w])=>{sp+=ray(L+dx1,cy+dy1,L+dx2,cy+dy2,w);sp+=ray(R-dx1,cy+dy1,R-dx2,cy+dy2,w)});
+ g.insertAdjacentHTML('afterbegin',sp);
  window.BB=[bb.x,bb.y,bb.width,bb.height,fs];window.done=1};
 im.src=${JSON.stringify(img)};
 </script></body></html>`;

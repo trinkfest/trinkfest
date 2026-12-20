@@ -1,6 +1,6 @@
 /* patch v200 (20.12.2026): Zufall-Cover mit pinker Schrift, höher gesetzt (ganz sichtbar auf der Kachel);
    Englisch eigenes Cover „RANDOM“. Bilder: docs/cover-entwuerfe/zufall-v200.webp + zufall-v200-en.webp
-   (gebaut mit docs/cover-entwuerfe/zufall-v200-cover.js aus zufall-v199-original.jpg).
+   (gebaut mit docs/cover-entwuerfe/zufall-cover-v201.js (frühere Fassung) aus zufall-v199-original.jpg).
    node scripts/patch-v200.js index.html [weitere.html …]  – idempotent, meldet „NICHT GEFUNDEN“. */
 const fs = require('fs'), path = require('path');
 const D = path.join(__dirname, '..', 'docs', 'cover-entwuerfe');
