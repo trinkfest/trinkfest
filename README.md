@@ -470,3 +470,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Spiel „Zufall“ wie die anderen Spiele in den Farben seines Covers: Hintergrund türkis, Titel und Knöpfe pink.
 - Cover-Schrift im Duell-Stil (schräg, Buchstaben hüpfen, dicke 3D-Kante) mit gelben Strahl-Strichen; DE „ZUFALL“, EN „RANDOM“.
 - Generator `docs/cover-entwuerfe/zufall-cover-v201.js`, Einbau `scripts/patch-v201.js`.
+
+### v202 – Neues Zufall-Cover von Timon (20.12.2026)
+- Zufall-Cover = Timons fertiges Bild (`docs/cover-entwuerfe/zufall-v202-original.jpg`): Neon-Rahmen abgeschnitten, Schriftzug 8 % kleiner und etwas höher, damit er auf der Kachel ganz zu sehen ist. Englisch „RANDOM“ im selben Look nachgebaut.
+- Generator `docs/cover-entwuerfe/zufall-cover-v202.js`, Einbau `scripts/patch-v202.js`. Spielfarben (türkis/pink, v201) bleiben.
