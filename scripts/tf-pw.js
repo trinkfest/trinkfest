@@ -21,11 +21,12 @@ function serve() {
 async function open(o = {}) {
   const srv = await serve(), port = srv.address().port;
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.dpr || 1 });
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
   page.on('console', m => { if (m.type() == 'error' && !/Failed to load resource|navigator\.vibrate/.test(m.text())) errs.push(m.text()) });
   if (o.clock) await page.clock.install();
+  if (o.init) await page.addInitScript(o.init);
   await page.addInitScript(() => { try { localStorage.setItem('tf_age', '1'); localStorage.setItem('tf18', '1') } catch (e) { } });
   await page.goto(`http://localhost:${port}/index.html`);
   if (o.clock) await page.clock.runFor(5000); else await page.waitForTimeout(4500);

@@ -483,3 +483,10 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v204 – Pickr-Hinweis mit Handy-Symbol (20.12.2026)
 - Im Pickr-Spiel zeigt der Hinweis „Alle einen Finger aufs Display!“ jetzt das Handy-Symbol aus dem Menü statt ☝️. Patch `scripts/patch-v204.js`.
+
+### v205 – Stabilität: weniger Abstürze auf dem iPhone (20.12.2026)
+- Ursache der Abstürze mit Neuladen: iOS beendet die Web-Ansicht, wenn sie zu viel Speicher braucht (besonders, während Vollbild-Werbung läuft); Capacitor lädt sie dann neu.
+- Geschlossene Spiele werden nicht mehr unsichtbar mitgezeichnet, ihre Animationen ruhen; die Startseite ruht, solange ein Spiel offen ist. Gemessen: im Spiel 98 → 25 Grafik-Ebenen, ca. 135 → 52 MB Grafikspeicher (Air Hockey 113 → 30 MB).
+- Englisch: Speicherleck der Übersetzung behoben. Rahmenfarbe der Cover: keine 130-KB-Merker mehr im DOM.
+- Nach einem Absturz: kein Intro, dasselbe Spiel geht wieder auf (Spieler bleiben), Hinweis „App wurde neu geladen“. Abstürze werden gezählt, mit „Werbung lief ja/nein“ (5x auf die Versionsnummer tippen).
+- Neue Tests: `npm run -s stress` (Speicher/Listener/Timer über mehrere Runden), `npm run -s layers` (Grafik-Ebenen je Bildschirm). Patch `scripts/patch-v205.js`.

@@ -3840,7 +3840,7 @@ i18AT.forEach(a=>{if(r.hasAttribute(a))i18at(r,a)});
 const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;
 while(n=w.nextNode()){if(n.nodeType===3){const p=n.parentNode.nodeName;if(p!='SCRIPT'&&p!='STYLE')i18tx(n)}else i18AT.forEach(a=>{if(n.hasAttribute(a))i18at(n,a)})}}
 function i18Back(){i18N.forEach((o,n)=>{if(n.isConnected&&n.nodeValue===o.out)n.nodeValue=o.src});i18N.clear();i18A.forEach((m,e)=>{for(const a in m)if(e.getAttribute(a)===m[a].out)e.setAttribute(a,m[a].src)});i18A.clear()}
-new MutationObserver(ms=>{if(LANG!='en'&&MODE!='cards')return;for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(i18el);else if(m.type==='characterData')i18tx(m.target);else if(m.type==='attributes')i18at(m.target,m.attributeName)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:i18AT});
+new MutationObserver(ms=>{if(LANG!='en'&&MODE!='cards')return;if((window.__i18pc=(window.__i18pc||0)+1)>200){window.__i18pc=0;i18N.forEach((o,n)=>{if(!n.isConnected)i18N.delete(n)});i18A.forEach((m,e)=>{if(!e.isConnected)i18A.delete(e)})}for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(i18el);else if(m.type==='characterData')i18tx(m.target);else if(m.type==='attributes')i18at(m.target,m.attributeName)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:i18AT});
 function refreshText(){i18Back();if(LANG=='en'||MODE=='cards')i18el(document.body)}
 function syncLang(){const a=document.getElementById('lgDe'),b=document.getElementById('lgEn'),c=document.getElementById('lgCur');if(a)a.classList.toggle('on',LANG!='en');if(b)b.classList.toggle('on',LANG=='en');if(c)c.textContent=LANG=='en'?'English':'Deutsch';try{mbRow()}catch(e){}}
 function pickLang(l){setLang(l);setTimeout(()=>view11('main'),180)}
@@ -6912,8 +6912,8 @@ html .ht:not(.hn){outline:0!important;box-shadow:0 0 9px 1px color-mix(in srgb,v
 </style>
 <script id="v150js">/* v150: Rahmenfarbe = Hintergrundfarbe des Covers (aus dem Bild gelesen, zwischengespeichert) */
 (function(){try{var C={},T=0;
-function col(im){var k=im.currentSrc||im.src;if(C[k])return C[k];try{var c=document.createElement('canvas'),w=im.naturalWidth,h=im.naturalHeight;if(!w)return null;c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0);var R=0,G=0,B=0,n=0;[[.3,.1],[.7,.1],[.5,.05],[.2,.2],[.8,.2]].forEach(function(p){var d=x.getImageData(Math.round(p[0]*w)-3,Math.round(p[1]*h)-3,6,6).data;for(var j=0;j<d.length;j+=4){R+=d[j];G+=d[j+1];B+=d[j+2];n++}});return C[k]='rgb('+Math.round(R/n)+','+Math.round(G/n)+','+Math.round(B/n)+')'}catch(e){return null}}
-function run(){T=0;document.querySelectorAll('.ht .hcv img').forEach(function(im){var t=im.closest('.ht');if(!t||t.dataset.g150===(im.currentSrc||im.src))return;function go(){var c=col(im);if(c){t.style.setProperty('--g',c);t.dataset.g150=im.currentSrc||im.src}}if(im.complete)go();else im.addEventListener('load',go,{once:true})})}
+function k150(im){var s=im.currentSrc||im.src||'';return s.length+':'+s.slice(-40)}function col(im){var k=k150(im);if(C[k])return C[k];try{var c=document.createElement('canvas'),w=im.naturalWidth,h=im.naturalHeight;if(!w)return null;c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0);var R=0,G=0,B=0,n=0;[[.3,.1],[.7,.1],[.5,.05],[.2,.2],[.8,.2]].forEach(function(p){var d=x.getImageData(Math.round(p[0]*w)-3,Math.round(p[1]*h)-3,6,6).data;for(var j=0;j<d.length;j+=4){R+=d[j];G+=d[j+1];B+=d[j+2];n++}});c.width=c.height=0;return C[k]='rgb('+Math.round(R/n)+','+Math.round(G/n)+','+Math.round(B/n)+')'}catch(e){return null}}
+function run(){T=0;document.querySelectorAll('.ht .hcv img').forEach(function(im){var t=im.closest('.ht');if(!t||t.dataset.g150===k150(im))return;function go(){var c=col(im);if(c){t.style.setProperty('--g',c);t.dataset.g150=k150(im)}}if(im.complete)go();else im.addEventListener('load',go,{once:true})})}
 new MutationObserver(function(){if(!T)T=setTimeout(run,60)}).observe(document.body,{childList:true,subtree:true});run()}catch(e){console.error('v150',e)}})();
 </script>
 <style id="v151">/* v151 (26.11.): nur noch Party-Modus (Schalter weg), violetter Hintergrund mit Gold als Komplementaerfarbe, untere Leiste als schmale Pille */
@@ -10156,4 +10156,60 @@ try{GCOL[window.ZF_I]=['#0f7882','#052a33']}catch(e){console.warn('v201',e)}
 /* v204 (20.12.2026): Pickr-Hinweis mit Handy-Symbol statt ☝️ */
 #gm18 .zfhph svg{display:block;width:74px;height:74px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 </style>
+<style id="v205">
+/* v205 (20.12.2026): Stabilität – geschlossene Spiel-Seiten nach dem Wegfahren unsichtbar (werden nicht mehr gezeichnet), ihre Animationen ruhen; Startseite ruht, solange ein Spiel offen ist */
+@keyframes v205h{to{visibility:hidden}}
+.gm:not(.on){animation:v205h 0s linear .5s forwards}
+.gm:not(.on) *,.gm:not(.on) *::before,.gm:not(.on) *::after{animation-play-state:paused!important}
+#s0:has(.gm.on) #home{animation:v205h 0s linear .6s forwards}
+#s0:has(.gm.on) #home *,#s0:has(.gm.on) #home *::before,#s0:has(.gm.on) #home *::after{animation-play-state:paused!important}
+</style>
+<script id="v205js">
+/* v205js: Absturz-Erkennung + zurück ins Spiel. iOS beendet bei Speichermangel die Web-Ansicht, Capacitor lädt sie neu.
+   Herzschlag alle 5 s in localStorage (tf_alive: Zeit, offenes Spiel, sichtbar). Beim Start: letzter Herzschlag frisch -> neu geladen.
+   Zählt Abstürze in tf_crash (max. 20, mit „Werbung lief“), Anzeige über die Werbe-Diagnose (5x Versionsnummer). */
+(function(){try{
+var K='tf_alive',now=Date.now(),last=null,adOn=0,CR=[];
+try{last=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+try{adOn=+localStorage.getItem('tf_adon')||0}catch(e){}
+try{CR=JSON.parse(localStorage.getItem('tf_crash')||'[]');if(!Array.isArray(CR))CR=[]}catch(e){CR=[]}
+var OPEN={gm:'openG',gm2:'openR',gm3:'openB',gm4:'openA',gm5:'openZ',gm6:'openE',gm7:'openS',gm8:'openT',gm9:'openW',gm10:'openK',gm13:'openQ',gm14:'openBus',gm15:'openD',gm16:'openWF',gm17:'openKC',gm18:'openZF',gm19:'openPP'};
+var nat=false;try{nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){}
+function cur(){var g=document.querySelector('.gm.on');return g&&OPEN[g.id]?g.id:''}
+var lastG=null,gone=false;
+function beat(){if(gone)return;var g=cur();lastG=g;try{localStorage.setItem(K,JSON.stringify({t:Date.now(),g:g,v:document.visibilityState=='hidden'?0:1}))}catch(e){}}
+var gap=last&&last.t?now-last.t:1e12;
+/* Absturz: letzter Herzschlag < 90 s alt und die Seite wurde nicht normal verlassen (pagehide setzt clean).
+   Sonst zurück ins Spiel, wenn eines offen war und es < 10 min her ist (z. B. im Hintergrund von iOS beendet). */
+var crash=!!(last&&!last.clean&&gap<90000),bgKill=!crash&&!!(last&&last.g&&gap<600000);
+if(crash||bgKill){
+ if(crash&&nat){var rec={t:now,g:last.g||'',ad:adOn&&now-adOn<300000?1:0};CR.push(rec);if(CR.length>20)CR=CR.slice(-20);
+  try{localStorage.setItem('tf_crash',JSON.stringify(CR))}catch(e){}
+  try{adLg('Neustart nach Absturz'+(rec.ad?' (Werbung lief)':'')+(rec.g?' in '+rec.g:''))}catch(e){}}
+ window.TF_RECOVER={g:last.g||'',crash:crash};
+ var fn=last.g&&OPEN[last.g];
+ if(fn){
+  /* Startanimation überspringen (v154 hört auf pointerdown) */
+  var skip=function(){var R=document.getElementById('tfb');if(R)try{R.dispatchEvent(new Event('pointerdown',{cancelable:true}))}catch(e){}};
+  skip();setTimeout(skip,60);
+  setTimeout(function(){try{if(!document.querySelector('.gm.on')&&typeof window[fn]=='function'){window[fn]();
+   try{toast(LANG=='en'?'App was reloaded – back to your game':'App wurde neu geladen – weiter geht’s')}catch(e){}}}catch(e){console.warn('v205 zurück',e)}},700)}
+}
+try{localStorage.removeItem('tf_adon')}catch(e){}
+beat();setInterval(beat,5000);
+document.addEventListener('visibilitychange',beat);
+window.addEventListener('pagehide',function(){gone=true;try{localStorage.setItem(K,JSON.stringify({t:Date.now(),g:cur(),v:0,clean:1}))}catch(e){}});
+/* Spielwechsel sofort merken */
+try{var mo=new MutationObserver(function(){if(cur()!==lastG)beat()});document.querySelectorAll('.gm').forEach(function(g){mo.observe(g,{attributes:true,attributeFilter:['class']})})}catch(e){}
+/* Werbung: merken, solange eine Vollbild-Werbung läuft */
+try{var AM=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.AdMob;if(AM&&AM.addListener){
+ AM.addListener('interstitialAdShowed',function(){try{localStorage.setItem('tf_adon',String(Date.now()))}catch(e){}});
+ ['interstitialAdDismissed','interstitialAdFailedToShow'].forEach(function(n){AM.addListener(n,function(){try{localStorage.removeItem('tf_adon')}catch(e){}})})}}catch(e){}
+/* Diagnose (5x Versionsnummer): Abstürze anhängen */
+if(typeof window.adDbg=='function'){var _d=window.adDbg;window.adDbg=function(){var r=_d.apply(this,arguments);try{if(ts.classList.contains('on')&&/^Ads:/.test(ts.textContent)&&!/Abstürze/.test(ts.textContent)){var a=CR.filter(function(x){return x.ad}).length,l=CR[CR.length-1];
+ ts.textContent+=' | Abstürze: '+CR.length+' (davon während Werbung: '+a+')'+(l?' letzter '+new Date(l.t).toLocaleString().slice(0,17)+(l.g?' in '+l.g:''):'')}}catch(e){}return r}}
+window.addEventListener('pageshow',function(e){if(e.persisted){gone=false;beat()}});
+window.tfCrashes=function(){return CR.slice()};
+}catch(e){console.warn('v205js',e)}})();
+</script>
 </body></html>
