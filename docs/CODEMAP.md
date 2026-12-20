@@ -26,20 +26,20 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm15` | Duell (17 Minispiele in DLRUN) | dl…, DL… | 2153 | `dlPlay` 4034, 6290 · `dlEnd` 4042 · `dlAfterGame` 4122 · `dlFsCount` 4050, 7460 · `dlResV` 1871, 6456, 9530 · `dlT` 4067 |
 | `#gm16` | Würfelfieber | wf… | 2017 | `wfStart` 4881 · `wfRoll` 4906 |
 | `#gm17` | Kartenchaos (online) | kc… | 2025 | `kcHostGo` 4949 · `kcJoinGo` 4951 · `kcStartO` 4990 · `kcNext` 4988 · `kcTake` 4986 |
-| `#gm18` | Zufall (Glücksrad, Slot, Pickr) | zf…, pk… | – | `openZF` 9895 · `spin` 9944 · `pull` 8864, 10003 · `pkPick` 10044 |
-| `#gm19` | Pass the Phone | pp… | – | `openPP` 10178 · `ppStart` 10162 · `ppDrank` 10165 · `ppBack` 10171 |
+| `#gm18` | Zufall (Glücksrad, Pickr) | zf…, pk… | – | `openZF` 9867 · `spin` 9915 · `pull` 8864 · `pkPick` 9965 |
+| `#gm19` | Pass the Phone | pp… | – | `openPP` 10099 · `ppStart` 10083 · `ppDrank` 10086 · `ppBack` 10092 |
 | `#gm11` | Einstellungen |  | 2071 | `view11` 2642 · `hapToggle` 5317 · `sndToggle` 5422 · `pfSave` 3858 |
 | `#gm12` | Anmelden | au…, auth… | 2111 | `authEmail` 2670 · `authOAuth` 2666 · `auMode` 2664 |
 
 **Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4155 · `tug` 4193 · `hockey` 4211, 7298, 9569 · `trace` 4324, 7423 · `simon` 4354 · `bomb` 4413, 6293 · `stop` 4432, 6306, 7461 · `circle` 4457, 6291 · `four` 4474, 6373, 7036, 7473 · `ttt` 4496, 9238 · `flag` 4679, 7541 · `cap` 4680, 7542, 9243 · `rps` 4688, 7431, 9227 · `arm` 4689, 6392, 7464 · `exen` 4693, 6434 · `where` 4783 · `blink` 9516
 
 ## Globale Bausteine
-- **Startseite / Navigation:** `hub` 2322, 8541 · `hmDraw` 2183 · `hsGo` 2341, 9835, 10195 · `pick` 2358, 3078, 5503, 9435, 10147 · `openG` 3502 · `closeG` 3503, 8891 · `hSet` 2327 · `showHelp` 3384, 8895, 9458
+- **Startseite / Navigation:** `hub` 2322, 8541 · `hmDraw` 2183 · `hsGo` 2341, 9810, 10116 · `pick` 2358, 3078, 5503, 9435, 10068 · `openG` 3502 · `closeG` 3503, 8891 · `hSet` 2327 · `showHelp` 3384, 8895, 9458
 - **Modus Party/Normal:** `setMode` 2186 · `tfSw` 5434 · `modeBanks` 3814 · `refreshText` 3844
 - **Sprache DE/EN:** `I18N` 3593 · `dlT` 4067
-- **Spieler (global):** `PLY` 4830 · `plBtn` 4838 · `plxH` 5222 · `plxOpen` 5235 · `plxBuild` 5225, 5722 · `plxClose` 5243, 9900
+- **Spieler (global):** `PLY` 4830 · `plBtn` 4838 · `plxH` 5222 · `plxOpen` 5235 · `plxBuild` 5225, 5722 · `plxClose` 5243, 9872
 - **Ton / Vibration / Stimme:** `TFSnd` 5410 · `TFS` 5419 · `TFH` 5312 · `tfVoice` 5456 · `tfVoiceN` 5457, 5603 · `tfBeep` 5602
-- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3585, 5153, 6743, 8876, 9185, 9263, 9871, 10150
+- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3585, 5153, 6743, 8876, 9185, 9263, 9845, 10071
 - **Premium / Werbung:** `openPW` 3398 · `proDraw` 3396, 5851
 
 ## Änderungsblöcke (vNNN, neueste unten)
@@ -213,10 +213,10 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v195js` | 9498 | v195js (Block 46): Duell-Minispiel „Blinzel-Verbot“ (in echt), Verlierer trinkt 3 Schlücke |
 | `v196` | 9554 | Block 47 (v196): Duell-Minispiele |
 | `v196js` | 9565 | v196js (Block 47): Duell-Minispiele |
-| `v197` | 9692 | v197 (Block 48, 18.12.2026): neues Spiel „Zufall“ (#gm18) – Glücksrad, Slot-Maschine, Pickr. Alles auf #gm18 begrenzt. |
-| `v197js` | 9814 | v197js (Block 48, 18.12.2026): neues Spiel „Zufall“ (#gm18) mit drei Modi, oben umschaltbar: Glücksrad (Spielernamen oder eigene Felder), Slot-Maschine (Wer |
-| `v198` | 10061 | v198 (Block 49): Pass the Phone (#gm19) – Pink/Magenta, Aufbau wie Wer würde eher |
-| `v198js` | 10084 | v198js (Block 49, 18.12.2026): neues Spiel „Pass the Phone“ – Panel #gm19, Spiel-Nr. 19 (G/GEN/CVB/HMS/HBO/HALLA/HR). Aufbau wie „Wer würde eher“ (#gm9, nur |
+| `v197` | 9692 | v197 (Block 48, 18.12.2026): neues Spiel „Zufall“ (#gm18) – Glücksrad, Pickr (Slot-Maschine seit v199 entfernt). Alles auf #gm18 begrenzt. |
+| `v197js` | 9789 | v197js (Block 48, 18.12.2026): neues Spiel „Zufall“ (#gm18) mit drei Modi, oben umschaltbar: Glücksrad (Spielernamen oder eigene Felder), Pickr (alle Finger |
+| `v198` | 9982 | v198 (Block 49): Pass the Phone (#gm19) – Pink/Magenta, Aufbau wie Wer würde eher |
+| `v198js` | 10005 | v198js (Block 49, 18.12.2026): neues Spiel „Pass the Phone“ – Panel #gm19, Spiel-Nr. 19 (G/GEN/CVB/HMS/HBO/HALLA/HR). Aufbau wie „Wer würde eher“ (#gm9, nur |
+| `v199` | 10124 | v199 (20.12.2026): „Zufall“ nur noch Glücksrad + Pickr (Slot-Maschine gelöscht, kein Trinkspiel: es wird nur jemand ausgewählt); neue Cover für Zufall + Pass |
 
-## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2525 (47×) · `dlT()` 4067 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4868 (21×) · `bpL()` 3146 (19×) · `dlLater()` 4141 (17×) · `bpBc()` 3202 (15×) · `dlBuzz()` 4139 (14×) · `plBtn()` 4838 (12×) · `plNames()` 4837 (12×) · `sqSet()` 2979 (12×) · `tfRound()` 3468 (11×) · `sqNetInit()` 3013 (11×) · `hBc()` 3071 (11×)
+_(Code-Karte fehlt – `graphify update analyse`)_

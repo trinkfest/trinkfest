@@ -456,3 +456,8 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Circle: dichterer Kreis (Züge bis Bruch ca. 2 → 7,5), gebrochener Kreis beendet das Spiel. Old Nick fragt nach jeder richtigen Karte neu; Ass ziehen mit kleinerem Stapel.
 - Duelle: neues Minispiel „Blinzel-Verbot“, „Setzt auf den Sieger“ unter der VS-Kachel, flüssigeres Air Hockey, Münzen-Punkte ohne Überlappung, Hauptstädte ca. 70 % Europa.
 - Neue Spiele: „Zufall“ (Glücksrad, Slot-Maschine, Pickr, `#gm18`) und „Pass the Phone“ (Spicy/Lustig/Peinlich, 193 Fragen, `#gm19`).
+
+### v199 – Neue Cover, „Zufall“ ohne Trinken (20.12.2026)
+- Neue Cover für „Zufall“ und „Pass the Phone“ (Bilder von Timon, Originale in `docs/cover-entwuerfe/*-v199-original.jpg`; der Neon-Rahmen im Bild ist abgeschnitten, den Rahmen zeichnet die App).
+- „Zufall“ ist kein Trinkspiel mehr: Slot-Maschine gelöscht, nur noch Glücksrad und Pickr. Beide wählen einfach jemanden aus („Anna ist dran!“, „Du bist dran!“). Eigene Felder starten mit Ja/Nein/Vielleicht statt Schlücken.
+- Patch `scripts/patch-v199.js`, Test `node scripts/tf-zufall.js` (DE/EN, Party/Normal, 390/375).
