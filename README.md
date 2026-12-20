@@ -461,3 +461,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Neue Cover für „Zufall“ und „Pass the Phone“ (Bilder von Timon, Originale in `docs/cover-entwuerfe/*-v199-original.jpg`; der Neon-Rahmen im Bild ist abgeschnitten, den Rahmen zeichnet die App).
 - „Zufall“ ist kein Trinkspiel mehr: Slot-Maschine gelöscht, nur noch Glücksrad und Pickr. Beide wählen einfach jemanden aus („Anna ist dran!“, „Du bist dran!“). Eigene Felder starten mit Ja/Nein/Vielleicht statt Schlücken.
 - Patch `scripts/patch-v199.js`, Test `node scripts/tf-zufall.js` (DE/EN, Party/Normal, 390/375).
+
+### v200 – Zufall-Cover in Pink, Englisch „RANDOM“ (20.12.2026)
+- Gelbe Schrift im Zufall-Cover ersetzt durch eigene pinke Schrift (Lilita One), höher gesetzt, damit sie auf der Kachel ganz zu sehen ist; Holzbretter darunter nachgezeichnet. Englisch hat ein eigenes Cover „RANDOM“.
+- Bauen: `docs/cover-entwuerfe/zufall-v200-cover.js`, Einbau `scripts/patch-v200.js`.

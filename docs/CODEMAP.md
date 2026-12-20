@@ -217,6 +217,6 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v197js` | 9789 | v197js (Block 48, 18.12.2026): neues Spiel „Zufall“ (#gm18) mit drei Modi, oben umschaltbar: Glücksrad (Spielernamen oder eigene Felder), Pickr (alle Finger |
 | `v198` | 9982 | v198 (Block 49): Pass the Phone (#gm19) – Pink/Magenta, Aufbau wie Wer würde eher |
 | `v198js` | 10005 | v198js (Block 49, 18.12.2026): neues Spiel „Pass the Phone“ – Panel #gm19, Spiel-Nr. 19 (G/GEN/CVB/HMS/HBO/HALLA/HR). Aufbau wie „Wer würde eher“ (#gm9, nur |
-| `v199` | 10124 | v199 (20.12.2026): „Zufall“ nur noch Glücksrad + Pickr (Slot-Maschine gelöscht, kein Trinkspiel: es wird nur jemand ausgewählt); neue Cover für Zufall + Pass |
+| `v199` | 10124 | v200 (20.12.2026): Zufall-Cover mit pinker Schrift, EN-Cover „RANDOM“ (Bilder in CV_DE/CV_EN, v197js). |
 
 _(Code-Karte fehlt – `graphify update analyse`)_
