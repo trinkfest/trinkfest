@@ -1,4 +1,4 @@
-/* Test für das Spiel „Zufall“ (#gm18, Block 48 / v197, seit v199 ohne Slot/Trinken, seit v203 ohne Leiste/Knöpfe: Rad antippen).
+/* Test für das Spiel „Zufall“ (#gm18, Block 48 / v197, seit v199 ohne Slot/Trinken, seit v203 ohne Leiste/Knöpfe: Rad antippen; v214: Umschalter oben in der Kopfzeile, kein „Du bist dran!“).
    Öffnet die Kachel auf der Startseite, spielt Glücksrad (Spieler + eigene Felder) und Pickr
    (Pickr mit simulierten Mehrfach-Touches über CDP) und misst „Schrift über Kachelrand“ wie tf-textrand.js.
    npm run -s test-zufall [-- --only 390 --lang de --mode normal --shot pfad.png] */
@@ -38,7 +38,7 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     await meas('Glücksrad');
     const geo = await p.evaluate(() => { const r = e => e.getBoundingClientRect(), g = r(gm18), wh = r(zfWh), rs = r(zfRes), sc = r(document.querySelector('.zfsg')), bs = [...document.querySelectorAll('.zfsg button')].map(r);
       return { gb: g.bottom, rb: rs.bottom, wt: wh.top, sb: sc.bottom, S: wh.width, mid: Math.abs((sc.left + sc.right) / 2 - (g.left + g.right) / 2), bw: Math.abs(bs[0].width - bs[1].width), weg: !!(window.zfSeg || window.zfGo || window.zfEd) } });
-    ok(geo.rb <= geo.gb + 1 && geo.wt > geo.sb && geo.mid < 1.5 && geo.bw < 1 && !geo.weg && geo.S >= 200, tag + ': Glücksrad passt nicht ' + JSON.stringify(geo));
+    ok(geo.rb <= geo.gb + 1 && geo.wt > geo.sb && geo.mid < 1.5 && !geo.weg && geo.S >= 200, tag + ': Glücksrad passt nicht ' + JSON.stringify(geo));
     await p.evaluate(() => zfWh.click()); await t.run(5800);
     const r1 = await p.evaluate(() => { const e = document.querySelector('#zfRes .zfpill [data-t]'), sm = document.querySelector('#zfRes .zfpill small'); return e && sm && /^(ausgewählt|selected)$/.test(sm.textContent) && e.dataset.t });
     ok(r1 && NAMES.some(n => r1.includes(n)), tag + ': Glücksrad ohne Ergebnis ' + r1);
@@ -58,8 +58,8 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     /* Dreh-Knopf */
     await p.evaluate(() => zfRt.click()); await t.run(700);
     ok(await p.evaluate(() => /matrix\(-1/.test(getComputedStyle(document.querySelector('#zfSt .zfin')).transform)), tag + ': Dreh-Knopf dreht nicht');
-    const rtPos = await p.evaluate(() => { const q = document.querySelector('#gm18 .foam .qm').getBoundingClientRect(), b = zfRt.getBoundingClientRect(); return Math.abs(q.top - b.top) < 1.5 && b.right < q.left && b.width > 10 });
-    ok(rtPos, tag + ': Dreh-Knopf nicht neben dem ?');
+    const rtPos = await p.evaluate(() => { const q = document.querySelector('#gm18 .foam .qm').getBoundingClientRect(), b = zfRt.getBoundingClientRect(); return Math.abs(q.top - b.top) < 1.5 && Math.abs(b.left - q.left) < 1.5 && b.width > 10 });
+    ok(rtPos, tag + ': Dreh-Knopf nicht an der Stelle des ? (v214)');
     await p.evaluate(() => zfRt.click()); await t.run(600);
     /* v199: kein Slot, keine Trink-Texte, neues Cover */
     const v199 = await p.evaluate(() => { const t = gm18.textContent + document.getElementById('zfMn').textContent; const im = new Image(); im.src = document.querySelector('#tp0 .ht[onclick="hsGo(' + ZF_I + ')"] img').src;
@@ -87,7 +87,7 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     ok(mid.live == 2 && mid.win == 0, tag + ': Pickr nach Abheben ' + JSON.stringify(mid));
     await t.run(2600);
     const pr = await p.evaluate(() => ({ win: zfPk.querySelectorAll('.zff.win').length, out: zfPk.querySelectorAll('.zff.out').length, lbl: (zfPk.querySelector('.zfwl') || {}).textContent, spot: zfSpot.classList.contains('on') }));
-    ok(pr.win == 1 && pr.out == 1 && /^(Du bist dran!|You are up!)$/.test(pr.lbl) && pr.spot, tag + ': Pickr wählt nicht aus ' + JSON.stringify(pr));
+    ok(pr.win == 1 && pr.out == 1 && !pr.lbl && pr.spot /* v214: kein „Du bist dran!“ */, tag + ': Pickr wählt nicht aus ' + JSON.stringify(pr));
     await meas('Pickr Ergebnis');
     if (a.shot && W == 390 && lang == 'de') await p.screenshot({ path: a.shot.replace('.png', '-pickr.png') });
     await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
