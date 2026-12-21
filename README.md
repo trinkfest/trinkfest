@@ -509,3 +509,9 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Stufen Locker / Scharf / Hardcore, je 16 Wahrheiten + 16 Pflichten (DE/EN), Spielregeln (?), Zurück-Abfrage, Dreh-Knopf.
 - **Übergangscover** (Platzhalter, Generator `docs/cover-entwuerfe/wahrheit-cover-v207.js`), echtes Cover folgt von Timon.
 - Patch `scripts/patch-v207.js`, Test `node scripts/tf-wahrheit.js` (390×844 + 375×667, DE/EN).
+
+### v209 – Neue Cover: Boom, Wer würde eher?, Zungenbrecher (21.12.2026)
+- Timons neue Cover (glänzende 3D-Figuren am Holztisch) auf der Startseite, deutsch; Boom auch englisch. „Most likely to“ und „Tongue Twister“ behalten vorerst ihre englischen Cover.
+- Neon-Rahmen aus dem Bild geschnitten (die App zeichnet ihn selbst in der Cover-Farbe). Bei „Wer würde eher?“ ist der Schriftzug etwas kleiner und höher (`docs/cover-entwuerfe/wer-cover-v209.js`), sonst wäre er auf der Kachel angeschnitten.
+- Spielfarben passen schon zu den Covern, keine Änderung nötig.
+- Patch `scripts/patch-v209.js`, Bilder `docs/cover-entwuerfe/*-v209*`. Getestet: Startseite DE/EN 390×844 und 375×667 ohne JS-Fehler, `npm run -s wer`, `layers`.
