@@ -503,3 +503,9 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Keine Frage doppelt, auch nicht nach Neustart der App; erst wenn eine Kategorie ganz durch ist, fängt sie von vorn an.
 - Fragetext bleibt immer auf der Karte: jedes Wort wird gemessen, die Schrift wird bei Bedarf kleiner, Fallback für ältere iPhones.
 - Fragen-Liste `scripts/wer-fragen.js`, Patch `scripts/patch-v208.js`, Test `npm run -s wer` (alle Fragen DE/EN auf 390×844 bzw. `-- --size 375`).
+
+### v207 – Neues Spiel „Wahrheit oder Pflicht“ / „Truth or Dare“ (21.12.2026)
+- Spiel Nr. 20 (`#gm20`), Regel wie im Vorlage-Video „Double It“: Wahrheit oder Pflicht wählen, **Mach es** (1 Schluck verteilen) oder **Doppelt** (an einen anderen Spieler weitergeben, Einsatz 1 → 2 → 4 → 8 → Exen). Wer es macht, gewinnt – wer zuletzt verdoppelt hat, trinkt. Bei Exen kein Verdoppeln mehr, nur „Ablehnen = selbst exen“.
+- Stufen Locker / Scharf / Hardcore, je 16 Wahrheiten + 16 Pflichten (DE/EN), Spielregeln (?), Zurück-Abfrage, Dreh-Knopf.
+- **Übergangscover** (Platzhalter, Generator `docs/cover-entwuerfe/wahrheit-cover-v207.js`), echtes Cover folgt von Timon.
+- Patch `scripts/patch-v207.js`, Test `node scripts/tf-wahrheit.js` (390×844 + 375×667, DE/EN).
