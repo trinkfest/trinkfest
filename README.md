@@ -565,3 +565,6 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Pass the Phone: Die Frage-Karte geht nicht mehr bis zum Rand, rundum Luft; der „Getrunken“-Knopf ebenso.
 - Das „?“ steht nie mehr hinter dem Titel (alle drei Spiele): Ein alter Titel-Anpasser hat nach jedem Fingertipp die Titelgröße zurückgesetzt – auch der Grund, warum es bei Wahrheit oder Pflicht nach v215 noch passieren konnte. Titel jetzt einzeilig, auf Höhe des Zurück-Knopfs.
 - Patch `scripts/patch-v222.js`, neuer Test `node scripts/tf-titel.js` (mit echten Fingertipps), dazu `tf-pass.js`, `tf-wer.js`, `tf-wahrheit.js`, `tf-textrand.js`.
+
+### v223 – Zufall: Glücksrad in der Mitte (21.12.2026)
+- Das Glücksrad sitzt jetzt genau in der Bildschirmmitte. Die Kachel „Spieler“ ist bündig mit den Kacheln darunter, und die Finger im Pickr-Symbol sind oben nicht mehr abgeschnitten. Patch `scripts/patch-v223.json`.

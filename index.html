@@ -10882,7 +10882,7 @@ window.v218Go=function v218Go(){if(S.busy)return skip();if(!$('s218'))return;S.t
 #gm18 .zfwm .zfwh{margin-top:26px}
 </style>
 <script id="v221js">/* v221js: Lage des Zurück-Knopfs messen (aufgerufen in layout/pkBuild, v197js) */
-window.zfTop=function zfTop(gm){try{var b=gm.querySelector('.foam .sr');if(!b||!b.offsetHeight)return;gm.style.setProperty('--zt',b.offsetTop+'px');gm.style.setProperty('--zb',(b.offsetTop+b.offsetHeight)+'px')}catch(e){}};
+window.zfTop=function zfTop(gm){try{var b=gm.querySelector('.foam .sr');if(!b||!b.offsetHeight)return;gm.style.setProperty('--gh',gm.clientHeight+'px');gm.style.setProperty('--zt',b.offsetTop+'px');gm.style.setProperty('--zb',(b.offsetTop+b.offsetHeight)+'px')}catch(e){}};
 window.addEventListener('resize',function(){var g=document.getElementById('gm18');if(g&&g.classList.contains('on'))zfTop(g)});
 </script>
 <style id="v222">
@@ -10948,4 +10948,11 @@ try{document.fonts&&document.fonts.ready&&document.fonts.ready.then(function(){s
 addEventListener('resize',function(){setTimeout(all,60)});
 }catch(e){console.warn('v222js',e)}})();
 </script>
+<style id="v223">/* v223 (21.12.2026): Zufall – Glücksrad in der Bildschirmmitte (--gh = Höhe von #gm18 aus zfTop, 8px = Abstand der Spielfläche unter --zb), Spieler-Kachel bündig mit den Modus-Kacheln, Finger im Pickr-Symbol kürzer und nicht mehr abgeschnitten */
+#gm18 .zfwm .zfwh{margin-top:max(26px,calc(var(--gh,600px)/2 - var(--zb,68px) - 8px - var(--S,240px)/2))}
+#gm18 #zfRows .plb{margin-left:0;margin-right:0}
+#gm18 .zfmg .bxc i svg,#gm18 .zfph svg{overflow:visible}
+#zfPkF rect:first-child,#zfPk2F rect:first-child{y:-18px;height:19.6px}
+#zfPkF rect:first-child{y:-14px;height:15.6px}
+</style>
 </body></html>

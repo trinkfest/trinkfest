@@ -43,6 +43,8 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     const kopf = () => p.evaluate(() => { const R = e => e.getBoundingClientRect(), s = R(gm18.querySelector('.foam .sr')), g = gm18.querySelector('.foam .zfsg'), c = document.querySelector('#zfPtr path'), k = document.getElementById('zfPk');
       return { sr: s.bottom, st: R(zfSt).top, sg: g && Math.abs((R(g).top + R(g).bottom) / 2 - (s.top + s.bottom) / 2), sgb: g && R(g).bottom, ptr: c && R(c).top, pk: k && R(k).top, clip: c && getComputedStyle(c.closest('svg')).overflow } });
     const kw = await kopf();
+    const mit = await p.evaluate(() => { const g = gm18.getBoundingClientRect(), w = zfWh.getBoundingClientRect(), r = zfRes.getBoundingClientRect(); return { ab: Math.abs((w.top + w.bottom) / 2 - (g.top + g.bottom) / 2), frei: r.top - w.bottom } });
+    ok(mit.ab < 2 && mit.frei > 0, tag + ': Glücksrad nicht in der Bildschirmmitte ' + JSON.stringify(mit));
     ok(kw.st > kw.sr && kw.sg < 3 && kw.ptr > kw.sgb && kw.clip == 'visible', tag + ': Glücksrad überschneidet Kopfzeile ' + JSON.stringify(kw));
     await p.evaluate(() => zfWh.click()); await t.run(5800);
     const r1 = await p.evaluate(() => { const e = document.querySelector('#zfRes .zfpill [data-t]'), sm = document.querySelector('#zfRes .zfpill small'); return e && sm && /^(ausgewählt|selected)$/.test(sm.textContent) && e.dataset.t });
