@@ -34,12 +34,12 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 **Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4154 · `tug` 4192 · `hockey` 4210, 7297, 9711 · `trace` 4323, 7422 · `simon` 4353 · `bomb` 4412, 6292 · `stop` 4431, 6305, 7460 · `circle` 4456, 6290 · `four` 4473, 6372, 7035, 7472 · `ttt` 4495, 9237 · `flag` 4678, 7540 · `cap` 4679, 7541, 9242 · `rps` 4687, 7430, 9226 · `arm` 4688, 6391, 7463 · `exen` 4692, 6433 · `where` 4782 · `blink` 9658
 
 ## Globale Bausteine
-- **Startseite / Navigation:** `hub` 2322, 8540 · `hmDraw` 2183 · `hsGo` 2341, 9952, 10260, 10648 · `pick` 2358, 3077, 5502, 9577, 10206, 10570 · `openG` 3501 · `closeG` 3502, 8890 · `hSet` 2327 · `showHelp` 3383, 8894, 9600
+- **Startseite / Navigation:** `hub` 2322, 8540 · `hmDraw` 2183 · `hsGo` 2341, 9952, 10260, 10650 · `pick` 2358, 3077, 5502, 9577, 10206, 10572 · `openG` 3501 · `closeG` 3502, 8890 · `hSet` 2327 · `showHelp` 3383, 8894, 9600
 - **Modus Party/Normal:** `setMode` 2186 · `tfSw` 5433 · `modeBanks` 3813 · `refreshText` 3843
 - **Sprache DE/EN:** `I18N` 3592 · `dlT` 4066
 - **Spieler (global):** `PLY` 4829 · `plBtn` 4837 · `plxH` 5221 · `plxOpen` 5234 · `plxBuild` 5224, 5721 · `plxClose` 5242, 10011
 - **Ton / Vibration / Stimme:** `TFSnd` 5409 · `TFS` 5418 · `TFH` 5311 · `tfVoice` 5455 · `tfVoiceN` 5456, 5602 · `tfBeep` 5601
-- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3584, 5152, 6742, 8875, 9184, 9405, 9987, 10215, 10577
+- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3584, 5152, 6742, 8875, 9184, 9405, 9987, 10215, 10552, 10579
 - **Premium / Werbung:** `openPW` 3397 · `proDraw` 3395, 5850
 
 ## Änderungsblöcke (vNNN, neueste unten)
@@ -228,9 +228,10 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v208js` | 10366 | v208js (21.12.2026): Wer würde eher – englische Übersetzungen der Fragen, keine Wiederholung über Neustarts, Schrift schrumpft, bis jedes Wort ganz auf der K |
 | `v210` | 10401 | v210 (21.12.2026): Wahrheit oder Pflicht (#gm20) – Neon-Nacht: Wahrheit blau/violett, Pflicht pink/orange |
 | `v210js` | 10489 | v210js (21.12.2026): „Wahrheit oder Pflicht“ – Panel #gm20, Spiel-Nr. 20 (ersetzt v207js). Wahrheit/Pflicht wählen → MACH ES (1 Schluck verteilen) oder DOPPE |
-| `v212` | 10655 | v212 (21.12.2026): Wahrheit oder Pflicht – ohne „Wähle eine Karte“, Kette der Verdoppler unter der Schluck-Leiste |
-| `v214` | 10674 | v214 (21.12.2026): Zufall im Spiel – kein Titel/„?“, Umschalter Spieler/Eigene Felder oben mittig, Dreh-Knopf rechts, Deko nicht hinter der Kopfzeile |
-| `v214js` | 10687 | v214js (21.12.2026): Zufall – Umschalter Spieler/Eigene Felder aus der Spielfläche in die Kopfzeile (mittig) holen. Wird am Ende von wheelBuild/pkBuild (v197 |
+| `v212` | 10657 | v212 (21.12.2026): Wahrheit oder Pflicht – ohne „Wähle eine Karte“, Kette der Verdoppler unter der Schluck-Leiste |
+| `v214` | 10676 | v214 (21.12.2026): Zufall im Spiel – kein Titel/„?“, Umschalter Spieler/Eigene Felder oben mittig, Dreh-Knopf rechts, Deko nicht hinter der Kopfzeile |
+| `v214js` | 10689 | v214js (21.12.2026): Zufall – Umschalter Spieler/Eigene Felder aus der Spielfläche in die Kopfzeile (mittig) holen. Wird am Ende von wheelBuild/pkBuild (v197 |
+| `v215` | 10696 | v215 (21.12.2026): Wahrheit oder Pflicht – Titel einzeilig auf Höhe des Zurück-Knopfs, „?“ nie dahinter |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4066 (45×) · `toast()` 2354 (27×) · `c()` 5448 (23×) · `xL()` 4867 (21×) · `bpL()` 3145 (19×) · `dlLater()` 4140 (17×) · `bpBc()` 3201 (15×) · `dlBuzz()` 4138 (14×) · `plBtn()` 4837 (12×) · `plNames()` 4836 (12×) · `sqSet()` 2978 (12×) · `tfRound()` 3467 (11×) · `sqNetInit()` 3012 (11×) · `hBc()` 3070 (11×)
