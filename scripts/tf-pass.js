@@ -46,7 +46,7 @@ const measure = src.slice(src.indexOf('function measure'), src.indexOf('const GA
     const fitR = await ev(() => {
       const r = { n: 0, small: 0, hidden: 0, over: [] , min: 99 }, en = LANG == 'en' ? 1 : 0;
       PPQ.forEach(c => c.q.forEach(x => {
-        r.n++; ppQ.textContent = '… ' + x[en] + '.'; ppFit();
+        r.n++; ppQ.textContent = '… ' + x[en] + (/[.!?]$/.test(x[en]) ? '' : '.'); ppFit();
         const f = parseFloat(ppQ.style.fontSize || getComputedStyle(ppQ).fontSize); r.min = Math.min(r.min, f); if (f < 16) r.small++;
         if (ppMid.classList.contains('ppt')) r.hidden++;
         const m = ppMid, qb = ppQ.getBoundingClientRect(), cb = ppCard.getBoundingClientRect();
@@ -55,6 +55,17 @@ const measure = src.slice(src.indexOf('function measure'), src.indexOf('const GA
     say(!fitR.over.length, `Alle ${fitR.n} Fragen passen (kleinste Schrift ${fitR.min}px, ${fitR.small}× unter 16px, Hinweis ausgeblendet ${fitR.hidden}×) ${fitR.over.join(' | ')}`);
     const dr = await ev(async () => { const sl = ms => new Promise(r => setTimeout(r, ms)), seen = new Set(); for (let i = 0; i < 12; i++) { seen.add(ppQ.textContent); ppDrank(); await sl(260) } return { cnt: ppCnt.textContent, uniq: seen.size, nf: document.getElementById('pp-pl').classList.contains('nf') } });
     say(dr.uniq == 12 && dr.nf, `Getrunken ×12 → ${dr.cnt}, ${dr.uniq} verschiedene Fragen, Start-Hinweis weg`);
+    // v206: keine Wiederholung in der Sitzung – über neues Spiel und Neuladen hinweg, erst nach allen Fragen neu
+    const rp = await ev(async () => { const sl = ms => new Promise(r => setTimeout(r, ms)), tot = PPQ.reduce((n, c) => n + c.q.length, 0), seen = [];
+      localStorage.removeItem('tf_pp_seen'); ppStart(); await sl(30);
+      for (let i = 0; i < tot; i++) { seen.push(ppQ.textContent); if (i == 40) { ppStart(); await sl(10) } else { ppDrank(); await sl(200) } }
+      const dot = seen.filter(t => /[!?]\.$/.test(t)).length;
+      return { tot, uniq: new Set(seen).size, dot, store: JSON.parse(localStorage.getItem('tf_pp_seen')).s.length } });
+    say(rp.uniq == rp.tot && !rp.dot, `${rp.tot} Fragen am Stück (mit neuem Spiel dazwischen): ${rp.uniq} verschieden, gemerkt ${rp.store}, doppelte Satzzeichen ${rp.dot}`);
+    await p.reload(); await t.run(900);
+    const rl = await ev(async () => { const sl = ms => new Promise(r => setTimeout(r, ms)); PLY.length = 0; PLY.push('A', 'B'); hsGo(19); await sl(300); ['spi', 'lus', 'pei'].forEach(k => { if (!document.querySelector('#ppcg .bxc.on')) 0 }); ['spi','lus','pei'].forEach(k => ppTc(k)); ppStart(); await sl(50);
+      const S = JSON.parse(localStorage.getItem('tf_pp_seen')).s; return { n: S.length } });
+    say(rl.n >= 20, 'Nach Neuladen läuft die Sitzung weiter (gemerkt ' + rl.n + ')');
     const hp = await ev(() => { showHelp('pass'); const r = { on: hlp.classList.contains('on'), t: hlt.textContent, g: hlg.textContent.slice(0, 50) }; hideHelp(); return r });
     say(hp.on && /Pass the Phone/.test(hp.t), 'Spielregeln: ' + hp.t + ' – ' + hp.g);
     const bk = await ev(async () => { const sl = ms => new Promise(r => setTimeout(r, ms)); ppBack(); await sl(50); const d = gm19.querySelector('.tfbq'); const txt = d && d.querySelector('h4').textContent; d.querySelector('[data-a="z"]').click(); await sl(50); return { txt, off: !gm19.classList.contains('on') } });

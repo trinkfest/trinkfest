@@ -490,3 +490,9 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Englisch: Speicherleck der Übersetzung behoben. Rahmenfarbe der Cover: keine 130-KB-Merker mehr im DOM.
 - Nach einem Absturz: kein Intro, dasselbe Spiel geht wieder auf (Spieler bleiben), Hinweis „App wurde neu geladen“. Abstürze werden gezählt, mit „Werbung lief ja/nein“ (5x auf die Versionsnummer tippen).
 - Neue Tests: `npm run -s stress` (Speicher/Listener/Timer über mehrere Runden), `npm run -s layers` (Grafik-Ebenen je Bildschirm). Patch `scripts/patch-v205.js`.
+
+### v206 – Pass the Phone: alle Fragen neu, keine Wiederholungen (21.12.2026)
+- Spicy komplett neu (119 Fragen): deutlich schärfer und abwechslungsreicher – Sex, Dating, Fremdgehen, Geheimnisse und Sticheleien gegen die Runde, nur noch 4 Ex-Fragen. Inspiration aus Spicy-„Wer würde eher“-Listen im Netz, alles selbst formuliert.
+- Lustig (80) und Peinlich (72): doppelte/ähnliche Fragen raus, Fehler korrigiert, neue Party-Fragen dazu. Englisch überall geprüft. Kein „!.“ mehr am Satzende.
+- Keine Frage kommt in derselben Sitzung zweimal – auch nicht nach neuem Spiel oder Neuladen (gemerkt 6 Stunden). Erst wenn alle Fragen durch sind, geht es von vorn los.
+- Patch `scripts/patch-v206.js`, Test `scripts/tf-pass.js` erweitert (alle 271 Fragen am Stück, Neuladen).
