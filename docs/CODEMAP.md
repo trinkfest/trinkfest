@@ -197,8 +197,8 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v187js` | 9174 | v187js (Block 38) |
 | `v188` | 9204 | v188 CSS (Block 39): Duell-Minispiele |
 | `v188js` | 9223 | v188js (Block 39) |
-| `v215` | 9247 | v215 (Block 40, 21.12.2026): Duell-Auslosung als Slotmaschine („Duell-Automat“). Maße im Automaten = Entwurf 3-slot.html (368×494), per JS skaliert. |
-| `v215js` | 9300 | v215js (Block 40, 21.12.2026): Duell-Auslosung als Slotmaschine. Ersetzt den Einstieg in die VS-Phase: dlDuel (v160) wird gemerkt; neues dlDuel zeigt erst de |
+| `v216` | 9247 | v216 (Block 40, 21.12.2026): Duell-Auslosung als Slotmaschine („Duell-Automat“). Maße im Automaten = Entwurf 3-slot.html (368×494), per JS skaliert. |
+| `v216js` | 9300 | v216js (Block 40, 21.12.2026): Duell-Auslosung als Slotmaschine. Ersetzt den Einstieg in die VS-Phase: dlDuel (v160) wird gemerkt; neues dlDuel zeigt erst de |
 | `v190` | 9394 | v190 (Block 41, 16.12.2026): Namen nicht mehr mit „…“ abschneiden, sondern umbrechen/verkleinern (v190js). Duell-Ergebnis „bekommt N Strafpunkte“ bricht um. |
 | `v190js` | 9403 | v190js (Block 41): Text, der nicht in seine Kachel passt, wird verkleinert (bis 45 %, nicht unter 7 px). |
 | `v191` | 9423 | v191 (Block 42): Pferderennen-? im Menü; Emoji-Raten „an einem Handy“ ohne Scrollen |

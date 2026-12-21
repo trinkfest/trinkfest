@@ -538,7 +538,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Pickr: kein „Du bist dran!“, der Gewinner-Punkt bleibt 3 Sekunden, dann neue Runde.
 - Patch `scripts/patch-v214.js`, Tests `node scripts/tf-zufall.js` (angepasst) und `node scripts/tf-zufall-kopf.js` (Kopfzeile, Überschneidungen, Pickr-Zeiten).
 
-### v215 – Duell: Auslosung als Slotmaschine (21.12.2026)
+### v216 – Duell: Auslosung als Slotmaschine (21.12.2026)
 - Vor jedem Duell erscheint der „Duell-Automat“ (Entwurf 3 aus Block 40): Hebel ziehen oder „Ziehen!“ tippen, zwei Walzen rattern mit Klick und Vibration, oben rot = Spieler 2 stoppt zuerst, unten blau = Spieler 1 federt nach, Lämpchen laufen und blinken beim Ergebnis. Danach stehen die Zuschauer da, „Los geht's“ startet den gewohnten VS-Bildschirm, dann Wetten und Spiel wie bisher.
 - Wer spielt, bestimmt weiter die faire Auswahl; der Automat lost aus, wer Spieler 1 ist (bei 2 Spielern nur das). Der Automat passt sich der Bildschirmhöhe an.
-- Patch `scripts/patch-v215.js` (füllt den Platzhalter v189). `npm run -s overflow` prüft jetzt auch die Auslosung und 375×667.
+- Patch `scripts/patch-v216.js` (füllt den Platzhalter v189). `npm run -s overflow` prüft jetzt auch die Auslosung und 375×667.
