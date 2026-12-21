@@ -546,3 +546,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 ### v217 – Duell: Rundenergebnis passt auch auf kleine iPhones (21.12.2026)
 - Auf kleinen iPhones (375×667) war im Normal-Modus mit 10 Spielern das Rundenergebnis zu lang („bekommt 2 Strafpunkte“ brach in jeder Zeile um). Jetzt wird die Liste nur in diesem Fall enger und der Text einzeilig; große Bildschirme bleiben wie vorher.
 - Patch `scripts/patch-v217.js`; `npm run -s overflow` meldet „kein Scrollen nötig“.
+
+### v218 – Duell: Auslosung im Boxring (21.12.2026)
+- Slotmaschine und Split-Screen-VS ersetzt durch einen Ablauf („Ringsprecher“, Entwurf 4 aus `docs/vs-entwuerfe/`): Licht aus, Scheinwerfer, rote und blaue Ecke mit Buchstabenwirbel, Ringglocke „DING DING!“, zwei Fäuste prallen zusammen, Stern mit VS. Danach „Los geht's“ → Wetten bzw. Erklärung.
+- Tippen spult vor; „Bewegung reduzieren“ zeigt sofort das Ende. Patch `scripts/patch-v218.js`; `npm run -s overflow` meldet „kein Scrollen nötig“.

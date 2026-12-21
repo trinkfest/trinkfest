@@ -39,7 +39,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 - **Sprache DE/EN:** `I18N` 3592 · `dlT` 4066
 - **Spieler (global):** `PLY` 4829 · `plBtn` 4837 · `plxH` 5221 · `plxOpen` 5234 · `plxBuild` 5224, 5721 · `plxClose` 5242, 10011
 - **Ton / Vibration / Stimme:** `TFSnd` 5409 · `TFS` 5418 · `TFH` 5311 · `tfVoice` 5455 · `tfVoiceN` 5456, 5602 · `tfBeep` 5601
-- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3584, 5152, 6742, 8875, 9184, 9405, 9987, 10215, 10552, 10579
+- **Hilfen:** `toast` 2354 · `skEsc` 2525 · `fit` 1598, 3584, 5152, 6742, 8875, 9184, 9405, 9987, 10215, 10552, 10579, 10790
 - **Premium / Werbung:** `openPW` 3397 · `proDraw` 3395, 5850
 
 ## Änderungsblöcke (vNNN, neueste unten)
@@ -234,6 +234,8 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v215` | 10696 | v215 (21.12.2026): Wahrheit oder Pflicht – Titel einzeilig auf Höhe des Zurück-Knopfs, „?“ nie dahinter |
 | `v217` | 10702 | v217 (21.12.2026): Duell-Rundenergebnis – Stufe 4 der Verdichtung (dlfit4, nur wenn Stufe 1–3 nicht reichen) |
 | `v217js` | 10708 | v217js (21.12.2026): dlFitV um Stufe 4 für das Rundenergebnis erweitern. Bleibt es dann noch zu lang, Stufe 4 wieder weg (Text bricht dann wie bisher um). |
+| `v218` | 10716 | v218 (21.12.2026): Duell-Auslosung als Boxring („Ringsprecher“). Bühne 390×560 (Entwurf docs/vs-entwuerfe Nr. 4), per JS skaliert. |
+| `v218js` | 10758 | v218js (21.12.2026): Duell-Auslosung als Boxring („Ringsprecher“, ohne Ansage am Anfang). Ersetzt dlDuel aus v216 (Slotmaschine) und den Split-Screen aus v16 |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4066 (45×) · `toast()` 2354 (27×) · `c()` 5448 (23×) · `xL()` 4867 (21×) · `bpL()` 3145 (19×) · `dlLater()` 4140 (17×) · `bpBc()` 3201 (15×) · `dlBuzz()` 4138 (14×) · `plBtn()` 4837 (12×) · `plNames()` 4836 (12×) · `sqSet()` 2978 (12×) · `tfRound()` 3467 (11×) · `sqNetInit()` 3012 (11×) · `hBc()` 3070 (11×)
