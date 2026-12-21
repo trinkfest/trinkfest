@@ -84,15 +84,27 @@ const measure = src.slice(src.indexOf('function measure'), src.indexOf('const GA
     tr = await ev(() => __measure('Weitergeben')); say(!tr.length, 'Weitergeben Schrift im Rand ' + JSON.stringify(tr));
     // alle Fragen in die Karte (mit „verdoppelt“-Zeile, Stufe 8)
     const fitR = await ev(() => {
-      const r = { n: 0, small: 0, over: [], min: 99 }, en = LANG == 'en' ? 1 : 0; woDo();
+      const r = { n: 0, small: 0, over: [], split: [], min: 99 }, en = LANG == 'en' ? 1 : 0; woDo();
       document.getElementById('wo-pl').dataset.st = 'card'; woBy.textContent = en ? 'Christopher-Sebastian doubled it – if you do it, Christopher-Sebastian drinks 8 sips.' : 'Christopher-Sebastian hat verdoppelt – schaffst du es, trinkt Christopher-Sebastian 8 Schlücke.';
       Object.keys(WOQ).forEach(k => ['w', 'p'].forEach(t => WOQ[k][t].forEach(x => {
         r.n++; woQ.textContent = x[en]; woFit();
         const f = parseFloat(woQ.style.fontSize || getComputedStyle(woQ).fontSize); r.min = Math.min(r.min, f); if (f < 15) r.small++;
         const m = woMid, qb = woQ.getBoundingClientRect(), cb = woCard.getBoundingClientRect();
         if (m.scrollHeight > m.clientHeight + 1 || qb.right > cb.right + 1 || woQ.scrollWidth > woQ.clientWidth + 1) r.over.push(x[en].slice(0, 40));
+        /* v224: kein Wort mitten drin umgebrochen (jedes Wort genau eine Zeile) */
+        const tn = woQ.firstChild, rg = document.createRange();
+        for (const w of x[en].matchAll(/[^\s\u2013-]+/g)) { rg.setStart(tn, w.index); rg.setEnd(tn, w.index + w[0].length); if (new Set([...rg.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top))).size > 1) { r.split.push(w[0]); break } }
       }))); return r });
     say(!fitR.over.length, `Alle ${fitR.n} Fragen passen (kleinste Schrift ${fitR.min}px, ${fitR.small}× unter 15px) ${fitR.over.join(' | ')}`);
+    say(!fitR.split.length, `Kein Wort mitten drin umgebrochen ${fitR.split.join(' | ')}`);
+    /* v224: dasselbe in der echten Karten-Ansicht (Wahrheit/Pflicht gewählt) – dort war „Nachrichtensprecher“ zerteilt */
+    const spl = await ev(() => { woStart(); woPick('p'); return new Promise(res => setTimeout(() => {
+      const en = LANG == 'en' ? 1 : 0, out = [];
+      Object.keys(WOQ).forEach(k => ['w', 'p'].forEach(t => WOQ[k][t].forEach(x => { woQ.textContent = x[en]; woFit();
+        const tn = woQ.firstChild, rg = document.createRange();
+        for (const w of x[en].matchAll(/[^\s\u2013-]+/g)) { rg.setStart(tn, w.index); rg.setEnd(tn, w.index + w[0].length); if (new Set([...rg.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.top))).size > 1) { out.push(w[0]); break } } })));
+      res(out) }, 400)) });
+    say(!spl.length, 'Karten-Ansicht: kein Wort mitten drin umgebrochen ' + spl.join(' | '));
     const hp = await ev(() => { showHelp('wop'); const r = { on: hlp.classList.contains('on'), t: hlt.textContent, g: hlg.textContent.slice(0, 50) }; hideHelp(); return r });
     say(hp.on && /Wahrheit|Truth/.test(hp.t), 'Spielregeln: ' + hp.t + ' – ' + hp.g);
     const rt = await ev(() => { const r = gm20.querySelector('.rt'); return !!(r && !r.hidden && r.offsetWidth) });

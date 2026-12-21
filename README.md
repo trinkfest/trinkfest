@@ -568,3 +568,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v223 – Zufall: Glücksrad in der Mitte (21.12.2026)
 - Das Glücksrad sitzt jetzt genau in der Bildschirmmitte. Die Kachel „Spieler“ ist bündig mit den Kacheln darunter, und die Finger im Pickr-Symbol sind oben nicht mehr abgeschnitten. Patch `scripts/patch-v223.json`.
+
+### v224 – Wahrheit oder Pflicht: kein Umbruch mitten im Wort (21.12.2026)
+- Lange Wörter auf der Karte wurden mitten im Wort zerteilt (z. B. „Nachrichtenspreche / r“). Jetzt wird stattdessen die Schrift etwas kleiner, bis jedes Wort ganz in eine Zeile passt.
+- Patch `scripts/patch-v224.js`, Test `node scripts/tf-wahrheit.js` prüft jetzt auch die echte Karten-Ansicht auf zerteilte Wörter.

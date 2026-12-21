@@ -10572,7 +10572,7 @@ function hi(){return chain[chain.length-1]}/* Index des Spielers, der das Handy 
 function nm(i){return P[i]}
 function nx(i){return (i+1)%P.length}
 function fit(){var m=$('woMid'),q=$('woQ');if(!m||!q||!m.clientHeight)return;q.style.fontSize='';
- var f=parseFloat(getComputedStyle(q).fontSize)||20;while(m.scrollHeight>m.clientHeight+1&&f>12){f-=1;q.style.fontSize=f+'px'}}
+ var f=parseFloat(getComputedStyle(q).fontSize)||20;while((m.scrollHeight>m.clientHeight+1||q.scrollWidth>q.clientWidth+1)&&f>12){f-=1;q.style.fontSize=f+'px'}}
 window.woFit=fit;
 function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
 function render(){var pl=$('wo-pl'),en=LANG=='en'?1:0;pl.dataset.st=st;
@@ -10954,5 +10954,9 @@ addEventListener('resize',function(){setTimeout(all,60)});
 #gm18 .zfmg .bxc i svg,#gm18 .zfph svg{overflow:visible}
 #zfPkF rect:first-child,#zfPk2F rect:first-child{y:-18px;height:19.6px}
 #zfPkF rect:first-child{y:-14px;height:15.6px}
+</style>
+<style id="v224">
+/* v224 (21.12.2026): Wahrheit oder Pflicht – Fragetext nie mitten im Wort umbrechen (Schrift wird stattdessen kleiner, fit() in v210js) */
+#gm20 #woQ{overflow-wrap:normal;word-break:normal;-webkit-hyphens:manual;hyphens:manual}
 </style>
 </body></html>
