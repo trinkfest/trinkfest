@@ -559,3 +559,9 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v221 – Zufall: Glücksrad und Pickr überschneiden nichts mehr (21.12.2026)
 - Der Zeiger über dem Glücksrad ist ganz zu sehen, der Umschalter „Spieler / Eigene Felder“ sitzt auf Höhe des Zurück-Knopfs (nicht mehr unter der Notch), und die Finger-Fläche beim Pickr beginnt erst unter dem Zurück-Knopf. Patch `scripts/patch-v221.json`.
+
+### v222 – Pass the Phone + Wer würde eher im Wahrheit-oder-Pflicht-Stil (21.12.2026)
+- Beide Spiele sehen jetzt aus wie „Wahrheit oder Pflicht“: Frage-Karte mit leuchtendem Farbrahmen und weißem Punkte-Inneren, leuchtende Kategorie-Kacheln, Hintergrund mit Lichtflecken statt fliegender Emojis – in den Farben des jeweiligen Covers: Pass the Phone nachtblau/neon-cyan mit gelb-orangem Titel, Wer würde eher orange/gold mit lila Titel.
+- Pass the Phone: Die Frage-Karte geht nicht mehr bis zum Rand, rundum Luft; der „Getrunken“-Knopf ebenso.
+- Das „?“ steht nie mehr hinter dem Titel (alle drei Spiele): Ein alter Titel-Anpasser hat nach jedem Fingertipp die Titelgröße zurückgesetzt – auch der Grund, warum es bei Wahrheit oder Pflicht nach v215 noch passieren konnte. Titel jetzt einzeilig, auf Höhe des Zurück-Knopfs.
+- Patch `scripts/patch-v222.js`, neuer Test `node scripts/tf-titel.js` (mit echten Fingertipps), dazu `tf-pass.js`, `tf-wer.js`, `tf-wahrheit.js`, `tf-textrand.js`.
