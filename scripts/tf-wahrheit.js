@@ -1,7 +1,7 @@
 /* Test „Wahrheit oder Pflicht“ (#gm20, v207) – Playwright headless.
    node scripts/tf-wahrheit.js [--only 390] [--lang en] [--shot pfad-ohne-endung]  (--shot: Wahl/Karte/Weitergeben/Ergebnis, nur erste Größe/Sprache)
    Prüft je Größe (390×844, 375×667) und Sprache: Kachel + Suche, Menü und alle Spielzustände ohne Scrollen, Schrift im Rand,
-   alle Fragen passen in die Karte, Verdoppeln 1→2→4→8→Exen mit richtigem Trinker, Ablehnen bei Exen, ?, Zurück. */
+   alle Fragen passen in die Karte, Verdoppeln 1→2→4→8→Exen mit richtigem Trinker, Ablehnen bei Exen, ?, Zurück; v215: Titel einzeilig auf Höhe des Zurück-Knopfs. */
 const fs = require('fs'), path = require('path');
 const { open, args } = require('./tf-pw');
 const a = args();
@@ -77,9 +77,10 @@ const measure = src.slice(src.indexOf('function measure'), src.indexOf('const GA
     const wv = await ev(async () => { const sl = ms => new Promise(r => setTimeout(r, ms)); woDo(); await sl(300); woPick('w'); await sl(300); woDbl(); await sl(100); const v = document.getElementById('wo-pl');
       const f = gm20.querySelector('.foam'), lg = f.querySelector('.logo'), rg = document.createRange(); rg.selectNodeContents(lg); const tb = rg.getBoundingClientRect();
       const hit = [...f.querySelectorAll('.sr')].filter(b => b.offsetWidth).map(b => b.getBoundingClientRect()).some(b => tb.right > b.left - 2 && tb.left < b.right + 2);
-      const tn = woTn.getBoundingClientRect(); return { st: v.dataset.st, sh: v.scrollHeight, ch: v.clientHeight, hit, below: tb.bottom <= tn.top + 4 } });
+      const tn = woTn.getBoundingClientRect(), bk = f.querySelector('.sr:not(.qm):not(.rt)').getBoundingClientRect(), lh = parseFloat(getComputedStyle(lg).lineHeight) * (tb.height / (lg.offsetHeight || 1) || 1); return { st: v.dataset.st, sh: v.scrollHeight, ch: v.clientHeight, hit, below: tb.bottom <= tn.top + 4, one: tb.height < lh * 1.5, dy: Math.round((tb.top + tb.height / 2) - (bk.top + bk.height / 2)), fs: lg.style.fontSize } });
     say(wv.st == 'pass' && wv.sh <= wv.ch + 1, `Weitergeben-Ansicht ohne Scrollen (${wv.sh}/${wv.ch})`); await shot('4-weitergeben');
     say(!wv.hit && wv.below, 'Titel berührt keine Knöpfe und liegt über der Zeile „ist dran“');
+    say(wv.one && Math.abs(wv.dy) <= 3, `Titel einzeilig (${wv.fs}) auf Höhe des Zurück-Knopfs (Versatz ${wv.dy}px)`);
     tr = await ev(() => __measure('Weitergeben')); say(!tr.length, 'Weitergeben Schrift im Rand ' + JSON.stringify(tr));
     // alle Fragen in die Karte (mit „verdoppelt“-Zeile, Stufe 8)
     const fitR = await ev(() => {

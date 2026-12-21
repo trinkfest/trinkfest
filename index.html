@@ -10399,19 +10399,21 @@ function texts(){var g=build();
  var qm=g.querySelector('.foam .qm');if(qm)qm.setAttribute('aria-label',L('Spielregeln','Rules'))}
 
 function view(v){var g=build();g.dataset.v=v;g.querySelectorAll(':scope>.vw').forEach(function(e){e.classList.toggle('on',e.id=='wo-'+v)});if(v=='su')setup();try{rtUpd()}catch(e){}requestAnimationFrame(logo)}
-/* Titel mittig zwischen den Knöpfen mit Abstand; passt er nicht ab 17 px in eine Zeile, zweizeilig */
+/* v215: Titel einzeilig, max. 20 px, mittig auf Höhe des Zurück-Knopfs; passt er mittig nicht ab 16 px, zwischen Zurück und „?“ bis 11 px */
 function logo(){var g=$('gm20');if(!g||!g.classList.contains('on'))return;var f=g.querySelector('.foam'),lg=f&&f.querySelector('.logo'),q=f&&f.querySelector('.qm'),rt=f&&f.querySelector('.rt'),bk=f&&f.querySelector('.sr:not(.qm):not(.rt)');if(!lg||!q)return;
- var en=LANG=='en',t1=en?'Truth or Dare':'Wahrheit oder Pflicht',t2=en?'Truth or<br>Dare':'Wahrheit oder<br>Pflicht';
- lg.classList.remove('l2');lg.innerHTML=t1;lg.style.left=lg.style.right=lg.style.fontSize=lg.style.top='';
- var bx=[q];if(rt&&!rt.hidden&&rt.offsetWidth)bx.push(rt);var mn=Math.min.apply(null,bx.map(function(b){return b.offsetLeft}));
- var lft=bk?bk.offsetLeft+bk.offsetWidth:40,ins=Math.max(lft,f.clientWidth-mn)+10;lg.style.left=lg.style.right=ins+'px';
+ lg.classList.remove('l2');lg.innerHTML=LANG=='en'?'Truth or Dare':'Wahrheit oder Pflicht';lg.style.left=lg.style.right=lg.style.fontSize=lg.style.top='';
+ var bx=[q];if(rt&&!rt.hidden&&rt.offsetWidth)bx.push(rt);var mn=Math.min.apply(null,bx.map(function(b){return b.offsetLeft})),GAP=14;
+ var lft=bk?bk.offsetLeft+bk.offsetWidth:40,rgt=f.clientWidth-mn;
  var sc=lg.getBoundingClientRect().width/(lg.offsetWidth||1)||1,rg=document.createRange();
- var wd=function(){rg.selectNodeContents(lg);return rg.getBoundingClientRect().width/sc},fs=24,k=0;
- lg.style.fontSize=fs+'px';while(wd()>lg.clientWidth&&fs>17&&k++<40){fs-=.5;lg.style.fontSize=fs+'px'}
- if(wd()>lg.clientWidth){lg.classList.add('l2');lg.innerHTML=t2;fs=17.5;lg.style.fontSize=fs+'px';k=0;
-  while((wd()>lg.clientWidth||lg.offsetHeight>f.clientHeight-8)&&fs>10&&k++<40){fs-=.5;lg.style.fontSize=fs+'px'}
-  lg.style.top=Math.max(0,(f.clientHeight-lg.offsetHeight)/2-1)+'px'}}
+ var wd=function(){rg.selectNodeContents(lg);return rg.getBoundingClientRect().width/sc};
+ var fit=function(l,r,hi,lo){lg.style.left=l+'px';lg.style.right=r+'px';var fs=hi,k=0;lg.style.fontSize=fs+'px';while(wd()>lg.clientWidth&&fs>lo&&k++<40){fs-=.5;lg.style.fontSize=fs+'px'}return wd()<=lg.clientWidth};
+ var ins=Math.max(lft,rgt)+GAP;
+ if(!fit(ins,ins,20,16))fit(lft+GAP,rgt+GAP,20,11);
+ if(bk&&lg.offsetParent){var pr=lg.offsetParent.getBoundingClientRect(),br=bk.getBoundingClientRect();lg.style.top=Math.round(((br.top+br.height/2)-pr.top)/sc-lg.offsetHeight/2)+'px'}}
 window.woLogo=logo;
+/* v215: neu messen, wenn die Titelschrift geladen ist oder sich die Größe ändert */
+try{document.fonts&&document.fonts.ready&&document.fonts.ready.then(function(){setTimeout(logo,30)});document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',function(){setTimeout(logo,30)})}catch(e){}
+addEventListener('resize',function(){setTimeout(logo,60)});
 
 /* ---------- Menü ---------- */
 function players(){try{return plNames().map(function(x){return String(x||'').trim()}).filter(Boolean)}catch(e){return[]}}
@@ -10548,4 +10550,10 @@ window.zfHead=function zfHead(gm){try{var f=gm.querySelector('.foam');if(!f)retu
  [].forEach.call(f.querySelectorAll('.zfsrc'),function(x){x.remove()});
  var s=gm.querySelector('#zfSt .zfsrc');if(s)f.appendChild(s)}catch(e){}};
 </script>
+<style id="v215">
+/* v215 (21.12.2026): Wahrheit oder Pflicht – Titel einzeilig auf Höhe des Zurück-Knopfs, „?“ nie dahinter */
+#gm20 .foam .logo{white-space:nowrap;line-height:1.1;height:auto!important;transform:none;bottom:auto;margin:0;pointer-events:none;overflow:visible}
+#gm20 .foam .sr{position:relative;z-index:3}
+#gm20 .foam .qm,#gm20 .foam .rt{z-index:4}
+</style>
 </body></html>
