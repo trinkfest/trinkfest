@@ -27,6 +27,18 @@ Die Prüfung gegen Apples Richtlinien (25 Punkte, Risiko, Lösung, wer) steht in
 | 19 | Bedienbar mit der Tastatur | Alle Knöpfe per Tab erreichbar, Enter/Leertaste, Esc schließt Fenster, sichtbarer Fokus | Auf dem iPhone mit VoiceOver kurz testen |
 | 20 | Lizenzen: Bilder, Icons, Schriften | Seite „Lizenzen & Quellen“, Lizenzdateien werden nach `www/licenses` kopiert (Montserrat OFL, Supabase MIT, Capacitor MIT, AdMob-Plugin MIT) | Rechte an Cover-Bildern, Logo und Icon hat Timon am 14.11. bestätigt (erledigt) |
 
+## Schlussprüfung im iPhone-Simulator (vor jedem Einreichen, seit 21.12.2026)
+
+Die automatischen Tests laufen mit Safari-Technik und iPhone-Rändern, sind aber nicht die echte App. Darum vor jedem Upload einmal die gebaute App im Simulator von Xcode prüfen. Claude Code macht das selbst (Simulator-Werkzeug), Timon muss nur Xcode installiert haben.
+
+1. Vorher: `npm run -s overflow` (kein Scrollen nötig) und `npm run release-check` ohne Fehler.
+2. `npm run ios` (aktueller Stand in `www/` und im Xcode-Projekt), dann für den Simulator bauen und starten.
+3. Drei Geräte: **iPhone 16** (Dynamic Island), **iPhone 16 Pro Max** (groß), **iPhone SE** (klein, 375×667).
+4. Auf jedem Gerät: Startseite, jedes Spiel einmal öffnen und eine Runde starten, Duell komplett (Ring-Auslosung, Countdown mit Rand in Spielerfarbe, ein Minispiel, Ergebnis), Paywall, Einstellungen. Je einmal DE/EN und Party/Normal.
+5. Darauf achten: nichts unter Notch/Dynamic Island oder Home-Balken, kein Scrollen wo keins sein soll, Schrift-Ränder und Schatten sichtbar, keine abgeschnittenen Namen, keine Fehlermeldungen.
+6. Was nur am echten iPhone geht (Timon): Ton, Vibration, Werbung (Testanzeige), Kauf mit Sandbox-Konto, VoiceOver kurz.
+7. Ergebnis als Eintrag in `docs/STAND.md` (Datum, Version, Geräte, gefundene Fehler).
+
 ## Weitere Punkte für den App Store
 - Altersfreigabe in App Store Connect: wegen Alkohol-Bezug die höchste Stufe (17+/18+) wählen.
 - App-Datenschutz („Privacy Nutrition Labels“): Werbedaten/Geräte-ID (Tracking), sonst nichts.
