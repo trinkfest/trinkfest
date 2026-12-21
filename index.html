@@ -10872,4 +10872,10 @@ window.v218Go=function v218Go(){if(S.busy)return skip();if(!$('s218'))return;S.t
 #gm15 .dxfs:not(.v159no) .dxfn b,#gm15 .dxfs:not(.v159no) .dxfn.go b{-webkit-text-stroke:0;paint-order:normal;
  text-shadow:4.5px 0px 0 var(--pc),4.16px 1.72px 0 var(--pc),3.18px 3.18px 0 var(--pc),1.72px 4.16px 0 var(--pc),0px 4.5px 0 var(--pc),-1.72px 4.16px 0 var(--pc),-3.18px 3.18px 0 var(--pc),-4.16px 1.72px 0 var(--pc),-4.5px 0px 0 var(--pc),-4.16px -1.72px 0 var(--pc),-3.18px -3.18px 0 var(--pc),-1.72px -4.16px 0 var(--pc),0px -4.5px 0 var(--pc),1.72px -4.16px 0 var(--pc),3.18px -3.18px 0 var(--pc),4.16px -1.72px 0 var(--pc),0 0 30px var(--pc),0 6px 16px rgba(0,0,0,.6)}
 </style>
+<style id="v220">/* v220 (21.12.2026): VS-Animation – Lichtschein hinter den Namen als weicher Schatten statt filter:blur (Safari/iPhone zeichnete den Weichzeichner nur im Rechteck um den Namen neu → kurz ein dunkler Kasten).
+   Das Element selbst liegt unsichtbar 350 px höher und wirft nur den Schatten; Schatten zählt nicht zur Seitenhöhe (kein Scrollen). */
+#gm15 .s218gw.r,#gm15 .s218gw.b{filter:none;background:none}
+#gm15 .s218gw.r{top:-390px;box-shadow:0 350px 68px rgba(234,51,73,.6)}
+#gm15 .s218gw.b{top:0;box-shadow:0 350px 68px rgba(49,87,230,.65)}
+</style>
 </body></html>

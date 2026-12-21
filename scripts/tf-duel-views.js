@@ -17,7 +17,8 @@ const { open, args } = require('./tf-pw');
   await p.evaluate(nm => { N = nm; openD(); DLP = nm.slice(); dlStart(); }, names);
   const at = (a.at || '300,700,1200').split(',').map(Number), t0 = Date.now();
   for (const ms of at) { const w = ms - (Date.now() - t0); if (w > 0) await p.waitForTimeout(w); await snap('VS ' + ms + 'ms') }
-  await p.waitForFunction(() => gm15.dataset.v != 'ro', null, { timeout: 8000 });
+  /* seit v218 geht es erst mit „Los geht's“ weiter (während der Animation spult v218Go nur vor) */
+  await p.waitForFunction(() => { if (gm15.dataset.v != 'ro') return true; v218Go(); return false }, null, { timeout: 8000, polling: 300 });
   if (await p.evaluate(() => gm15.dataset.v == 'tp')) await p.evaluate(() => dlV('gs'));
   await p.waitForTimeout(350); await snap('Erklärung 1 (Flug)'); await p.waitForTimeout(1200); await snap('Erklärung 1');
   await p.evaluate(() => { DLS.res[0] = DLS.a; DLS.gi = 1; dlV('gs') }); await p.waitForTimeout(1500); await snap('Erklärung 2');

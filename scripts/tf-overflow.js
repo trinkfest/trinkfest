@@ -1,11 +1,12 @@
 /* Prüft, ob man im Duell scrollen muss: alle Seiten (auch die Auslosung „ro“, v215), DE/EN, Party/Normal, 2/4/10 Spieler, 390×844 und 375×667.
    npm run -s overflow            → nur Probleme (Seite: Pixel zu viel)
-   npm run -s overflow -- --all   → alle Werte */
+   npm run -s overflow -- --all   → alle Werte
+   --lang de|en, --mode party|normal → nur dieser Teil (so laufen die vier Teile gleichzeitig) */
 const { open, args } = require('./tf-pw');
 const NAMES = ['Anna', 'Benedikt', 'Carla', 'Dennis', 'Emil', 'Franziska', 'Gustav', 'Hannah', 'Ida', 'Jonas'];
 (async () => {
   const a = args(); let bad = 0;
-  for (const lang of ['de', 'en']) for (const mode of ['party', 'normal']) {
+  for (const lang of a.lang ? [a.lang] : ['de', 'en']) for (const mode of a.mode ? [a.mode] : ['party', 'normal']) {
     const t = await open({ lang, mode });
     for (const [w, h] of [[390, 844], [375, 667]]) {
     await t.page.setViewportSize({ width: w, height: h }); await t.page.waitForTimeout(300);
