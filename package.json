@@ -27,7 +27,8 @@
     "textrand": "node scripts/tf-textrand.js",
     "stress": "node scripts/tf-stress.js",
     "layers": "node scripts/tf-layers.js",
-    "wer": "node scripts/tf-wer.js"
+    "wer": "node scripts/tf-wer.js",
+    "memcheck": "node scripts/memcheck.js"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.3.0",
