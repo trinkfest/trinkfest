@@ -26,7 +26,8 @@
     "test-circle": "node scripts/test-circle.js",
     "textrand": "node scripts/tf-textrand.js",
     "stress": "node scripts/tf-stress.js",
-    "layers": "node scripts/tf-layers.js"
+    "layers": "node scripts/tf-layers.js",
+    "wer": "node scripts/tf-wer.js"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.3.0",

@@ -496,3 +496,10 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Lustig (80) und Peinlich (72): doppelte/ähnliche Fragen raus, Fehler korrigiert, neue Party-Fragen dazu. Englisch überall geprüft. Kein „!.“ mehr am Satzende.
 - Keine Frage kommt in derselben Sitzung zweimal – auch nicht nach neuem Spiel oder Neuladen (gemerkt 6 Stunden). Erst wenn alle Fragen durch sind, geht es von vorn los.
 - Patch `scripts/patch-v206.js`, Test `scripts/tf-pass.js` erweitert (alle 271 Fragen am Stück, Neuladen).
+
+### v208 – Wer würde eher: Fragen überarbeitet, Text immer auf der Karte (21.12.2026)
+- Alle Fragen durchgesehen: Doppelte und fast gleiche raus (z. B. viele „einschlafen“, 8 Ex-Fragen, 5× „rummachen“, 2× Wahrheit oder Pflicht), Rechtschreibung und Grammatik korrigiert („Wer würde sich eher …“ statt „Wer würde eher sich …“).
+- Jetzt 468 Fragen: Entspannt 115, Lustig 153, Spicy 200 (vorher 96/150/146). Spicy deutlich abwechslungsreicher (Flirt, Dating-Apps, Ex, Bett, Nacktheit, Party, Geheimnisse), nur noch 5 Fragen über „diese Runde“ – macht auch zu dritt Spaß. Englisch für alle Fragen.
+- Keine Frage doppelt, auch nicht nach Neustart der App; erst wenn eine Kategorie ganz durch ist, fängt sie von vorn an.
+- Fragetext bleibt immer auf der Karte: jedes Wort wird gemessen, die Schrift wird bei Bedarf kleiner, Fallback für ältere iPhones.
+- Fragen-Liste `scripts/wer-fragen.js`, Patch `scripts/patch-v208.js`, Test `npm run -s wer` (alle Fragen DE/EN auf 390×844 bzw. `-- --size 375`).
