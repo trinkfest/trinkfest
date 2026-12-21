@@ -515,3 +515,8 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Neon-Rahmen aus dem Bild geschnitten (die App zeichnet ihn selbst in der Cover-Farbe). Bei „Wer würde eher?“ ist der Schriftzug etwas kleiner und höher (`docs/cover-entwuerfe/wer-cover-v209.js`), sonst wäre er auf der Kachel angeschnitten.
 - Spielfarben passen schon zu den Covern, keine Änderung nötig.
 - Patch `scripts/patch-v209.js`, Bilder `docs/cover-entwuerfe/*-v209*`. Getestet: Startseite DE/EN 390×844 und 375×667 ohne JS-Fehler, `npm run -s wer`, `layers`.
+
+### v210 – Wahrheit oder Pflicht überarbeitet (21.12.2026)
+- „Scharf“ heißt jetzt „Spicy“. **Doppelt** ohne Auswahl: das Handy geht immer an den Spieler, der in der Liste nach dir kommt (Sitznachbar), mit Bildschirm „Gib das Handy weiter an …“. Hinweis im Menü und in den Regeln: Spieler in Sitzreihenfolge eintragen.
+- Neues Design: Neon-Nacht (dunkles Violett, blaues und pinkes Leuchten), Kartenwahl als zwei schräge Spielkarten mit „ODER“, Frage als Spielkarte, Einsatz-Leiter als verbundene Punkte, keine Emoji-Deko. Titel wird zweizeilig, wenn er nicht passt (nie mehr über ? / Dreh-Knopf), Menü-Überschrift mittig.
+- Karten jetzt in `scripts/wahrheit-fragen.js`, Patch `scripts/patch-v210.js` (ersetzt den v207-Block), Test `node scripts/tf-wahrheit.js`.
