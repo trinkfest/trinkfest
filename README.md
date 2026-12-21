@@ -556,3 +556,6 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v220 – Duell: kein dunkler Kasten mehr bei der VS-Animation (21.12.2026)
 - Beim Erscheinen der Namen blitzte auf dem iPhone kurz ein dunkler, durchsichtiger Kasten auf. Der Lichtschein hinter den Namen wird jetzt als weicher Schatten statt als Weichzeichner gezeichnet, sieht gleich aus. Patch `scripts/patch-v220.js`.
+
+### v221 – Zufall: Glücksrad und Pickr überschneiden nichts mehr (21.12.2026)
+- Der Zeiger über dem Glücksrad ist ganz zu sehen, der Umschalter „Spieler / Eigene Felder“ sitzt auf Höhe des Zurück-Knopfs (nicht mehr unter der Notch), und die Finger-Fläche beim Pickr beginnt erst unter dem Zurück-Knopf. Patch `scripts/patch-v221.json`.

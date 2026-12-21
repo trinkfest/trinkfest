@@ -238,6 +238,8 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v218js` | 10760 | v218js (21.12.2026): Duell-Auslosung als Boxring („Ringsprecher“, ohne Ansage am Anfang). Ersetzt dlDuel aus v216 (Slotmaschine) und den Split-Screen aus v16 |
 | `v219` | 10869 | v219 (21.12.2026): Duell-Countdown – Umrandung in Spielerfarbe aus Schatten statt -webkit-text-stroke (Safari/iPhone zeigte den Rand aus v159 nicht) |
 | `v220` | 10875 | v220 (21.12.2026): VS-Animation – Lichtschein hinter den Namen als weicher Schatten statt filter:blur (Safari/iPhone zeichnete den Weichzeichner nur im Rechteck |
+| `v221` | 10881 | v221 (21.12.2026): Zufall – Kopfzeile/Spielfläche richten sich nach dem Zurück-Knopf (--zt/--zb aus zfTop, wandert mit der Notch): Umschalter auf seiner Höhe, R |
+| `v221js` | 10889 | v221js: Lage des Zurück-Knopfs messen (aufgerufen in layout/pkBuild, v197js) |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4066 (45×) · `toast()` 2354 (27×) · `c()` 5448 (23×) · `xL()` 4867 (21×) · `bpL()` 3145 (19×) · `dlLater()` 4140 (17×) · `bpBc()` 3201 (15×) · `dlBuzz()` 4138 (14×) · `plBtn()` 4837 (12×) · `plNames()` 4836 (12×) · `sqSet()` 2978 (12×) · `tfRound()` 3467 (11×) · `sqNetInit()` 3012 (11×) · `hBc()` 3070 (11×)

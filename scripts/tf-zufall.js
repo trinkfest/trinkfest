@@ -39,6 +39,11 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     const geo = await p.evaluate(() => { const r = e => e.getBoundingClientRect(), g = r(gm18), wh = r(zfWh), rs = r(zfRes), sc = r(document.querySelector('.zfsg')), bs = [...document.querySelectorAll('.zfsg button')].map(r);
       return { gb: g.bottom, rb: rs.bottom, wt: wh.top, sb: sc.bottom, S: wh.width, mid: Math.abs((sc.left + sc.right) / 2 - (g.left + g.right) / 2), bw: Math.abs(bs[0].width - bs[1].width), weg: !!(window.zfSeg || window.zfGo || window.zfEd) } });
     ok(geo.rb <= geo.gb + 1 && geo.wt > geo.sb && geo.mid < 1.5 && !geo.weg && geo.S >= 200, tag + ': Glücksrad passt nicht ' + JSON.stringify(geo));
+    /* v221: Zurück-Knopf/Umschalter dürfen Rad, Zeiger und Pickr-Fläche nicht überschneiden */
+    const kopf = () => p.evaluate(() => { const R = e => e.getBoundingClientRect(), s = R(gm18.querySelector('.foam .sr')), g = gm18.querySelector('.foam .zfsg'), c = document.querySelector('#zfPtr path'), k = document.getElementById('zfPk');
+      return { sr: s.bottom, st: R(zfSt).top, sg: g && Math.abs((R(g).top + R(g).bottom) / 2 - (s.top + s.bottom) / 2), sgb: g && R(g).bottom, ptr: c && R(c).top, pk: k && R(k).top, clip: c && getComputedStyle(c.closest('svg')).overflow } });
+    const kw = await kopf();
+    ok(kw.st > kw.sr && kw.sg < 3 && kw.ptr > kw.sgb && kw.clip == 'visible', tag + ': Glücksrad überschneidet Kopfzeile ' + JSON.stringify(kw));
     await p.evaluate(() => zfWh.click()); await t.run(5800);
     const r1 = await p.evaluate(() => { const e = document.querySelector('#zfRes .zfpill [data-t]'), sm = document.querySelector('#zfRes .zfpill small'); return e && sm && /^(ausgewählt|selected)$/.test(sm.textContent) && e.dataset.t });
     ok(r1 && NAMES.some(n => r1.includes(n)), tag + ': Glücksrad ohne Ergebnis ' + r1);
@@ -67,6 +72,7 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     ok(v199.pkIc && v199.mg == 'wp' && !v199.drink && v199.cov > 100000, tag + ': v199 ' + JSON.stringify(v199));
     /* Pickr mit 3 simulierten Fingern */
     await p.evaluate(() => { zfBack(); document.querySelector('#zfMg [data-m=p]').click(); zfStart() }); await t.run(500);
+    const kp = await kopf(); ok(kp.pk > kp.sr, tag + ': Pickr-Fläche überschneidet Zurück-Knopf ' + JSON.stringify(kp));
     await meas('Pickr');
     const c = await p.context().newCDPSession(p);
     await c.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
