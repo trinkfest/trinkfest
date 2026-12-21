@@ -542,3 +542,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Vor jedem Duell erscheint der „Duell-Automat“ (Entwurf 3 aus Block 40): Hebel ziehen oder „Ziehen!“ tippen, zwei Walzen rattern mit Klick und Vibration, oben rot = Spieler 2 stoppt zuerst, unten blau = Spieler 1 federt nach, Lämpchen laufen und blinken beim Ergebnis. Danach stehen die Zuschauer da, „Los geht's“ startet den gewohnten VS-Bildschirm, dann Wetten und Spiel wie bisher.
 - Wer spielt, bestimmt weiter die faire Auswahl; der Automat lost aus, wer Spieler 1 ist (bei 2 Spielern nur das). Der Automat passt sich der Bildschirmhöhe an.
 - Patch `scripts/patch-v216.js` (füllt den Platzhalter v189). `npm run -s overflow` prüft jetzt auch die Auslosung und 375×667.
+
+### v217 – Duell: Rundenergebnis passt auch auf kleine iPhones (21.12.2026)
+- Auf kleinen iPhones (375×667) war im Normal-Modus mit 10 Spielern das Rundenergebnis zu lang („bekommt 2 Strafpunkte“ brach in jeder Zeile um). Jetzt wird die Liste nur in diesem Fall enger und der Text einzeilig; große Bildschirme bleiben wie vorher.
+- Patch `scripts/patch-v217.js`; `npm run -s overflow` meldet „kein Scrollen nötig“.
