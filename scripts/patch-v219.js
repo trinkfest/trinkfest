@@ -1,6 +1,6 @@
 /* patch v219 (21.12.2026): Duell-Countdown – Umrandung in Spielerfarbe auch auf dem iPhone.
-   v159 baut die Umrandung mit -webkit-text-stroke + paint-order:stroke. Safari/WKWebView zeichnet den Rand
-   zusammen mit text-shadow nicht (nur der weiche Schein bleibt), Chrome schon – darum sah es in der Vorschau besser aus.
+   v159 baut die Umrandung mit -webkit-text-stroke + paint-order:stroke. Safari/WKWebView zeichnet den Rand,
+   aber der weiche text-shadow in gleicher Farbe überdeckt ihn dort (nur der Schein bleibt sichtbar), Chrome nicht – darum sah es in der Vorschau besser aus.
    Jetzt: Rand aus 16 Schatten im Kreis (Radius = halbe alte Strichbreite: 3,5 px bzw. 4,5 px), sieht in beiden gleich aus.
    node scripts/patch-v219.js [--dry] */
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');

@@ -552,4 +552,4 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Tippen spult vor; „Bewegung reduzieren“ zeigt sofort das Ende. Patch `scripts/patch-v218.js`; `npm run -s overflow` meldet „kein Scrollen nötig“.
 
 ### v219 – Duell: Countdown-Umrandung auch auf dem iPhone (21.12.2026)
-- Die Umrandung der 3-2-1-Zahlen in Spielerfarbe (seit v159) zeigte Safari/iPhone nicht, nur Chrome. Jetzt wird der Rand aus Schatten gebaut und sieht überall gleich aus. Patch `scripts/patch-v219.js`.
+- Die Umrandung der 3-2-1-Zahlen in Spielerfarbe (seit v159) ging auf Safari/iPhone im weichen Schein derselben Farbe unter, nur Chrome zeigte ihn scharf. Jetzt wird der Rand aus Schatten gebaut und sieht überall gleich aus. Patch `scripts/patch-v219.js`.
