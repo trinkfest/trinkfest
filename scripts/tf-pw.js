@@ -2,11 +2,12 @@
    Startet einen eigenen kleinen Webserver für den Projektordner, öffnet index.html
    mit „18+ bestätigt“, schließt Startfenster und sammelt Konsolenfehler.
    Browser fehlt? Einmal: npx playwright-core install chromium-headless-shell
-   Safari-Technik (wie iPhone/WKWebView): an jedes Testskript --webkit anhängen (oder open({webkit:true}));
-   einmalig nötig: npx playwright-core install webkit */
+   Standard = wie auf dem iPhone: Safari-Technik (WebKit), Touch/Handy-Modus und iPhone-Ränder
+   (oben Notch 47 px + unten Home-Balken 34 px bei Höhe ≥ 800, sonst 20/0 wie iPhone SE).
+   --chrome (oder open({chrome:true})) = alter Chrome-Lauf ohne Ränder.  WebKit fehlt? Einmal: npx playwright-core install webkit */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium, webkit } = require('playwright-core');
-const WK = process.argv.includes('--webkit');
+const CH = process.argv.includes('--chrome');
 const ROOT = path.join(__dirname, '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 
@@ -23,8 +24,13 @@ function serve() {
 /* o.clock = true: Zeit läuft nur mit runFor (Spiele vorspulen) */
 async function open(o = {}) {
   const srv = await serve(), port = srv.address().port;
-  const browser = await (o.webkit || WK ? webkit : chromium).launch();
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.dpr || 1 });
+  const wk = !(o.chrome || CH);
+  const browser = await (wk ? webkit : chromium).launch();
+  const page = await browser.newPage(Object.assign({ viewport: { width: 390, height: 844 }, deviceScaleFactor: o.dpr || 1 }, wk ? { isMobile: true, hasTouch: true } : {}));
+  /* iPhone-Ränder: fit() setzt --sat/--sab mit env(safe-area-inset-…), das ist im Testbrowser 0 → hier durch echte iPhone-Werte ersetzen */
+  if (wk) await page.addInitScript(() => { const sp = CSSStyleDeclaration.prototype.setProperty;
+    CSSStyleDeclaration.prototype.setProperty = function (n, v, p) { if (typeof v == 'string' && (n == '--sat' || n == '--sab')) { const big = innerHeight >= 800;
+      v = v.replace('env(safe-area-inset-top,0px)', (big ? 47 : 20) + 'px').replace('env(safe-area-inset-bottom,0px)', (big ? 34 : 0) + 'px') } return sp.call(this, n, v, p) } });
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
   page.on('console', m => { if (m.type() == 'error' && !/Failed to load resource|navigator\.vibrate/.test(m.text())) errs.push(m.text()) });
@@ -47,7 +53,7 @@ function args(argv = process.argv.slice(2)) {
   const a = { _: [] };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (k == '--webkit') { a.webkit = true; continue }
+    if (k == '--chrome') { a.chrome = true; continue }
     if (k.startsWith('--')) { const n = argv[i + 1]; if (n == null || n.startsWith('--')) a[k.slice(2)] = true; else { a[k.slice(2)] = n; i++ } }
     else a._.push(k);
   }

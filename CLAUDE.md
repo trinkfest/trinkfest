@@ -41,7 +41,7 @@ TrinkFest ist eine deutsche Trinkspiele-App (Party-Modus mit Schlücken, Normal-
 - `npm run -s overflow` – muss man im Duell irgendwo scrollen? (DE/EN, Party/Normal, 2/4/10 Spieler).
 - `npm run -s replace -- patch.json [--dry]` – Ersetzungen in index.html, jede Stelle muss genau einmal vorkommen; `["@END","…"]` hängt einen neuen vNNN-Block vor `</body></html>` an.
 - Für andere Spiele bei Bedarf ein ähnliches Skript auf Basis von `tf-pw.js` ergänzen (nicht jedes Mal neu im Scratchpad).
-- **iPhone-Technik testen:** `--webkit` an jedes dieser Skripte hängen (z. B. `npm run -s overflow -- --webkit`), dann läuft Safari/WebKit wie in der App statt Chrome. Bei Optik-Fragen (Schrift-Ränder, Schatten, Unschärfe) immer auch mit `--webkit` prüfen; die Browser-Vorschau ist Chrome. Nicht Timons Safari dafür benutzen. Fehlt WebKit: `npx playwright-core install webkit`.
+- **Alle Skripte auf `tf-pw.js` testen wie auf dem iPhone:** Safari-Technik (WebKit), Touch-Modus und iPhone-Ränder (oben 47 px Notch, unten 34 px Home-Balken; bei 375×667 wie iPhone SE 20/0). `--chrome` nur noch zum Vergleich. Die Browser-Vorschau (preview) ist Chrome ohne Ränder: für Optik lieber Screenshots aus den Skripten (`--shot`) nehmen. Nicht Timons Safari benutzen. Fehlt WebKit: `npx playwright-core install webkit`.
 
 **Feste Regeln (Verbrauch pro Block klein halten):**
 - Modell laut Tabelle in `AUFGABEN.md` (Standard Sonnet). Läuft die Sitzung auf Opus, obwohl Sonnet empfohlen ist, Timon am Anfang kurz darauf hinweisen.
