@@ -550,3 +550,6 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 ### v218 – Duell: Auslosung im Boxring (21.12.2026)
 - Slotmaschine und Split-Screen-VS ersetzt durch einen Ablauf („Ringsprecher“, Entwurf 4 aus `docs/vs-entwuerfe/`): Licht aus, Scheinwerfer, rote und blaue Ecke mit Buchstabenwirbel, Ringglocke „DING DING!“, zwei Fäuste prallen zusammen, Stern mit VS. Danach „Los geht's“ → Wetten bzw. Erklärung.
 - Tippen spult vor; „Bewegung reduzieren“ zeigt sofort das Ende. Patch `scripts/patch-v218.js`; `npm run -s overflow` meldet „kein Scrollen nötig“.
+
+### v219 – Duell: Countdown-Umrandung auch auf dem iPhone (21.12.2026)
+- Die Umrandung der 3-2-1-Zahlen in Spielerfarbe (seit v159) zeigte Safari/iPhone nicht, nur Chrome. Jetzt wird der Rand aus Schatten gebaut und sieht überall gleich aus. Patch `scripts/patch-v219.js`.
