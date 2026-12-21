@@ -572,3 +572,8 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 ### v224 – Wahrheit oder Pflicht: kein Umbruch mitten im Wort (21.12.2026)
 - Lange Wörter auf der Karte wurden mitten im Wort zerteilt (z. B. „Nachrichtenspreche / r“). Jetzt wird stattdessen die Schrift etwas kleiner, bis jedes Wort ganz in eine Zeile passt.
 - Patch `scripts/patch-v224.js`, Test `node scripts/tf-wahrheit.js` prüft jetzt auch die echte Karten-Ansicht auf zerteilte Wörter.
+
+### v225 – Weniger Stromverbrauch (21.12.2026)
+- Leuchtende Knöpfe und Karten sehen aus wie vorher, werden aber nicht mehr in jedem Bild neu gemalt (Prozessorlast im Test im Schnitt 52 % → 9 %).
+- Der Ton-Motor schläft nach 10 s ohne Ton und wacht von selbst wieder auf. Liegt das Handy 30 s unberührt, hält die Deko an, bis man tippt. Spiele laufen weiter.
+- Messen: `npm run -s energie` (auch mit `-- --ruhe`), Prüfen: `npm run -s ruhe`.

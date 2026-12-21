@@ -14,7 +14,8 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 function serve() {
   return new Promise(res => {
     const srv = http.createServer((q, r) => {
-      const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
+      let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, '') || 'index.html');
+      if (process.env.TF_HTML && f == path.join(ROOT, 'index.html')) { r.writeHead(200, { 'Content-Type': 'text/html' }); return fs.createReadStream(process.env.TF_HTML).pipe(r) } /* andere Fassung zum Vergleich */
       if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end() }
       r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
     }).listen(0, () => res(srv));
