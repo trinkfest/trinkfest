@@ -53,6 +53,8 @@ const measure = src.slice(src.indexOf('function measure'), src.indexOf('const GA
     });
     console.log('       Kette ' + chainR.out.join(' ') + ' · ' + chainR.ex.tn + ' · ' + chainR.ex.by);
     say(chainR.ok && /^1 /.test(chainR.out.join(' ')) && /EX|🍺/.test(chainR.ex.lad) && chainR.ex.sh <= chainR.ex.ch + 1, 'Verdoppeln 1→2→4→8→Exen immer an den Nachbarn, Weitergeben + Karte ohne Scrollen; Knopf: ' + chainR.ex.dbl);
+    const ket = await ev(() => { const k = document.getElementById('woKet'); return { on: k.querySelector('span.on b')?.textContent, dn: k.querySelectorAll('span.dn').length, vis: getComputedStyle(k).display != 'none', chips: k.querySelectorAll('.pcn').length, hint: getComputedStyle(document.querySelector('#gm20 .wohint')).display } });
+    say(ket.vis && ket.dn == 3 && ket.on == chainR.ex.by.split(' ')[0] && !ket.chips && ket.hint == 'none', 'Kette unter der Leiste: ' + ket.dn + ' frühere Verdoppler, trinkt: ' + ket.on + ' · „Wähle eine Karte“ weg');
     await shot('2-karte-ex');
     const res = await ev(async () => { woDo(); await new Promise(r => setTimeout(r, 300)); return { res: woRes.textContent, st: document.getElementById('wo-pl').dataset.st, btn: document.getElementById('woDo').textContent } });
     const dbr = chainR.ex.by.split(' ')[0];

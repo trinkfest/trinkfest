@@ -10383,7 +10383,7 @@ function build(){if($('gm20'))return $('gm20');var w=$('gm9');
  +'<div class="woby" id="woBy"></div>'
  +'<div class="wopass"><i>📱</i><small id="woPs1"></small><b id="woPn"></b><p id="woPs2"></p></div>'
  +'<div class="wores" id="woRes"></div>'
- +'<div class="wolad" id="woLad"></div>'
+ +'<div class="wolad" id="woLad"></div><div class="woket" id="woKet"></div>'
  +'</div><div class="wrn" id="woCnt"></div>'
  +'<div class="wobs"><button class="bt" id="woDo" onclick="woDo()"></button><button class="bt" id="woDbl" onclick="woDbl()"></button></div></div>');
  if(w&&w.parentNode)w.parentNode.insertBefore(g,w.nextSibling);else document.body.appendChild(g);
@@ -10449,6 +10449,11 @@ function render(){var pl=$('wo-pl'),en=LANG=='en'?1:0;pl.dataset.st=st;
   $('woQ').textContent=QD[cur.c.k][ty][cur.i][en];
   $('woBy').textContent=by?(n?L(by+' hat verdoppelt – machst du es, trinkt '+by+' '+sips(n)+'.',by+' doubled it – if you do it, '+by+' drinks '+sips(n)+'.'):L(by+' hat verdoppelt – machst du es, muss '+by+' exen!',by+' doubled it – if you do it, '+by+' has to chug!')):''}
  $('woLad').innerHTML=LAD.map(function(v,i){return '<span class="'+(i<lv?'dn':i==lv?'on'+(v?'':' ex'):'')+'">'+(v||L('EX','🍺'))+'</span>'}).join('');
+ /* v212: Kette der Verdoppler unter der Leiste – Spieler chain[i] trinkt LAD[i+1], wenn der Nächste es macht; nur der letzte zählt */
+ var kt=$('woKet'),pil=function(pi,i,a){var v=LAD[i+1];return '<span class="'+(a?'on':'dn')+'">'+(a?'🍺 ':'')+'<b class="dnc">'+esc(nm(pi))+'</b><em>'+esc(v?(a?sips(v):String(v)):L('Exen','Chug'))+'</em></span>'};
+ if(kt)kt.innerHTML=lv?'<small>'+esc(L('Macht ','If '))+'<b class="dnc">'+esc(h)+'</b>'+esc(L(' es, trinkt:',' does it, this one drinks:'))+'</small>'
+  +(lv>1?'<div class="wkh">'+chain.slice(0,lv-1).map(function(pi,i){return pil(pi,i,0)}).join('')+'</div>':'')
+  +'<div class="wka">'+pil(chain[lv-1],lv-1,1)+'</div>':'';
  if(st=='card'){dO.textContent=L('MACH ES','DO IT');
   if(n)dB.textContent=L('DOPPELT ×2 – an '+nm(nx(hi())),'DOUBLE IT ×2 – to '+nm(nx(hi())));
   else{dB.textContent=L('Ablehnen – selbst exen','Refuse – chug yourself');dB.classList.add('ex')}}
@@ -10505,4 +10510,23 @@ build();
 addEventListener('resize',function(){setTimeout(function(){fit();logo()},200)});
 }catch(e){console.error('v210',e)}})();
 </script>
+<style id="v212">
+/* v212 (21.12.2026): Wahrheit oder Pflicht – ohne „Wähle eine Karte“, Kette der Verdoppler unter der Schluck-Leiste */
+#gm20 .wohint{display:none}
+#gm20 #wo-pl .woby{display:none!important}
+#gm20 .woket{display:none;flex-direction:column;align-items:center;gap:6px;text-align:center;margin-top:-4px}
+#gm20 #wo-pl[data-st=card] .woket:not(:empty),#gm20 #wo-pl[data-st=pass] .woket:not(:empty){display:flex}
+#gm20 .woket small{font:800 11px var(--fn);color:rgba(255,255,255,.8);letter-spacing:.2px}
+#gm20 .woket>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px;max-width:100%}
+#gm20 .woket span{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 10px;border-radius:99px;font:800 12px/1.2 var(--fn);color:#fff;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25)}
+#gm20 .woket span b.dnc{font:800 12px/1.2 var(--fn);text-shadow:none;color:inherit;overflow-wrap:anywhere}
+#gm20 .woket .wkh span{padding:3px 8px;font-size:11px}#gm20 .woket .wkh span b.dnc{font-size:11px}
+#gm20 .woket span em{font-style:normal;font:400 12px/1 "Lilita One",var(--fn);padding:2px 6px;border-radius:99px;background:rgba(255,255,255,.16)}
+#gm20 .woket span.dn{opacity:.55}
+#gm20 .woket span.dn b{text-decoration:line-through;text-decoration-thickness:1.5px}
+#gm20 .woket span.on{background:#ffd23f;border-color:#fff;color:#22124d;box-shadow:0 0 14px rgba(255,210,63,.7)}
+#gm20 .woket span.on em{background:rgba(34,18,77,.14)}
+#gm20 .woket small b.dnc{font:inherit;text-shadow:none;color:#fff}
+#gm20 .wopass p{display:none}
+</style>
 </body></html>

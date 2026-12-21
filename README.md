@@ -526,3 +526,8 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Schriftzug etwas kleiner und höher (sonst „PFLICHT“ unten auf der Kachel angeschnitten), englische Fassung „TRUTH OR DARE“ im selben Look: `docs/cover-entwuerfe/wahrheit-cover-v211.js`.
 - Englisch: `CVE[20]=CVBE[20]`, damit die Startseite auf Englisch das englische Cover zeigt (wie bei Zufall).
 - Patch `scripts/patch-v211.js`. Getestet: Startseite DE/EN (App auf Englisch gestartet) 390×844 und 375×667, `tf-wahrheit`, `tf-js`, `layers`.
+
+### v212 – Wahrheit oder Pflicht: Spieler-Kette unter der Schluck-Leiste (21.12.2026)
+- „Wähle eine Karte“ über den beiden Karten ist weg.
+- Unter der Leiste 1 · 2 · 4 · 8 · EX steht, wer vorher verdoppelt hat und wie viel er trinken müsste: frühere Verdoppler klein und durchgestrichen, wer gerade trinken würde gelb mit 🍺 darunter. Auf der Karte und beim Weitergeben; die doppelte Erklärzeile fällt dafür weg.
+- Patch `scripts/patch-v212.js`, Test `node scripts/tf-wahrheit.js` (prüft jetzt auch die Kette).
