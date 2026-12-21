@@ -34,7 +34,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 **Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4154 · `tug` 4192 · `hockey` 4210, 7297, 9568 · `trace` 4323, 7422 · `simon` 4353 · `bomb` 4412, 6292 · `stop` 4431, 6305, 7460 · `circle` 4456, 6290 · `four` 4473, 6372, 7035, 7472 · `ttt` 4495, 9237 · `flag` 4678, 7540 · `cap` 4679, 7541, 9242 · `rps` 4687, 7430, 9226 · `arm` 4688, 6391, 7463 · `exen` 4692, 6433 · `where` 4782 · `blink` 9515
 
 ## Globale Bausteine
-- **Startseite / Navigation:** `hub` 2322, 8540 · `hmDraw` 2183 · `hsGo` 2341, 9809, 10118, 10500 · `pick` 2358, 3077, 5502, 9434, 10064, 10428 · `openG` 3501 · `closeG` 3502, 8890 · `hSet` 2327 · `showHelp` 3383, 8894, 9457
+- **Startseite / Navigation:** `hub` 2322, 8540 · `hmDraw` 2183 · `hsGo` 2341, 9809, 10118, 10501 · `pick` 2358, 3077, 5502, 9434, 10064, 10428 · `openG` 3501 · `closeG` 3502, 8890 · `hSet` 2327 · `showHelp` 3383, 8894, 9457
 - **Modus Party/Normal:** `setMode` 2186 · `tfSw` 5433 · `modeBanks` 3813 · `refreshText` 3843
 - **Sprache DE/EN:** `I18N` 3592 · `dlT` 4066
 - **Spieler (global):** `PLY` 4829 · `plBtn` 4837 · `plxH` 5221 · `plxOpen` 5234 · `plxBuild` 5224, 5721 · `plxClose` 5242, 9868

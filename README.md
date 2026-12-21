@@ -511,7 +511,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Patch `scripts/patch-v207.js`, Test `node scripts/tf-wahrheit.js` (390×844 + 375×667, DE/EN).
 
 ### v209 – Neue Cover: Boom, Wer würde eher?, Zungenbrecher (21.12.2026)
-- Timons neue Cover (glänzende 3D-Figuren am Holztisch) auf der Startseite, deutsch; Boom auch englisch. „Most likely to“ und „Tongue Twister“ behalten vorerst ihre englischen Cover.
+- Timons neue Cover (glänzende 3D-Figuren am Holztisch) auf der Startseite. Englisch zeigt seit v158 ohnehin die deutschen Cover (v158js leert CVE/CVBE), also auch dort die neuen.
 - Neon-Rahmen aus dem Bild geschnitten (die App zeichnet ihn selbst in der Cover-Farbe). Bei „Wer würde eher?“ ist der Schriftzug etwas kleiner und höher (`docs/cover-entwuerfe/wer-cover-v209.js`), sonst wäre er auf der Kachel angeschnitten.
 - Spielfarben passen schon zu den Covern, keine Änderung nötig.
 - Patch `scripts/patch-v209.js`, Bilder `docs/cover-entwuerfe/*-v209*`. Getestet: Startseite DE/EN 390×844 und 375×667 ohne JS-Fehler, `npm run -s wer`, `layers`.
@@ -520,3 +520,9 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - „Scharf“ heißt jetzt „Spicy“. **Doppelt** ohne Auswahl: das Handy geht immer an den Spieler, der in der Liste nach dir kommt (Sitznachbar), mit Bildschirm „Gib das Handy weiter an …“. Hinweis im Menü und in den Regeln: Spieler in Sitzreihenfolge eintragen.
 - Neues Design: Neon-Nacht (dunkles Violett, blaues und pinkes Leuchten), Kartenwahl als zwei schräge Spielkarten mit „ODER“, Frage als Spielkarte, Einsatz-Leiter als verbundene Punkte, keine Emoji-Deko. Titel wird zweizeilig, wenn er nicht passt (nie mehr über ? / Dreh-Knopf), Menü-Überschrift mittig.
 - Karten jetzt in `scripts/wahrheit-fragen.js`, Patch `scripts/patch-v210.js` (ersetzt den v207-Block), Test `node scripts/tf-wahrheit.js`.
+
+### v211 – Neues Cover: Wahrheit oder Pflicht (21.12.2026)
+- Timons Cover (Waschbär gegen Katze, „2x“, blau/rot) statt des Übergangscovers, Neon-Rahmen weggeschnitten.
+- Schriftzug etwas kleiner und höher (sonst „PFLICHT“ unten auf der Kachel angeschnitten), englische Fassung „TRUTH OR DARE“ im selben Look: `docs/cover-entwuerfe/wahrheit-cover-v211.js`.
+- Englisch: `CVE[20]=CVBE[20]`, damit die Startseite auf Englisch das englische Cover zeigt (wie bei Zufall).
+- Patch `scripts/patch-v211.js`. Getestet: Startseite DE/EN (App auf Englisch gestartet) 390×844 und 375×667, `tf-wahrheit`, `tf-js`, `layers`.
