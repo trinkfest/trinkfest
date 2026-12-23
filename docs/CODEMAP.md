@@ -34,7 +34,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 **Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4154 · `tug` 4192 · `hockey` 4210, 7298, 9713 · `trace` 4323, 7423 · `simon` 4353 · `bomb` 4412, 6293 · `stop` 4431, 6306, 7461 · `circle` 4456, 6291 · `four` 4473, 6373, 7036, 7473 · `ttt` 4495, 9239 · `flag` 4678, 7541 · `cap` 4679, 7542, 9244 · `rps` 4687, 7431, 9228 · `arm` 4688, 6392, 7464 · `exen` 4692, 6434 · `where` 4782 · `blink` 9660
 
 ## Globale Bausteine
-- **Startseite / Navigation:** `hub` 2322, 8542 · `hmDraw` 2183 · `hsGo` 2341, 9954, 10257, 10647 · `pick` 2358, 3077, 5503, 9579, 10203, 10569 · `openG` 3501 · `closeG` 3502, 8892 · `hSet` 2327 · `showHelp` 3383, 8896, 9602
+- **Startseite / Navigation:** `hub` 2322, 8542, 11085 · `hmDraw` 2183 · `hsGo` 2341, 9954, 10257, 10647 · `pick` 2358, 3077, 5503, 9579, 10203, 10569 · `openG` 3501 · `closeG` 3502, 8892 · `hSet` 2327 · `showHelp` 3383, 8896, 9602
 - **Modus Party/Normal:** `setMode` 2186 · `tfSw` 5434 · `modeBanks` 3813 · `refreshText` 3843
 - **Sprache DE/EN:** `I18N` 3592 · `dlT` 4066
 - **Spieler (global):** `PLY` 4829 · `plBtn` 4837 · `plxH` 5221 · `plxOpen` 5234 · `plxBuild` 5224, 5722 · `plxClose` 5242, 10013
@@ -246,6 +246,8 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v224` | 10960 | v224 (21.12.2026): Wahrheit oder Pflicht – Fragetext nie mitten im Wort umbrechen (Schrift wird stattdessen kleiner, fit() in v210js) |
 | `v225` | 10964 | v225 (21.12.2026): Stromverbrauch – Leuchten nur noch per Überblendung/Farbdrehung auf ::before (macht der Grafikchip fast gratis) statt box-shadow in jedem Bil |
 | `v225js` | 11004 | v225js (21.12.2026): Strom sparen. Ton: der Ton-Motor (AudioContext) lief nach dem ersten Tippen für immer. Jetzt schläft er nach 10 s ohne Ton (und sofort, |
+| `v226` | 11028 | v226 (23.12.2026): Winter-Look. html.xwin = Winter (1.12.–Ende Februar): Schnee, Schneehauben, Nachtblau. html.xmas = Weihnachten (1.12.–6.1.): Lichterkette, Mü |
+| `v226js` | 11075 | v226js (23.12.2026): Winter-Look nach Datum. Zum Testen in der Konsole: tfWinter('on'/'xmas'/'off'/'auto') – merkt sich localStorage tf_winter. |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
 `skEsc()` 2525 (47×) · `dlT()` 4066 (45×) · `toast()` 2354 (27×) · `c()` 5449 (23×) · `xL()` 4867 (21×) · `bpL()` 3145 (19×) · `dlLater()` 4140 (17×) · `bpBc()` 3201 (15×) · `dlBuzz()` 4138 (14×) · `plBtn()` 4837 (12×) · `plNames()` 4836 (12×) · `sqSet()` 2978 (12×) · `tfRound()` 3467 (11×) · `sqNetInit()` 3012 (11×) · `hBc()` 3070 (11×)

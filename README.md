@@ -577,3 +577,8 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Leuchtende Knöpfe und Karten sehen aus wie vorher, werden aber nicht mehr in jedem Bild neu gemalt (Prozessorlast im Test im Schnitt 52 % → 9 %).
 - Der Ton-Motor schläft nach 10 s ohne Ton und wacht von selbst wieder auf. Liegt das Handy 30 s unberührt, hält die Deko an, bis man tippt. Spiele laufen weiter.
 - Messen: `npm run -s energie` (auch mit `-- --ruhe`), Prüfen: `npm run -s ruhe`.
+
+### v226 – Winter-Look (23.12.2026)
+- Vom 1. Dezember bis Ende Februar automatisch: Schnee, Schneehauben auf Kacheln und Startknöpfen, nachtblauer Hintergrund mit verschneiten Hügeln. Vom 1. Dezember bis 6. Januar zusätzlich Lichterkette und Weihnachtsmütze am Logo.
+- Zum Testen in der Browser-Konsole: `tfWinter("xmas")`, `tfWinter("on")` (nur Winter), `tfWinter("off")`, `tfWinter("auto")`.
+- Stromsparend: zwei bewegte Schnee-Ebenen statt 36 einzelner Flocken, die Startseite braucht weniger Leistung als vorher. Nach 30 s ohne Berührung steht der Schnee still.
