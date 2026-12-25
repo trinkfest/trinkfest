@@ -621,3 +621,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 ### v235 – Bier-Animation beim Start ohne Sprung (25.12.2026)
 - Das Bier steigt gleichmäßig bis oben und bleibt dort, unten ist kein lila Streifen mehr zu sehen.
 - Test: `node scripts/tf-start.js`.
+
+### v235 – Englische Cover (25.12.2026)
+- 11 Cover haben jetzt eine englische Fassung im genau gleichen Look (Bus Driver, Horse Race, Draw the Ace, Guesstimate, Most Likely To, Guess the Emoji, Tongue Twister, Guess the Seconds, Duel, Random, Truth or Dare).
+- Die alten englischen Cover sind gelöscht. Die deutschen Cover sind unverändert.

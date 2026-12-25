@@ -1,0 +1,1 @@
+P_={1:dict(dep=24,k=.0375),2:dict(cap=1.15,dep=17,k=.03),4:dict(dep=18,k=.026),8:dict(cap=1.2,dep=15,k=.026),9:dict(cap=1.05,wo=7.5,dep=11,k=.01),10:dict(dep=21,k=.0225),11:dict(cap=1.05,wo=7.5,dep=9,k=.0),12:dict(cap=1.2,dep=16,k=.026),13:dict(dep=24,k=.035),16:dict(cap=1.02,wo=6,dep=22,k=.035),20:dict(dep=22,k=.03,r0=dict(cap=1.5,dep=14,k=.02),r1=dict(dep=22,k=.03))}

@@ -25,19 +25,19 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `#gm14` | Busfahren (online) | bp… | 2015 | `bpHostGo` 3039 · `bpJoinGo` 3042 · `bpStartO` 3088 · `bpBusDraw` 3226, 6231, 7371 |
 | `#gm15` | Duell (17 Minispiele in DLRUN) | dl…, DL… | 2030 | `dlPlay` 3908, 5946 · `dlEnd` 3916 · `dlAfterGame` 3995 · `dlFsCount` 3924, 7116 · `dlResV` 1765, 6112, 9328 · `dlT` 3941 |
 | `#gm18` | Zufall (Glücksrad, Pickr) | zf…, pk… | – | `openZF` 9662 · `spin` 9710 · `pull` 8519 · `pkPick` 9760 |
-| `#gm19` | Pass the Phone | pp… | – | `openPP` 9894, 10602 · `ppStart` 9878 · `ppDrank` 9881 · `ppBack` 9887 |
+| `#gm19` | Pass the Phone | pp… | – | `openPP` 9894, 10600 · `ppStart` 9878 · `ppDrank` 9881 · `ppBack` 9887 |
 | `#gm11` | Einstellungen |  | 1948 | `view11` 2518 · `hapToggle` 4973 · `sndToggle` 5078 · `pfSave` 3732 |
 | `#gm12` | Anmelden | au…, auth… | 1988 | `authEmail` 2545 · `authOAuth` 2541 · `auMode` 2539 |
 
 **Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4028 · `tug` 4066 · `hockey` 4084, 6954, 9367 · `trace` 4197, 7079 · `simon` 4227 · `bomb` 4286, 5949 · `stop` 4305, 5962, 7117 · `circle` 4330, 5947 · `four` 4347, 6029, 6692, 7129 · `ttt` 4369, 8893 · `flag` 4552, 7197 · `cap` 4553, 7198, 8898 · `rps` 4561, 7087, 8882 · `arm` 4562, 6048, 7120 · `exen` 4566, 6090 · `where` 4656 · `blink` 9314
 
 ## Globale Bausteine
-- **Startseite / Navigation:** `hub` 2199, 8198, 10753 · `hmDraw` 2060 · `hsGo` 2218, 9608, 9911, 10301 · `pick` 2235, 2953, 5159, 9233, 9857, 10223 · `openG` 3376 · `closeG` 3377, 8546 · `hSet` 2204 · `showHelp` 3259, 8550, 9256
+- **Startseite / Navigation:** `hub` 2199, 8198, 10751 · `hmDraw` 2060 · `hsGo` 2218, 9608, 9911, 10299 · `pick` 2235, 2953, 5159, 9233, 9857, 10223 · `openG` 3376 · `closeG` 3377, 8546 · `hSet` 2204 · `showHelp` 3259, 8550, 9256
 - **Modus Party/Normal:** `setMode` 2063 · `tfSw` 5090 · `modeBanks` 3688 · `refreshText` 3718
 - **Sprache DE/EN:** `I18N` 3467 · `dlT` 3941
 - **Spieler (global):** `PLY` 4703 · `plBtn` 4711 · `plxH` 4878 · `plxOpen` 4891 · `plxBuild` 4881, 5378 · `plxClose` 4899, 9667
 - **Ton / Vibration / Stimme:** `TFSnd` 5066 · `TFS` 5075 · `TFH` 4968 · `tfVoice` 5112 · `tfVoiceN` 5113, 5259 · `tfBeep` 5258
-- **Hilfen:** `toast` 2231 · `skEsc` 2402 · `fit` 1492, 3459, 4809, 6399, 8531, 8840, 9061, 9643, 9866, 10203, 10230, 10446, 10593, 10837
+- **Hilfen:** `toast` 2231 · `skEsc` 2402 · `fit` 1492, 3459, 4809, 6399, 8531, 8840, 9061, 9643, 9866, 10203, 10230, 10444, 10591, 10835
 - **Premium / Werbung:** `openPW` 3273 · `proDraw` 3271, 5507
 
 ## Änderungsblöcke (vNNN, neueste unten)
@@ -226,30 +226,31 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v208js` | 10017 | v208js (21.12.2026): Wer würde eher – englische Übersetzungen der Fragen, keine Wiederholung über Neustarts, Schrift schrumpft, bis jedes Wort ganz auf der K |
 | `v210` | 10052 | v210 (21.12.2026): Wahrheit oder Pflicht (#gm20) – Neon-Nacht: Wahrheit blau/violett, Pflicht pink/orange |
 | `v210js` | 10140 | v210js (21.12.2026): „Wahrheit oder Pflicht“ – Panel #gm20, Spiel-Nr. 20 (ersetzt v207js). Wahrheit/Pflicht wählen → MACH ES (1 Schluck verteilen) oder DOPPE |
-| `v212` | 10308 | v212 (21.12.2026): Wahrheit oder Pflicht – ohne „Wähle eine Karte“, Kette der Verdoppler unter der Schluck-Leiste |
-| `v214` | 10327 | v214 (21.12.2026): Zufall im Spiel – kein Titel/„?“, Umschalter Spieler/Eigene Felder oben mittig, Dreh-Knopf rechts, Deko nicht hinter der Kopfzeile |
-| `v214js` | 10340 | v214js (21.12.2026): Zufall – Umschalter Spieler/Eigene Felder aus der Spielfläche in die Kopfzeile (mittig) holen. Wird am Ende von wheelBuild/pkBuild (v197 |
-| `v215` | 10347 | v215 (21.12.2026): Wahrheit oder Pflicht – Titel einzeilig auf Höhe des Zurück-Knopfs, „?“ nie dahinter |
-| `v217` | 10353 | v217 (21.12.2026): Duell-Rundenergebnis – Stufe 4 der Verdichtung (dlfit4, nur wenn Stufe 1–3 nicht reichen) |
-| `v217js` | 10359 | v217js (21.12.2026): dlFitV um Stufe 4 für das Rundenergebnis erweitern. Bleibt es dann noch zu lang, Stufe 4 wieder weg (Text bricht dann wie bisher um). |
-| `v218` | 10367 | v218 (21.12.2026): Duell-Auslosung als Boxring („Ringsprecher“). Bühne 390×560 (Entwurf docs/vs-entwuerfe Nr. 4), per JS skaliert. |
-| `v218js` | 10411 | v218js (21.12.2026): Duell-Auslosung als Boxring („Ringsprecher“, ohne Ansage am Anfang). Ersetzt dlDuel aus v216 (Slotmaschine) und den Split-Screen aus v16 |
-| `v219` | 10520 | v219 (21.12.2026): Duell-Countdown – Umrandung in Spielerfarbe aus Schatten statt -webkit-text-stroke (Safari/iPhone zeigte den Rand aus v159 nicht) |
-| `v220` | 10526 | v220 (21.12.2026): VS-Animation – Lichtschein hinter den Namen als weicher Schatten statt filter:blur (Safari/iPhone zeichnete den Weichzeichner nur im Rechteck |
-| `v221` | 10532 | v221 (21.12.2026): Zufall – Kopfzeile/Spielfläche richten sich nach dem Zurück-Knopf (--zt/--zb aus zfTop, wandert mit der Notch): Umschalter auf seiner Höhe, R |
-| `v221js` | 10540 | v221js: Lage des Zurück-Knopfs messen (aufgerufen in layout/pkBuild, v197js) |
-| `v222` | 10544 | v222 (21.12.2026): Pass the Phone + Wer würde eher im Wahrheit-oder-Pflicht-Stil, Farben vom Cover |
-| `v222js` | 10581 | v222js (21.12.2026): gemeinsamer Titel für #gm9 (Wer würde eher?) und #gm19 (Pass the Phone): einzeilig, max. 22 px, symmetrisch ab 16 px, sonst zwischen Zur |
-| `v223` | 10607 | v223 (21.12.2026): Zufall – Glücksrad in der Bildschirmmitte (--gh = Höhe von #gm18 aus zfTop, 8px = Abstand der Spielfläche unter --zb), Spieler-Kachel bündig |
-| `v224` | 10614 | v224 (21.12.2026): Wahrheit oder Pflicht – Fragetext nie mitten im Wort umbrechen (Schrift wird stattdessen kleiner, fit() in v210js) |
-| `v225` | 10618 | v225 (21.12.2026): Stromverbrauch – Leuchten nur noch per Überblendung/Farbdrehung auf ::before (macht der Grafikchip fast gratis) statt box-shadow in jedem Bil |
-| `v225js` | 10658 | v225js (21.12.2026): Strom sparen. Ton: der Ton-Motor (AudioContext) lief nach dem ersten Tippen für immer. Jetzt schläft er nach 10 s ohne Ton (und sofort, |
-| `v226` | 10682 | v226 (23.12.2026): Winter-Look. html.xwin = Winter (1.12.–Ende Februar): Schnee, Schneehauben, Nachtblau. html.xmas = Weihnachten (1.12.–6.1.): Lichterkette, Mü |
-| `v226js` | 10729 | v226js (23.12.2026): Winter-Look nach Datum. Zum Testen in der Konsole: tfWinter('on'/'xmas'/'off'/'auto') – merkt sich localStorage tf_winter. |
-| `v227` | 10764 | v227: besser lesbar, Look bleibt |
-| `v231` | 10769 | v231: Lichterkette in Spielen höchstens so groß wie auf dem Handy (Muster wiederholt sich), damit der Titel frei bleibt |
-| `v234` | 10778 | v234 (25.12.2026): Duell-Endstand – ganzes Feld auf einer Seite, bleibt im Duell-Rot |
-| `v234js` | 10828 | v234js (25.12.2026): Duell-Endstand. st[i]: dr = alle Schlücke, bt = davon durch falsche Tipps, d = gespielte Runden, rw = gewonnene |
+| `v212` | 10306 | v212 (21.12.2026): Wahrheit oder Pflicht – ohne „Wähle eine Karte“, Kette der Verdoppler unter der Schluck-Leiste |
+| `v214` | 10325 | v214 (21.12.2026): Zufall im Spiel – kein Titel/„?“, Umschalter Spieler/Eigene Felder oben mittig, Dreh-Knopf rechts, Deko nicht hinter der Kopfzeile |
+| `v214js` | 10338 | v214js (21.12.2026): Zufall – Umschalter Spieler/Eigene Felder aus der Spielfläche in die Kopfzeile (mittig) holen. Wird am Ende von wheelBuild/pkBuild (v197 |
+| `v215` | 10345 | v215 (21.12.2026): Wahrheit oder Pflicht – Titel einzeilig auf Höhe des Zurück-Knopfs, „?“ nie dahinter |
+| `v217` | 10351 | v217 (21.12.2026): Duell-Rundenergebnis – Stufe 4 der Verdichtung (dlfit4, nur wenn Stufe 1–3 nicht reichen) |
+| `v217js` | 10357 | v217js (21.12.2026): dlFitV um Stufe 4 für das Rundenergebnis erweitern. Bleibt es dann noch zu lang, Stufe 4 wieder weg (Text bricht dann wie bisher um). |
+| `v218` | 10365 | v218 (21.12.2026): Duell-Auslosung als Boxring („Ringsprecher“). Bühne 390×560 (Entwurf docs/vs-entwuerfe Nr. 4), per JS skaliert. |
+| `v218js` | 10409 | v218js (21.12.2026): Duell-Auslosung als Boxring („Ringsprecher“, ohne Ansage am Anfang). Ersetzt dlDuel aus v216 (Slotmaschine) und den Split-Screen aus v16 |
+| `v219` | 10518 | v219 (21.12.2026): Duell-Countdown – Umrandung in Spielerfarbe aus Schatten statt -webkit-text-stroke (Safari/iPhone zeigte den Rand aus v159 nicht) |
+| `v220` | 10524 | v220 (21.12.2026): VS-Animation – Lichtschein hinter den Namen als weicher Schatten statt filter:blur (Safari/iPhone zeichnete den Weichzeichner nur im Rechteck |
+| `v221` | 10530 | v221 (21.12.2026): Zufall – Kopfzeile/Spielfläche richten sich nach dem Zurück-Knopf (--zt/--zb aus zfTop, wandert mit der Notch): Umschalter auf seiner Höhe, R |
+| `v221js` | 10538 | v221js: Lage des Zurück-Knopfs messen (aufgerufen in layout/pkBuild, v197js) |
+| `v222` | 10542 | v222 (21.12.2026): Pass the Phone + Wer würde eher im Wahrheit-oder-Pflicht-Stil, Farben vom Cover |
+| `v222js` | 10579 | v222js (21.12.2026): gemeinsamer Titel für #gm9 (Wer würde eher?) und #gm19 (Pass the Phone): einzeilig, max. 22 px, symmetrisch ab 16 px, sonst zwischen Zur |
+| `v223` | 10605 | v223 (21.12.2026): Zufall – Glücksrad in der Bildschirmmitte (--gh = Höhe von #gm18 aus zfTop, 8px = Abstand der Spielfläche unter --zb), Spieler-Kachel bündig |
+| `v224` | 10612 | v224 (21.12.2026): Wahrheit oder Pflicht – Fragetext nie mitten im Wort umbrechen (Schrift wird stattdessen kleiner, fit() in v210js) |
+| `v225` | 10616 | v225 (21.12.2026): Stromverbrauch – Leuchten nur noch per Überblendung/Farbdrehung auf ::before (macht der Grafikchip fast gratis) statt box-shadow in jedem Bil |
+| `v225js` | 10656 | v225js (21.12.2026): Strom sparen. Ton: der Ton-Motor (AudioContext) lief nach dem ersten Tippen für immer. Jetzt schläft er nach 10 s ohne Ton (und sofort, |
+| `v226` | 10680 | v226 (23.12.2026): Winter-Look. html.xwin = Winter (1.12.–Ende Februar): Schnee, Schneehauben, Nachtblau. html.xmas = Weihnachten (1.12.–6.1.): Lichterkette, Mü |
+| `v226js` | 10727 | v226js (23.12.2026): Winter-Look nach Datum. Zum Testen in der Konsole: tfWinter('on'/'xmas'/'off'/'auto') – merkt sich localStorage tf_winter. |
+| `v227` | 10762 | v227: besser lesbar, Look bleibt |
+| `v231` | 10767 | v231: Lichterkette in Spielen höchstens so groß wie auf dem Handy (Muster wiederholt sich), damit der Titel frei bleibt |
+| `v234` | 10776 | v234 (25.12.2026): Duell-Endstand – ganzes Feld auf einer Seite, bleibt im Duell-Rot |
+| `v234js` | 10826 | v234js (25.12.2026): Duell-Endstand. st[i]: dr = alle Schlücke, bt = davon durch falsche Tipps, d = gespielte Runden, rw = gewonnene |
+| `v235js` | 10856 | v235 (25.12.2026): englische Cover = deutsche Bilder mit englischem Schriftzug (Nr. = Spiel-Nr. in G). Ohne Eintrag zeigt cvg() das deutsche Cover. |
 
 ## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
-`skEsc()` 2402 (47×) · `dlT()` 3943 (45×) · `toast()` 2231 (27×) · `c()` 5105 (23×) · `xL()` 4741 (21×) · `bpL()` 3022 (19×) · `dlLater()` 4017 (17×) · `bpBc()` 3078 (15×) · `dlBuzz()` 4015 (14×) · `plBtn()` 4714 (12×) · `plNames()` 4713 (12×) · `sqSet()` 2855 (12×) · `tfRound()` 3344 (11×) · `sqNetInit()` 2889 (11×) · `hBc()` 2947 (11×)
+`skEsc()` 2402 (47×) · `dlT()` 3941 (44×) · `toast()` 2231 (27×) · `c()` 5105 (23×) · `bpL()` 3021 (19×) · `dlLater()` 4014 (16×) · `bpBc()` 3077 (15×) · `dlBuzz()` 4012 (13×) · `plBtn()` 4711 (12×) · `plNames()` 4710 (12×) · `sqSet()` 2854 (12×) · `tfRound()` 3342 (11×) · `sqNetInit()` 2888 (11×) · `pwT()` 3265 (10×) · `dlP()` 4020 (10×)
