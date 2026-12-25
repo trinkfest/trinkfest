@@ -628,3 +628,6 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v236 – Englische Spielnamen (25.12.2026)
 - Auf Englisch heißen die Spiele jetzt wie auf den Covern: „Bus Driver“ und „Circle“.
+
+### v237 – Toter Code entfernt (25.12.2026)
+- Überholte Funktionen, die alte Duell-Slotmaschine und ungenutzte Stilregeln gelöscht (83 KB). An Spielen und Aussehen ändert sich nichts.

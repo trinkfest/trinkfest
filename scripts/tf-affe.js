@@ -4,7 +4,7 @@
 const { open, args } = require('./tf-pw');
 const a = args(), SEED = +a.seed || 1, TIPPS = +a.tipps || 45, NUR = a.nur ? String(a.nur).split(',') : null;
 /* gleich ins laufende Spiel springen, sonst bleibt der Zufall in den Menüs hängen */
-const S = { 0: 'N=PLY.slice();start()', 2: "RP=[{n:'Anna',s:0,b:2},{n:'Ben',s:2,b:3}];rpay();rpaid=rpaid.map(()=>true);rstart()", 3: 'BP=PLY.slice();bstart()', 4: 'AP=PLY.slice();astart()', 11: 'zstart()', 7: 'BXP=PLY.slice();BXC.forEach(c=>bxSel.add(c.k));bxstart()', 9: 'WRP=PLY.slice();WRQ.forEach(c=>wrSel.add(c.k));wrstart()', 1: "bnNm.value='Anna';bpSolo();setTimeout(()=>{bpStartO();BPH.pl.forEach(x=>x.rdy=true);bpPyStart()},300)", 13: 'N=PLY.slice();DLP=PLY.slice();dlStart()' };
+const S = { 0: 'N=PLY.slice();start()', 2: "RP=PLY.map((n,i)=>({n,s:i%4,b:2}));rpay();rpaid=rpaid.map(()=>true);rstart()", 3: 'BP=PLY.slice();bstart()', 4: 'AP=PLY.slice();astart()', 11: 'zstart()', 7: 'BXP=PLY.slice();BXC.forEach(c=>bxSel.add(c.k));bxstart()', 9: 'WRP=PLY.slice();WRQ.forEach(c=>wrSel.add(c.k));wrstart()', 1: "bnNm.value='Anna';bpSolo();setTimeout(()=>{bpStartO();BPH.pl.forEach(x=>x.rdy=true);bpPyStart()},300)", 13: 'N=PLY.slice();DLP=PLY.slice();dlStart()' };
 const ZIELE = [...[0, 2, 3, 4, 11, 10, 12, 7, 9, 8, 1, 13].flatMap(i => [['pick' + i, `pick(${i})`]].concat(S[i] ? [['pick' + i + '-spiel', `pick(${i});${S[i]}`]] : [])), ['zufall', 'openZF()'], ['pass', 'openPP()'], ['wahrheit', 'openWO()'], ['einstellungen', 'openSet()'], ['start', '1']].filter(z => !NUR || NUR.includes(z[0].replace(/pick|-spiel/g, '')) || NUR.includes(z[0]));
 
 const stat = { tipps: 0, nach: 0 };
