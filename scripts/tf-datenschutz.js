@@ -12,6 +12,7 @@ const ok = (n, v, x) => { if (!v) bad++; console.log((v ? 'ok    ' : 'FEHLT ') +
     }, [l, web]);
     ok(l + ' App = Webseite', r.gleich, r.abs); r.namen.forEach(n => ok(`${l} nennt „${n}“`, r.T.includes(n), r.T));
     ok(l + ' Absturz-Erkennung', r.crash); ok(l + ' Stand', r.datum); ok(l + ' nicht zu breit', r.breit);
+    ok(l + ' Löschen richtig beschrieben', await p.evaluate(() => !/kannst alles jederzeit löschen|delete everything anytime/.test(document.getElementById('s11-dp').innerText)));
     if (A.shot) { await p.evaluate(() => [...document.querySelectorAll('#s11-dp h4')].find(h => /^3\./.test(h.textContent)).scrollIntoView()); await p.waitForTimeout(400); await p.screenshot({ path: `${A.shot}/ds-${l}.png`, scale: 'css' }) }
   }
   ok('keine Fehler', !t.errs.length, t.errs); await t.close(); console.log(bad ? 'FEHLER: ' + bad : 'ALLES OK'); process.exit(bad ? 1 : 0);

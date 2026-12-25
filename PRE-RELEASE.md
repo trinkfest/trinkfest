@@ -8,7 +8,7 @@ Der Nutzer will vor dem Launch an diese Punkte erinnert werden. Erledigtes abhak
 
 - [ ] AdMob: EU-Einwilligungsfenster einrichten („Datenschutz & Mitteilungen“)
 - [ ] App: ohne Einwilligung keine Werbung laden (`canRequestAds` in `adConsent`/`adShow` auswerten), erst nach dem Punkt darüber
-- [ ] Datenschutztext v230 (Online-Spiele, Absturz-Erkennung) lesen, freigeben, hochladen
+- [x] Datenschutztext v230 (Online-Spiele, Absturz-Erkennung, Löschen) hochgeladen am 25.12.2026. Offen: rechtlich prüfen lassen, ob die Absturz-Liste „unbedingt erforderlich“ ist (§ 25 Abs. 2 Nr. 2 TDDDG)
 - [ ] `config.js`: `test:false`
 - [ ] `TF_APP.id`: App-Store-Nummer eintragen
 - [ ] Echtes iPhone: Ton, Vibration, Werbung, Kauf, Wärme/Akku, Online-Räume mit mehreren Handys
