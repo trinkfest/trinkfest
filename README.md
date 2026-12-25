@@ -606,3 +606,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 ### v231 – Lichterkette hinter dem Spielnamen (25.12.2026)
 - In allen Spielen und den Einstellungen hängt die Lichterkette hinter Titel und Knöpfen. Auf Tablet/Laptop bleibt sie so klein wie auf dem Handy.
 - Test: `node scripts/tf-kette.js`.
+
+### v232 – Jedes Spiel mit eigener Lichterkette (25.12.2026)
+- Bögen, Birnenzahl und Farbfolge sind je Spiel verschieden, gezeichnet in `v226js` (`KF`, `kette()`).
+- Test: `node scripts/tf-kette.js`.

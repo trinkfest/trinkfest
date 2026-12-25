@@ -32,7 +32,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 **Duell-Minispiele (`DLRUN.<id>`, Zeile):** `react` 4028 · `tug` 4066 · `hockey` 4084, 6954, 9367 · `trace` 4197, 7079 · `simon` 4227 · `bomb` 4286, 5949 · `stop` 4305, 5962, 7117 · `circle` 4330, 5947 · `four` 4347, 6029, 6692, 7129 · `ttt` 4369, 8893 · `flag` 4552, 7197 · `cap` 4553, 7198, 8898 · `rps` 4561, 7087, 8882 · `arm` 4562, 6048, 7120 · `exen` 4566, 6090 · `where` 4656 · `blink` 9314
 
 ## Globale Bausteine
-- **Startseite / Navigation:** `hub` 2199, 8198, 10739 · `hmDraw` 2060 · `hsGo` 2218, 9608, 9911, 10301 · `pick` 2235, 2953, 5159, 9233, 9857, 10223 · `openG` 3376 · `closeG` 3377, 8546 · `hSet` 2204 · `showHelp` 3259, 8550, 9256
+- **Startseite / Navigation:** `hub` 2199, 8198, 10753 · `hmDraw` 2060 · `hsGo` 2218, 9608, 9911, 10301 · `pick` 2235, 2953, 5159, 9233, 9857, 10223 · `openG` 3376 · `closeG` 3377, 8546 · `hSet` 2204 · `showHelp` 3259, 8550, 9256
 - **Modus Party/Normal:** `setMode` 2063 · `tfSw` 5090 · `modeBanks` 3688 · `refreshText` 3718
 - **Sprache DE/EN:** `I18N` 3467 · `dlT` 3941
 - **Spieler (global):** `PLY` 4703 · `plBtn` 4711 · `plxH` 4878 · `plxOpen` 4891 · `plxBuild` 4881, 5378 · `plxClose` 4899, 9667
@@ -246,7 +246,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v225js` | 10658 | v225js (21.12.2026): Strom sparen. Ton: der Ton-Motor (AudioContext) lief nach dem ersten Tippen für immer. Jetzt schläft er nach 10 s ohne Ton (und sofort, |
 | `v226` | 10682 | v226 (23.12.2026): Winter-Look. html.xwin = Winter (1.12.–Ende Februar): Schnee, Schneehauben, Nachtblau. html.xmas = Weihnachten (1.12.–6.1.): Lichterkette, Mü |
 | `v226js` | 10729 | v226js (23.12.2026): Winter-Look nach Datum. Zum Testen in der Konsole: tfWinter('on'/'xmas'/'off'/'auto') – merkt sich localStorage tf_winter. |
-| `v227` | 10750 | v227: besser lesbar, Look bleibt |
-| `v231` | 10755 | v231: Lichterkette in Spielen höchstens so groß wie auf dem Handy (Muster wiederholt sich), damit der Titel frei bleibt |
+| `v227` | 10764 | v227: besser lesbar, Look bleibt |
+| `v231` | 10769 | v231: Lichterkette in Spielen höchstens so groß wie auf dem Handy (Muster wiederholt sich), damit der Titel frei bleibt |
 
 _(Code-Karte fehlt – `graphify update analyse`)_
