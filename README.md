@@ -613,3 +613,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v233 – Titel von „Wahrheit oder Pflicht“ sofort richtig (25.12.2026)
 - Beim ersten Öffnen und nach einem Sprachwechsel stand kurz ein falscher Titel. Test: `node scripts/tf-titel-sofort.js`.
+
+### v234 – Duell-Endstand neu (25.12.2026)
+- Alle Spieler auf einer Seite, jeder mit seinen Schlücken (oder Strafpunkten), Vergleichsbalken, Siegen und Aufteilung nach Duell und Tipps. Kein Sprung auf Weiß mehr, flüssigere Animation.
+- Test: `node scripts/tf-duel-ende.js`.

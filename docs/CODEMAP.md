@@ -37,7 +37,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 - **Sprache DE/EN:** `I18N` 3467 · `dlT` 3941
 - **Spieler (global):** `PLY` 4703 · `plBtn` 4711 · `plxH` 4878 · `plxOpen` 4891 · `plxBuild` 4881, 5378 · `plxClose` 4899, 9667
 - **Ton / Vibration / Stimme:** `TFSnd` 5066 · `TFS` 5075 · `TFH` 4968 · `tfVoice` 5112 · `tfVoiceN` 5113, 5259 · `tfBeep` 5258
-- **Hilfen:** `toast` 2231 · `skEsc` 2402 · `fit` 1492, 3459, 4809, 6399, 8531, 8840, 9061, 9643, 9866, 10203, 10230, 10446, 10593
+- **Hilfen:** `toast` 2231 · `skEsc` 2402 · `fit` 1492, 3459, 4809, 6399, 8531, 8840, 9061, 9643, 9866, 10203, 10230, 10446, 10593, 10837
 - **Premium / Werbung:** `openPW` 3273 · `proDraw` 3271, 5507
 
 ## Änderungsblöcke (vNNN, neueste unten)
@@ -248,5 +248,7 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v226js` | 10729 | v226js (23.12.2026): Winter-Look nach Datum. Zum Testen in der Konsole: tfWinter('on'/'xmas'/'off'/'auto') – merkt sich localStorage tf_winter. |
 | `v227` | 10764 | v227: besser lesbar, Look bleibt |
 | `v231` | 10769 | v231: Lichterkette in Spielen höchstens so groß wie auf dem Handy (Muster wiederholt sich), damit der Titel frei bleibt |
+| `v234` | 10778 | v234 (25.12.2026): Duell-Endstand – ganzes Feld auf einer Seite, bleibt im Duell-Rot |
+| `v234js` | 10828 | v234js (25.12.2026): Duell-Endstand. st[i]: dr = alle Schlücke, bt = davon durch falsche Tipps, d = gespielte Runden, rw = gewonnene |
 
 _(Code-Karte fehlt – `graphify update analyse`)_
