@@ -589,3 +589,12 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Das Punktmuster im Hintergrund der Spiele wird nur noch 3× statt bis zu 60× pro Sekunde neu gemalt (Strom).
 - Kleine Überschriften und der rosa Knopf bei „Zufall“ sind besser lesbar. Vier nie benutzte Funktionen entfernt.
 - Neue Tests: `node scripts/tf-affe.js` (tippt zufällig durch alle Spiele), `node scripts/tf-optik.js` (Überlappungen, Zentrierung, Kontrast, Beschriftungen).
+
+### v228 – Toter Code raus (25.12.2026)
+- Würfelfieber und Kartenchaos (schon länger gestrichen) sind jetzt auch aus dem Code entfernt: HTML, Stile, Logik, Cover, Regeltexte. App-Datei noch einmal 0,3 MB kleiner (jetzt 5,4 MB, vorher 7,6 MB).
+- Der alte Einladungslink `?kroom=` öffnet damit kein verstecktes Spiel mehr.
+- Mehrere veraltete Tests an die heutige App angepasst.
+
+### v229 – Impressum mit zwei Klicks (25.12.2026)
+- Das Impressum ist jetzt eine eigene Zeile in den Einstellungen, direkt über „Rechtliches“ (vorher drei Klicks). „Zurück“ führt von dort in die Einstellungen.
+- Test: `node scripts/tf-impressum.js`.

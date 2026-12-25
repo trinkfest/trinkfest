@@ -2,13 +2,13 @@
    Startet das Spiel mit 3 Spielern, setzt jede Frage nacheinander auf die Karte (wie wrnext + fitW)
    und misst, ob ein Wort über den Kartenrand ragt oder die Schrift zu klein wird.
    Zusätzlich: doppelte/fast gleiche Fragen, fehlende Übersetzungen, 60 Runden ohne Wiederholung.
-   npm run -s wer [-- --lang en --size 375 --min 15]
+   npm run -s wer [-- --lang en --size 375 --min 14]
    Ausgabe: nur Probleme + Zusammenfassung (Zahlen). */
 const { open, args } = require('./tf-pw');
 const a = args();
 const SIZE = a.size == 375 ? [375, 667] : [390, 844];
 const LANGS = a.lang ? [a.lang] : ['de', 'en'];
-const MIN = +(a.min || 15);
+const MIN = +(a.min || 14); /* 14 px im Entwurf = ca. 17–19 px auf dem iPhone (fit() vergrößert) */
 
 (async () => {
   let bad = 0;

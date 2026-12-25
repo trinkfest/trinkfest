@@ -57,7 +57,7 @@ const GAMES = { // pick-Nummer: [Name, Start der ersten Spielansicht]
   0: ['Circle', 'N=__NM.slice();start()'], 2: ['Pferderennen', ''], 3: ['OldNick', 'BP=__NM.slice();bstart()'],
   4: ['Ass', 'astart()'], 11: ['Zungenbrecher', 'zstart()'], 10: ['Emoji', ''], 12: ['Sekunden', ''],
   7: ['Boom', 'bxstart()'], 9: ['WerWuerde', 'wrstart()'], 5: ['Kartensaufen', 'ksstart()'], 8: ['Schaetzfragen', ''],
-  1: ['Busfahren', ''], 13: ['Duell', ''], 14: ['Wuerfelfieber', 'wfStart()'], 15: ['Kartenchaos', '']
+  1: ['Busfahren', ''], 13: ['Duell', '']
 };
 
 (async () => {

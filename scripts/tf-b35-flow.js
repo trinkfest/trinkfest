@@ -10,7 +10,9 @@ const { open } = require('./tf-pw');
     const three = async () => { for (let i = 0; i < 3; i++) {
       await p.evaluate(() => { document.querySelector('#gm3 .sc.act').click(); const [A, B] = bnb(); const c = bdeck[bt];
         if (A >= 0 && B >= 0) { bdeck[A].v = 2; bdeck[B].v = 14; c.v = 8; bguess('in') } else { bdeck[A >= 0 ? A : B].v = 5; c.v = 9; bguess('h') } });
-      await t.run(900) } };
+      await t.run(900);
+      /* seit Block 45 kommt die Wahl ab Serie 3 nach JEDER Karte: dazwischen weiterspielen */
+      if (i < 2) await p.evaluate(() => document.querySelector('#gm3 .v184go')?.click()); await t.run(300) } };
     console.log('==', lang, mode || 'party', w);
     await three(); console.log('nach 3', JSON.stringify(await st())); if (process.argv[2] && lang == 'de' && !mode) await p.screenshot({ path: process.argv[2], scale: 'css' });
     await p.click('#gm3 .v184go', { force: true }); await t.run(400); console.log('weiterspielen', JSON.stringify(await st()));

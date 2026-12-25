@@ -1,5 +1,5 @@
 /* Block 42: Zurück-Abfrage (Sekunden schätzen, Pferderennen), Pferde-?, Emoji-Raten ohne Scrollen.
-   node scripts/tf-b42.js [--shot ordner] */
+   node scripts/tf-b42.js [--shot ordner] [--lang de] [--size 390x844]  (alles zusammen > 6 min, am besten aufteilen) */
 const { open, args } = require('./tf-pw.js');
 const A = args();
 const NAMES = ['Maximilian', 'Christopher', 'Alexandra', 'Dana', 'Eli', 'Finn', 'Greta', 'Hannah-Sophie', 'Ida', 'Jonas'];
@@ -7,7 +7,7 @@ let bad = 0;
 const check = (ok, t, x) => { if (!ok) { bad++; console.log('FEHLER', t, x === undefined ? '' : JSON.stringify(x)) } };
 
 (async () => {
-  for (const lang of ['de', 'en']) for (const [w, h] of [[390, 844], [375, 667], [390, 740]]) {
+  for (const lang of A.lang ? [A.lang] : ['de', 'en']) for (const [w, h] of A.size ? [String(A.size).split('x').map(Number)] : [[390, 844], [375, 667], [390, 740]]) {
     const t = await open({ lang, clock: true }), p = t.page, tag = `${lang} ${w}x${h}`;
     /* CSS-Übergänge laufen in echter Zeit: nach dem Vorspulen kurz wirklich warten */
     const spul = t.run; t.run = async ms => { await spul(ms); await p.waitForTimeout(600) };
@@ -70,6 +70,8 @@ const check = (ok, t, x) => { if (!ok) { bad++; console.log('FEHLER', t, x === u
 
     /* ---- Emoji-Raten an einem Handy ---- */
     const layout = async (label, opt = {}) => {
+      /* erst messen, wenn das Fenster ganz hereingefahren ist */
+      await p.waitForFunction(() => { const r = document.getElementById('gm6').getBoundingClientRect(); return Math.abs(r.top) < 1 }, null, { timeout: 8000 }).catch(() => { });
       const r = await p.evaluate(() => {
         const v = document.querySelector('#gm6>.vw.on'), vr = v.getBoundingClientRect(), out = { id: v.id, sh: v.scrollHeight, ch: v.clientHeight, e: v.classList.contains('v191e'), over: [], cut: [] };
         const k = [...v.children].filter(e => getComputedStyle(e).display != 'none' && getComputedStyle(e).position == 'static' && e.offsetHeight);

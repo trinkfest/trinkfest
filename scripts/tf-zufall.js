@@ -63,7 +63,7 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     ok(r2.t && r2.n == 7, tag + ': Eigene Felder ' + JSON.stringify(r2));
     await meas('Glücksrad Felder');
     /* Dreh-Knopf */
-    await p.evaluate(() => zfRt.click()); await t.run(700);
+    await p.evaluate(() => zfRt.click()); await t.run(700); /* Übergang läuft in echter Zeit */ await p.waitForFunction(() => /matrix\(-1/.test(getComputedStyle(document.querySelector('#zfSt .zfin')).transform), null, { timeout: 3000 }).catch(() => { });
     ok(await p.evaluate(() => /matrix\(-1/.test(getComputedStyle(document.querySelector('#zfSt .zfin')).transform)), tag + ': Dreh-Knopf dreht nicht');
     const rtPos = await p.evaluate(() => { const q = document.querySelector('#gm18 .foam .qm').getBoundingClientRect(), b = zfRt.getBoundingClientRect(); return Math.abs(q.top - b.top) < 1.5 && Math.abs(b.left - q.left) < 1.5 && b.width > 10 });
     ok(rtPos, tag + ': Dreh-Knopf nicht an der Stelle des ? (v214)');

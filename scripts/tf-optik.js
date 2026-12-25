@@ -70,7 +70,7 @@ async function lauf([W, H, lang, mode]) {
     await zu(); await js(`pick(${i})`); await t.run(650); await m(name + ' Menü');
     if (st) { await js(st); await t.run(800); await m(name + ' Spiel') }
   }
-  for (const [name, c] of [['Zufall', 'openZF()'], ['PassThePhone', 'openPP()'], ['Wahrheit', 'openWO()'], ['Einstellungen', 'openG(11)'], ['Premium', 'openPW()']]) { await zu(); const f = await js(c); await t.run(700); if (f) res.push({ view: name, art: 'TESTFEHLER', el: c, txt: f, d: '' }); else await m(name) }
+  for (const [name, c] of [['Zufall', 'openZF()'], ['PassThePhone', 'openPP()'], ['Wahrheit', 'openWO()'], ['Einstellungen', 'openSet()'], ['Premium', 'openPW()']]) { await zu(); const f = await js(c); await t.run(700); if (f) res.push({ view: name, art: 'TESTFEHLER', el: c, txt: f, d: '' }); else await m(name) }
   const tag = `${W} ${lang} ${mode}`; res.forEach(r => r.tag = tag); if (t.errs.length) res.push(...t.errs.slice(0, 3).map(e => ({ view: tag, art: 'JS-FEHLER', el: '', txt: e.slice(0, 120), d: '', tag })));
   await t.close(); return res;
 }

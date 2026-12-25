@@ -9,7 +9,6 @@ const G = [ // id, Panel, Name-Feld Host, Name-Feld Gast, Code-Feld, Host-Start,
   ['sk', 'gm7', 'skNm', 'skNj', 'skCd', 'enter:skNm', 'enter:skCd'],
   ['sq', 'gm13', 'sqNm', 'sqNj', 'sqCd', 'sqHostGo()', 'sqJoinGo()'],
   ['bp', 'gm14', 'bnNm', 'bnNj', 'bnCd', 'bpHostGo()', 'bpJoinGo()'],
-  ['kc', 'gm17', 'kcNm', 'kcNj', 'kcCd', 'kcHostGo()', 'kcJoinGo()'],
   ['hr', 'gm2', 'hrNm', 'hrNj', 'hrCd', 'enter:hrNm', 'enter:hrCd'],
 ];
 async function side(prof) {

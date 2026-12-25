@@ -8,6 +8,8 @@ const S = { 0: 'N=PLY.slice();start()', 2: "RP=[{n:'Anna',s:0,b:2},{n:'Ben',s:2,
 const ZIELE = [...[0, 2, 3, 4, 11, 10, 12, 7, 9, 8, 1, 13].flatMap(i => [['pick' + i, `pick(${i})`]].concat(S[i] ? [['pick' + i + '-spiel', `pick(${i});${S[i]}`]] : [])), ['zufall', 'openZF()'], ['pass', 'openPP()'], ['wahrheit', 'openWO()'], ['einstellungen', 'openSet()'], ['start', '1']].filter(z => !NUR || NUR.includes(z[0].replace(/pick|-spiel/g, '')) || NUR.includes(z[0]));
 
 const stat = { tipps: 0, nach: 0 };
+/* ein Bereich darf höchstens 60 s dauern, sonst wird er als Hänger gemeldet */
+const GRENZE = 60e3;
 async function arbeiter(nr, q, funde) {
   const lang = a.lang || (nr % 2 ? 'en' : 'de'), mode = nr > 1 ? 'normal' : 'party';
   const t = await open({ clock: true, lang, mode }), p = t.page; let s = SEED * 7919 + nr * 104729 + 1, letzte = [];
@@ -18,6 +20,7 @@ async function arbeiter(nr, q, funde) {
   while (q.length) {
     const [name, start] = q.shift(); letzte = [];
     const pruef = wo => { while (t.errs.length) funde.push({ name, tag: lang + ' ' + mode, e: t.errs.shift(), wo: wo + ': ' + letzte.slice(-5).join(' > ') }) };
+    const wache = setTimeout(() => { funde.push({ name, tag: lang + ' ' + mode, e: 'HÄNGT länger als 60 s', wo: letzte.slice(-5).join(' > ') + ' | ' + p.url().slice(0, 80) }); p.context().browser().close().catch(() => { }) }, GRENZE);
     try {
       await p.evaluate(c => { document.querySelectorAll('.gm.on,.md.on').forEach(x => x.classList.remove('on')); eval(c) }, start); await t.run(900); pruef('Öffnen');
       for (let i = 0; i < TIPPS; i++) {
@@ -33,9 +36,10 @@ async function arbeiter(nr, q, funde) {
       }
       const rot = await p.evaluate(() => !!document.getElementById('tferr')); if (rot) { funde.push({ name, tag: lang + ' ' + mode, e: 'Roter Fehlerkasten sichtbar', wo: '' }); await p.evaluate(() => document.getElementById('tferr').remove()) }
       if (a.zeig) console.log(name + ' (' + lang + ' ' + mode + '): ' + letzte.join(' > '));
-    } catch (e) { funde.push({ name, tag: lang + ' ' + mode, e: 'TEST: ' + e.message.split('\n')[0].slice(0, 140), wo: letzte.slice(-4).join(' > ') }) }
+    } catch (e) { funde.push({ name, tag: lang + ' ' + mode, e: 'TEST: ' + e.message.split('\n')[0].slice(0, 140), wo: letzte.slice(-4).join(' > ') }) } finally { clearTimeout(wache) }
+    if (!p.context().browser()?.isConnected()) return; /* nach einem Hänger übernehmen die anderen Browser den Rest */
   }
-  await t.close();
+  await t.close().catch(() => { });
 }
 
 (async () => {

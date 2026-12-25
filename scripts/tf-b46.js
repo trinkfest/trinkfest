@@ -25,9 +25,9 @@ const out = process.argv[2];
     await p.evaluate(names => { dlPopClose(); DLP = names.slice(); dlStart(); DLS.gl = ['blink', 'ttt', 'tug']; DLS.gi = 0; dlV(dlBettors().length ? 'tp' : 'gs') }, names); await t.run(900);
     if (n > 2) {
       await p.evaluate(() => dlBettors().forEach(i => dlTip(i, DLS.a))); await t.run(600);
-      const g = await p.evaluate(() => { const e = document.getElementById('d-tp'), r = x => e.querySelector(x).getBoundingClientRect(), E = e.getBoundingClientRect(), b = r('#dlTpGo'); return { gap: Math.round(r('h3').top - r('.dbm').bottom), unten: Math.round(E.bottom - b.bottom), seite: Math.round(b.left - E.left), scroll: e.scrollHeight - e.clientHeight, k: E.width / e.offsetWidth, anim: getComputedStyle(e.querySelector('#dlTpGo')).animationName } });
+      const g = await p.evaluate(() => { const e = document.getElementById('d-tp'), r = x => e.querySelector(x).getBoundingClientRect(), E = e.getBoundingClientRect(), b = r('#dlTpGo'); return { gap: Math.round(r('h3').top - r('.dbm').bottom), unten: Math.round(E.bottom - b.bottom), seite: Math.round(b.left - E.left), scroll: e.scrollHeight - e.clientHeight, k: E.width / e.offsetWidth, anim: getComputedStyle(e.querySelector('#dlTpGo'), '::before').animationName } });
       /* Leuchten reicht höchstens 20 px (unten) / 17 px (Seite) im 280er-Raum */
-      check(g.gap >= 0 && g.gap < 30 && g.unten >= 20 * g.k - 1 && g.seite >= 17 * g.k - 1 && g.scroll <= 1 && g.anim == 'v195gl', 'Wetten ' + JSON.stringify(g));
+      check(g.gap >= 0 && g.gap < 30 && g.unten >= 20 * g.k - 1 && g.seite >= 17 * g.k - 1 && g.scroll <= 1 && g.anim == 'v225o' /* seit v225 liegt das Leuchten auf ::before */, 'Wetten ' + JSON.stringify(g));
       if (n == 4 && lang == 'de') console.log(tag, 'Wetten', JSON.stringify(g));
       o = await over('#d-tp .dsb, #d-tp .dxh b, #d-tp h3, #d-tp .bt'); check(!o.length, 'Wetten Text ragt raus: ' + o);
       await shot('tp');
