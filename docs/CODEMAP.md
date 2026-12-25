@@ -251,4 +251,5 @@ _Zahlen = Zeile in `index.html`. Mehrere Zahlen = später in einem vNNN-Block ü
 | `v234` | 10778 | v234 (25.12.2026): Duell-Endstand – ganzes Feld auf einer Seite, bleibt im Duell-Rot |
 | `v234js` | 10828 | v234js (25.12.2026): Duell-Endstand. st[i]: dr = alle Schlücke, bt = davon durch falsche Tipps, d = gespielte Runden, rw = gewonnene |
 
-_(Code-Karte fehlt – `graphify update analyse`)_
+## Meistbenutzte Funktionen (vor Änderung `graphify affected` prüfen)
+`skEsc()` 2402 (47×) · `dlT()` 3943 (45×) · `toast()` 2231 (27×) · `c()` 5105 (23×) · `xL()` 4741 (21×) · `bpL()` 3022 (19×) · `dlLater()` 4017 (17×) · `bpBc()` 3078 (15×) · `dlBuzz()` 4015 (14×) · `plBtn()` 4714 (12×) · `plNames()` 4713 (12×) · `sqSet()` 2855 (12×) · `tfRound()` 3344 (11×) · `sqNetInit()` 2889 (11×) · `hBc()` 2947 (11×)

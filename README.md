@@ -617,3 +617,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 ### v234 – Duell-Endstand neu (25.12.2026)
 - Alle Spieler auf einer Seite, jeder mit seinen Schlücken (oder Strafpunkten), Vergleichsbalken, Siegen und Aufteilung nach Duell und Tipps. Kein Sprung auf Weiß mehr, flüssigere Animation.
 - Test: `node scripts/tf-duel-ende.js`.
+
+### v235 – Bier-Animation beim Start ohne Sprung (25.12.2026)
+- Das Bier steigt gleichmäßig bis oben und bleibt dort, unten ist kein lila Streifen mehr zu sehen.
+- Test: `node scripts/tf-start.js`.

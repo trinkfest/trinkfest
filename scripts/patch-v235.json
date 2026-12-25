@@ -1,0 +1,5 @@
+[
+["#tfb .bf{position:absolute;left:0;right:0;top:-30px;bottom:0;","#tfb .bf{position:absolute;left:0;right:0;top:-30px;bottom:-60px;/* v235: Reserve unten */"],
+[" /* Bier steigt: anfangs zügig, oben langsamer, kleines Schwappen am Ende */"," /* Bier steigt: anfangs zügig, oben weich auslaufend; v235: ohne Überschwingen (sprang oben zurück, unten war Lila zu sehen) */"],
+["{transform:'translateY(100%)'},{transform:'translateY(55%)',offset:.35},{transform:'translateY(-1.5%)',offset:.88},{transform:'translateY(0)'}]","{transform:'translateY(100%)'},{transform:'translateY(0)'}]"]
+]

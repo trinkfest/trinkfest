@@ -6609,7 +6609,7 @@ html .hub .htb{margin:calc(3px + var(--sab,0px) / 2) auto calc(3px + var(--sab,0
 <style id="v154">/* v154 (27.11.): Profil-Koepfe ganz im Kreis; Start-Animation Bier fuellt den Bildschirm */
 .pgb img,.pfa img,.sqdot.av img{object-fit:contain;padding:9%;box-sizing:border-box;border-radius:0}
 #tfb{position:fixed;inset:0;z-index:2147483646;overflow:hidden;background:radial-gradient(120% 70% at 50% 35%,#3b1a78 0,#22104a 45%,#0d0420 100%);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
-#tfb .bf{position:absolute;left:0;right:0;top:-30px;bottom:0;transform:translateY(100%);will-change:transform}
+#tfb .bf{position:absolute;left:0;right:0;top:-30px;bottom:-60px;/* v235: Reserve unten */transform:translateY(100%);will-change:transform}
 #tfb .fw{position:absolute;left:0;top:0;width:200%;height:22px;display:flex;will-change:transform}
 #tfb .fw svg{width:50%;height:100%;display:block;flex:none}
 #tfb .fm{position:absolute;left:0;right:0;top:21px;height:22px;background:linear-gradient(#fff4d6,#ffe39a)}
@@ -6646,8 +6646,8 @@ function play(){if(done)return;
  if(RM||!Element.prototype.animate){bf.style.transform='translateY(0)';wm.style.opacity=1;fade(700);return}
  var T=1900;
  A(wm,[{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'scale(1.05)',offset:.7},{opacity:1,transform:'scale(1)'}],{duration:520,delay:80,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});
- /* Bier steigt: anfangs zügig, oben langsamer, kleines Schwappen am Ende */
- A(bf,[{transform:'translateY(100%)'},{transform:'translateY(55%)',offset:.35},{transform:'translateY(-1.5%)',offset:.88},{transform:'translateY(0)'}],{duration:T,delay:150,easing:'cubic-bezier(.4,.1,.4,1)',fill:'both'});
+ /* Bier steigt: anfangs zügig, oben weich auslaufend; v235: ohne Überschwingen (sprang oben zurück, unten war Lila zu sehen) */
+ A(bf,[{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:T,delay:150,easing:'cubic-bezier(.4,.1,.4,1)',fill:'both'});
  A(fw,[{transform:'translateX(0)'},{transform:'translateX(-50%)'}],{duration:1100,iterations:Infinity,easing:'linear'});
  [].forEach.call(R.querySelectorAll('.br i'),function(b,i){var d=900+Math.random()*900;A(b,[{transform:'translateY(0)',opacity:0},{opacity:.85,offset:.15},{transform:'translateY(-110vh)',opacity:.6}],{duration:d,delay:Math.random()*700,iterations:Infinity,easing:'cubic-bezier(.5,0,.9,.6)'})});
  try{if(window.TFH)setTimeout(function(){if(!done)TFH('light')},T+150)}catch(e){}
