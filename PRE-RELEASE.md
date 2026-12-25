@@ -2,6 +2,19 @@
 
 Die Prüfung gegen Apples Richtlinien (25 Punkte, Risiko, Lösung, wer) steht in `APP-STORE-PRUEFUNG.md` (Version 111). Allgemeine Orientierung, keine Rechtsberatung. Nicht jeder Punkt gilt für jede App. `npm run release-check` prüft einen Teil davon automatisch.
 
+## Must-haves vor dem Launch (Stand 25.12.2026)
+
+Der Nutzer will vor dem Launch an diese Punkte erinnert werden. Erledigtes abhaken.
+
+- [ ] AdMob: EU-Einwilligungsfenster einrichten („Datenschutz & Mitteilungen“)
+- [ ] App: ohne Einwilligung keine Werbung laden (`canRequestAds` in `adConsent`/`adShow` auswerten), erst nach dem Punkt darüber
+- [ ] Datenschutztext v230 (Online-Spiele, Absturz-Erkennung) lesen, freigeben, hochladen
+- [ ] `config.js`: `test:false`
+- [ ] `TF_APP.id`: App-Store-Nummer eintragen
+- [ ] Echtes iPhone: Ton, Vibration, Werbung, Kauf, Wärme/Akku, Online-Räume mit mehreren Handys
+- [ ] `APP-STORE-PRUEFUNG.md`: Hinweistext für Apple aktualisieren (Online-Spiele, Werbung jede 2. Runde)
+- [ ] Klären: Auftragsverarbeitungsvertrag mit Supabase, Umsatzsteuer-ID im Impressum (falls vorhanden)
+
 ## Die 20 Punkte
 
 | # | Punkt | Stand | Was noch fehlt (nur ihr) |
