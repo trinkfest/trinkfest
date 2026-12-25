@@ -610,3 +610,6 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 ### v232 – Jedes Spiel mit eigener Lichterkette (25.12.2026)
 - Bögen, Birnenzahl und Farbfolge sind je Spiel verschieden, gezeichnet in `v226js` (`KF`, `kette()`).
 - Test: `node scripts/tf-kette.js`.
+
+### v233 – Titel von „Wahrheit oder Pflicht“ sofort richtig (25.12.2026)
+- Beim ersten Öffnen und nach einem Sprachwechsel stand kurz ein falscher Titel. Test: `node scripts/tf-titel-sofort.js`.

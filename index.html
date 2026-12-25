@@ -10192,7 +10192,7 @@ function texts(){var g=build();
  $('woP').textContent=L('PFLICHT','DARE');$('woPs').textContent=L('Aufgabe machen','Do a task');
  var qm=g.querySelector('.foam .qm');if(qm)qm.setAttribute('aria-label',L('Spielregeln','Rules'))}
 
-function view(v){var g=build();g.dataset.v=v;g.querySelectorAll(':scope>.vw').forEach(function(e){e.classList.toggle('on',e.id=='wo-'+v)});if(v=='su')setup();try{rtUpd()}catch(e){}requestAnimationFrame(logo)}
+function view(v){var g=build();g.dataset.v=v;g.querySelectorAll(':scope>.vw').forEach(function(e){e.classList.toggle('on',e.id=='wo-'+v)});if(v=='su')setup();try{rtUpd()}catch(e){}logo();requestAnimationFrame(logo)} /* v233: Titel sofort, sonst steht kurz „Wer würde eher?“ da */
 /* v215: Titel einzeilig, max. 20 px, mittig auf Höhe des Zurück-Knopfs; passt er mittig nicht ab 16 px, zwischen Zurück und „?“ bis 11 px */
 function logo(){var g=$('gm20');if(!g||!g.classList.contains('on'))return;var f=g.querySelector('.foam'),lg=f&&f.querySelector('.logo'),q=f&&f.querySelector('.qm'),rt=f&&f.querySelector('.rt'),bk=f&&f.querySelector('.sr:not(.qm):not(.rt)');if(!lg||!q)return;
  lg.classList.remove('l2');lg.innerHTML=LANG=='en'?'Truth or Dare':'Wahrheit oder Pflicht';lg.style.left=lg.style.right=lg.style.fontSize=lg.style.top='';
