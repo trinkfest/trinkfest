@@ -1,8 +1,10 @@
 /* Prüft v225: Ton schläft nach 10 s und wacht beim nächsten Ton wieder auf, Ton aus weckt nichts, Boom-Schleife stoppt,
    Deko ruht nach 30 s und läuft nach Berührung weiter, Schätzfragen-/Emoji-Timer enden beim Schließen. npm run -s ruhe (ca. 45 s) */
 const { open } = require('./tf-pw');
+/* WebKit unter Windows hat keinen AudioContext: dort mit --chrome starten, Berührung = Mausklick */
+const CH = process.argv.includes('--chrome');
 (async () => {
-  const { page: p, errs, close } = await open(); let bad = 0;
+  const { page: p, errs, close } = await open(); if (CH) p.touchscreen.tap = (x, y) => p.mouse.click(x, y); let bad = 0;
   const ok = (n, v, x) => { if (!v) bad++; console.log((v ? 'ok   ' : 'FEHLT ') + n + (x != null ? ' (' + x + ')' : '')) };
   const st = () => p.evaluate(() => TFS.ctx().state), idle = () => p.evaluate(() => document.documentElement.classList.contains('tfidle'));
   await p.touchscreen.tap(195, 5); await p.waitForTimeout(400); ok('Ton wach nach Tippen', await st() == 'running', await st());

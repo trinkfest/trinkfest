@@ -9,7 +9,8 @@ const { execSync } = require('child_process');
 const a = args(), SEK = +a.sek || 2, NUR = a.nur ? String(a.nur).split(',') : null;
 const t2s = t => t.split(/[-:]/).reduce((s, x) => s * 60 + parseFloat(x.replace(',', '.')), 0);
 /* nur Prozesse, die DIESES Skript gestartet hat: vorher/nachher-Vergleich der PIDs */
-const ps = () => execSync('ps -Axo pid=,time=,command=', { encoding: 'utf8', maxBuffer: 1e8 }).split('\n').filter(l => /ms-playwright.*webkit|com\.apple\.WebKit/i.test(l) && /ms-playwright/.test(l)).map(l => { const m = l.trim().match(/^(\d+)\s+(\S+)\s+(.*)$/); return [m[1], t2s(m[2])] });
+const WIN = process.platform == 'win32'; /* Windows: gleiche Werte über Get-Process */
+const ps = () => WIN ? execSync(`powershell -NoProfile -Command "Get-Process | Where-Object { $_.Path -like '*ms-playwright*webkit*' } | ForEach-Object { '{0} {1}' -f $_.Id, [int64]$_.TotalProcessorTime.TotalMilliseconds }"`, { encoding: 'utf8' }).split('\n').map(l => l.trim().split(' ')).filter(x => x.length == 2).map(x => [x[0], +x[1] / 1000]) : execSync('ps -Axo pid=,time=,command=', { encoding: 'utf8', maxBuffer: 1e8 }).split('\n').filter(l => /ms-playwright.*webkit|com\.apple\.WebKit/i.test(l) && /ms-playwright/.test(l)).map(l => { const m = l.trim().match(/^(\d+)\s+(\S+)\s+(.*)$/); return [m[1], t2s(m[2])] });
 (async () => {
   const alt = new Set(ps().map(x => x[0]));
   const { page, errs, close } = await open({ init: () => {

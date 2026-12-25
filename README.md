@@ -582,3 +582,10 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Vom 1. Dezember bis Ende Februar automatisch: Schnee, Schneehauben auf Kacheln und Startknöpfen, nachtblauer Hintergrund mit verschneiten Hügeln. Vom 1. Dezember bis 6. Januar zusätzlich Lichterkette und Weihnachtsmütze am Logo.
 - Zum Testen in der Browser-Konsole: `tfWinter("xmas")`, `tfWinter("on")` (nur Winter), `tfWinter("off")`, `tfWinter("auto")`.
 - Stromsparend: zwei bewegte Schnee-Ebenen statt 36 einzelner Flocken, die Startseite braucht weniger Leistung als vorher. Nach 30 s ohne Berührung steht der Schnee still.
+
+### v227 – Aufräumen und Feinschliff (25.12.2026)
+- App-Datei ca. 1,8 MB kleiner (7,57 → 5,73 MB): 15 Cover steckten doppelt drin, jetzt jedes nur noch einmal. Aussehen unverändert.
+- Bei einem Skriptfehler sehen Spieler keinen roten Technik-Kasten mehr. Am Rechner (localhost) oder mit `tf_debug=1` erscheint er weiter.
+- Das Punktmuster im Hintergrund der Spiele wird nur noch 3× statt bis zu 60× pro Sekunde neu gemalt (Strom).
+- Kleine Überschriften und der rosa Knopf bei „Zufall“ sind besser lesbar. Vier nie benutzte Funktionen entfernt.
+- Neue Tests: `node scripts/tf-affe.js` (tippt zufällig durch alle Spiele), `node scripts/tf-optik.js` (Überlappungen, Zentrierung, Kontrast, Beschriftungen).
