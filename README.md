@@ -602,3 +602,7 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 ### v230 – Datenschutzerklärung ergänzt (25.12.2026)
 - Punkt 3 nennt die lokale Absturz-Erkennung, Punkt 4 alle fünf Online-Spiele mit ihren Namen aus der App (Deutsch und Englisch, App und `datenschutz.html`).
 - Test: `node scripts/tf-datenschutz.js`. Must-haves vor dem Launch stehen oben in `PRE-RELEASE.md`.
+
+### v231 – Lichterkette hinter dem Spielnamen (25.12.2026)
+- In allen Spielen und den Einstellungen hängt die Lichterkette hinter Titel und Knöpfen. Auf Tablet/Laptop bleibt sie so klein wie auf dem Handy.
+- Test: `node scripts/tf-kette.js`.

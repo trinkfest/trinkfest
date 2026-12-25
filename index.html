@@ -10740,7 +10740,7 @@ html.xmas .w226h{all:unset;display:block;position:absolute;left:-7px;top:-11px;w
   if(hub&&!hub.querySelector('.w226')){hub.insertBefore(el('div','w226 sn'),hub.firstChild);hub.appendChild(el('div','w226 fr'));
    var fo=hub.querySelector('.foam.hb'),lo=fo&&fo.querySelector('.logo');if(fo)fo.appendChild(el('s','w226l'));if(lo)lo.appendChild(el('s','w226h'))}
   document.querySelectorAll('.gm').forEach(function(g){if(g.querySelector(':scope>.w226'))return;g.appendChild(el('div','w226 sn'));
-   var fo=g.querySelector(':scope>.foam');if(fo)fo.appendChild(el('s','w226l'))})}
+   var fo=g.querySelector(':scope>.foam');if(fo)fo.insertBefore(el('s','w226l'),fo.querySelector(':scope>.logo'))})} /* v231: Kette hinter den Titel */
  window.tfWinter=function(s){try{localStorage.setItem('tf_winter',s||'auto')}catch(e){}upd()};
  function init(){put();var home=document.getElementById('home');if(home)new MutationObserver(put).observe(home,{childList:true})}
  upd();if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -10751,5 +10751,10 @@ html.xmas .w226h{all:unset;display:block;position:absolute;left:-7px;top:-11px;w
 /* v227: besser lesbar, Look bleibt */
 .bxh{color:rgba(255,255,255,.96)}
 #gm18 .zfmg .bxc.on{text-shadow:0 1px 2px rgba(92,0,56,.75),0 0 1px rgba(92,0,56,.6)}
+</style>
+<style id="v231">
+/* v231: Lichterkette in Spielen höchstens so groß wie auf dem Handy (Muster wiederholt sich), damit der Titel frei bleibt */
+@media (min-width:460px){html.xmas .gm>.foam>.w226l{aspect-ratio:auto;height:40px}}
+html.xmas .gm>.foam>.w226l,html.xmas .gm>.foam>.w226l::before,html.xmas .gm>.foam>.w226l::after{background-repeat:repeat-x;background-position:50% 0;background-size:auto 100%}
 </style>
 </body></html>
