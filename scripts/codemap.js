@@ -46,7 +46,7 @@ const GAMES = [
   ['gm13', 'Schätzfragen (online/1 Handy)', 'sq…, h…', ['sqHostGo', 'sqJoinGo', 'sqLcGo', 'hStart', 'hNext']],
   ['gm14', 'Busfahren (online)', 'bp…', ['bpHostGo', 'bpJoinGo', 'bpStartO', 'bpBusDraw']],
   ['gm15', 'Duell (17 Minispiele in DLRUN)', 'dl…, DL…', ['dlPlay', 'dlEnd', 'dlAfterGame', 'dlFsCount', 'dlResV', 'dlT']],
-  ['gm18', 'Zufall (Glücksrad, Pickr)', 'zf…, pk…', ['openZF', 'spin', 'pull', 'pkPick']],
+  ['gm18', 'Zufall (Glücksrad, Choose)', 'zf…, pk…', ['openZF', 'spin', 'pull', 'pkPick']],
   ['gm19', 'Pass the Phone', 'pp…', ['openPP', 'ppStart', 'ppDrank', 'ppBack']],
   ['gm11', 'Einstellungen', '', ['view11', 'hapToggle', 'sndToggle', 'pfSave']],
   ['gm12', 'Anmelden', 'au…, auth…', ['authEmail', 'authOAuth', 'auMode']],

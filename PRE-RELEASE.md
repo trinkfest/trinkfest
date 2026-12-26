@@ -13,6 +13,8 @@ Der Nutzer will vor dem Launch an diese Punkte erinnert werden. Erledigtes abhak
 - [ ] `TF_APP.id`: App-Store-Nummer eintragen
 - [ ] Echtes iPhone: Ton, Vibration, Werbung, Kauf, Wärme/Akku, Online-Räume mit mehreren Handys
 - [ ] `APP-STORE-PRUEFUNG.md`: Hinweistext für Apple aktualisieren (Online-Spiele, Werbung jede 2. Runde)
+- [ ] Name „Old Nick“ klären: Rum-Marke (Bardinet, auch in Deutschland für Getränke geschützt), anwaltlich prüfen lassen oder umbenennen
+- [ ] Cover, Logo, Icon: je Bild notieren, wer es womit erstellt hat (mehrere Cover kamen nach Timons Bestätigung vom 14.11.)
 - [ ] Klären: Auftragsverarbeitungsvertrag mit Supabase, Umsatzsteuer-ID im Impressum (falls vorhanden)
 
 ## Die 20 Punkte

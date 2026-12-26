@@ -1,6 +1,6 @@
 /* Test für das Spiel „Zufall“ (#gm18, Block 48 / v197, seit v199 ohne Slot/Trinken, seit v203 ohne Leiste/Knöpfe: Rad antippen; v214: Umschalter oben in der Kopfzeile, kein „Du bist dran!“).
-   Öffnet die Kachel auf der Startseite, spielt Glücksrad (Spieler + eigene Felder) und Pickr
-   (Pickr mit simulierten Mehrfach-Touches über CDP) und misst „Schrift über Kachelrand“ wie tf-textrand.js.
+   Öffnet die Kachel auf der Startseite, spielt Glücksrad (Spieler + eigene Felder) und Choose
+   (Choose mit simulierten Mehrfach-Touches über CDP) und misst „Schrift über Kachelrand“ wie tf-textrand.js.
    npm run -s test-zufall [-- --only 390 --lang de --mode normal --shot pfad.png] */
 const { open, args } = require('./tf-pw');
 const fs = require('fs'), path = require('path');
@@ -30,7 +30,7 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     await meas('Zufall Menü');
     /* Hilfe */
     await p.evaluate(() => showHelp('zf')); await t.run(400);
-    ok(await p.evaluate(() => { const h = document.getElementById('hlx'); return !!h && /Pickr/.test(h.textContent) }), tag + ': Hilfe fehlt');
+    ok(await p.evaluate(() => { const h = document.getElementById('hlx'); return !!h && /Choose/.test(h.textContent) }), tag + ': Hilfe fehlt');
     await meas('Zufall Hilfe');
     await p.evaluate(() => hlp.classList.remove('on'));
     /* Glücksrad mit Spielern */
@@ -39,7 +39,7 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     const geo = await p.evaluate(() => { const r = e => e.getBoundingClientRect(), g = r(gm18), wh = r(zfWh), rs = r(zfRes), sc = r(document.querySelector('.zfsg')), bs = [...document.querySelectorAll('.zfsg button')].map(r);
       return { gb: g.bottom, rb: rs.bottom, wt: wh.top, sb: sc.bottom, S: wh.width, mid: Math.abs((sc.left + sc.right) / 2 - (g.left + g.right) / 2), bw: Math.abs(bs[0].width - bs[1].width), weg: !!(window.zfSeg || window.zfGo || window.zfEd) } });
     ok(geo.rb <= geo.gb + 1 && geo.wt > geo.sb && geo.mid < 1.5 && !geo.weg && geo.S >= 200, tag + ': Glücksrad passt nicht ' + JSON.stringify(geo));
-    /* v221: Zurück-Knopf/Umschalter dürfen Rad, Zeiger und Pickr-Fläche nicht überschneiden */
+    /* v221: Zurück-Knopf/Umschalter dürfen Rad, Zeiger und Choose-Fläche nicht überschneiden */
     const kopf = () => p.evaluate(() => { const R = e => e.getBoundingClientRect(), s = R(gm18.querySelector('.foam .sr')), g = gm18.querySelector('.foam .zfsg'), c = document.querySelector('#zfPtr path'), k = document.getElementById('zfPk');
       return { sr: s.bottom, st: R(zfSt).top, sg: g && Math.abs((R(g).top + R(g).bottom) / 2 - (s.top + s.bottom) / 2), sgb: g && R(g).bottom, ptr: c && R(c).top, pk: k && R(k).top, clip: c && getComputedStyle(c.closest('svg')).overflow } });
     const kw = await kopf();
@@ -72,10 +72,10 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     const v199 = await p.evaluate(() => { const t = gm18.textContent + document.getElementById('zfMn').textContent; const im = new Image(); im.src = document.querySelector('#tp0 .ht[onclick="hsGo(' + ZF_I + ')"] img').src;
       return { pkIc: !!zfMg.querySelector('[data-m=p] svg'), mg: [...zfMg.querySelectorAll('[data-m]')].map(b => b.dataset.m).join(''), drink: /trink|drink|schluck|sip|🍺/i.test(t), cov: im.src.length } });
     ok(v199.pkIc && v199.mg == 'wp' && !v199.drink && v199.cov > 100000, tag + ': v199 ' + JSON.stringify(v199));
-    /* Pickr mit 3 simulierten Fingern */
+    /* Choose mit 3 simulierten Fingern */
     await p.evaluate(() => { zfBack(); document.querySelector('#zfMg [data-m=p]').click(); zfStart() }); await t.run(500);
-    const kp = await kopf(); ok(kp.pk > kp.sr, tag + ': Pickr-Fläche überschneidet Zurück-Knopf ' + JSON.stringify(kp));
-    await meas('Pickr');
+    const kp = await kopf(); ok(kp.pk > kp.sr, tag + ': Choose-Fläche überschneidet Zurück-Knopf ' + JSON.stringify(kp));
+    await meas('Choose');
     const c = await p.context().newCDPSession(p);
     await c.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
     const pk = await p.evaluate(() => { const r = zfPk.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height } });
@@ -85,22 +85,22 @@ const MEASURE = src.slice(src.indexOf('function measure(view)'), src.indexOf('\n
     await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: P });
     await t.run(300);
     const n3 = await p.evaluate(() => zfPk.querySelectorAll('.zff').length);
-    ok(n3 == 3, tag + ': Pickr erkennt nicht 3 Finger, sondern ' + n3);
-    ok(await p.evaluate(() => !!document.querySelector('#zfPk .zfph svg') && !/☝/.test(document.querySelector('#zfPk .zfph').textContent)), tag + ': Pickr-Hinweis ohne Handy-Symbol');
+    ok(n3 == 3, tag + ': Choose erkennt nicht 3 Finger, sondern ' + n3);
+    ok(await p.evaluate(() => !!document.querySelector('#zfPk .zfph svg') && !/☝/.test(document.querySelector('#zfPk .zfph').textContent)), tag + ': Choose-Hinweis ohne Handy-Symbol');
     /* ein Finger hebt ab während des Countdowns -> Zeit neu */
     await t.run(1500);
     await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [P[2]] });
     await t.run(1800);
     const mid = await p.evaluate(() => ({ live: zfPk.querySelectorAll('.zff:not(.out)').length, win: zfPk.querySelectorAll('.zff.win').length }));
-    ok(mid.live == 2 && mid.win == 0, tag + ': Pickr nach Abheben ' + JSON.stringify(mid));
+    ok(mid.live == 2 && mid.win == 0, tag + ': Choose nach Abheben ' + JSON.stringify(mid));
     await t.run(2600);
     const pr = await p.evaluate(() => ({ win: zfPk.querySelectorAll('.zff.win').length, out: zfPk.querySelectorAll('.zff.out').length, lbl: (zfPk.querySelector('.zfwl') || {}).textContent, spot: zfSpot.classList.contains('on') }));
-    ok(pr.win == 1 && pr.out == 1 && !pr.lbl && pr.spot /* v214: kein „Du bist dran!“ */, tag + ': Pickr wählt nicht aus ' + JSON.stringify(pr));
-    await meas('Pickr Ergebnis');
+    ok(pr.win == 1 && pr.out == 1 && !pr.lbl && pr.spot /* v214: kein „Du bist dran!“ */, tag + ': Choose wählt nicht aus ' + JSON.stringify(pr));
+    await meas('Choose Ergebnis');
     if (a.shot && W == 390 && lang == 'de') await p.screenshot({ path: a.shot.replace('.png', '-pickr.png') });
     await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await t.run(3000);
-    ok(await p.evaluate(() => !zfPk.querySelector('.zff')), tag + ': Pickr setzt nicht zurück');
+    ok(await p.evaluate(() => !zfPk.querySelector('.zff')), tag + ': Choose setzt nicht zurück');
     /* zurück: Spiel -> Menü -> Startseite */
     await p.evaluate(() => zfBack()); await t.run(300);
     ok(await p.evaluate(() => gm18.dataset.v == 'su'), tag + ': Zurück ins Menü geht nicht');

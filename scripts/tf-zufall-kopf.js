@@ -1,6 +1,6 @@
-/* Test „Zufall“ (#gm18): öffnet Glücksrad bzw. Pickr und misst Kopfzeile, Umschalter, Überschneidungen mit dem Zurück-Knopf.
+/* Test „Zufall“ (#gm18): öffnet Glücksrad bzw. Choose und misst Kopfzeile, Umschalter, Überschneidungen mit dem Zurück-Knopf.
    node scripts/tf-zufall-kopf.js [--mode w|p] [--lang en] [--pick] [--shot x.png]
-   --pick: Pickr mit 3 Fingern durchspielen, misst Text über dem Gewinner und wann der Punkt verschwindet. */
+   --pick: Choose mit 3 Fingern durchspielen, misst Text über dem Gewinner und wann der Punkt verschwindet. */
 const { open, args } = require('./tf-pw.js');
 (async () => {
   const a = args(), m = a.mode || 'w';

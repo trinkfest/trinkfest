@@ -642,3 +642,8 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v241 – Neue Spieleranzeige auch in den letzten zwei Spielen (26.12.2026)
 - Pass the Phone und Wahrheit oder Pflicht: „Spieler“ öffnet jetzt dasselbe neue Menü wie in allen anderen Spielen.
+
+### v242 – Namen und Lizenzen (26.12.2026)
+- „Pickr“ (Zufall) heißt jetzt „Choose“, „Simon Says“ (Duell) heißt „Farbfolge“, auf Englisch „Color sequence“. Die Spiele selbst sind unverändert.
+- „Lizenzen & Quellen“ nennt jetzt auch den Kauf- und den Vibrations-Baustein.
+- Fünf alte, nicht mehr sichtbare Bilder gelöscht (126 KB).

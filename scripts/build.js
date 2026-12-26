@@ -33,7 +33,7 @@ for (const w of WEIGHTS) fs.copyFileSync(fontFile(w), path.join(out, 'fonts', 'm
 console.log('www/ aktualisiert: ' + files.length + ' Dateien, supabase.js und ' + WEIGHTS.length + ' Schriftdateien lokal eingebunden');
 
 // Lizenztexte der mitgelieferten Software und Schrift (Pflicht bei MIT und SIL OFL) nach www/licenses
-const LIC = [['@fontsource/montserrat', 'montserrat'], ['@supabase/supabase-js', 'supabase-js'], ['@capacitor/core', 'capacitor'], ['@capacitor-community/admob', 'admob'], ['@capgo/native-purchases', 'native-purchases']];
+const LIC = [['@fontsource/montserrat', 'montserrat'], ['@supabase/supabase-js', 'supabase-js'], ['@capacitor/core', 'capacitor'], ['@capacitor/haptics', 'haptics'], ['@capacitor-community/admob', 'admob'], ['@capgo/native-purchases', 'native-purchases']];
 fs.mkdirSync(path.join(out, 'licenses'), { recursive: true });
 let licN = 0;
 for (const [pkg, name] of LIC) {
