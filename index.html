@@ -4568,6 +4568,7 @@ var SY={
  brows:function(){BP=plNames();bchk()},
  dlRows:function(){DLP=plNames();dlChk()},
  wfRowsDraw:function(){},
+ ppRows:function(){},woRows:function(){},/* v241: Pass the Phone + Wahrheit oder Pflicht, Startseite zeichnet plxClose neu */
  rrows:function(){var o=new Map(RP.map(function(p){return [p.n,p]}));RP=plNames().map(function(n,i){return o.get(n)||{n:n,s:i%4,b:2}})},
  ksrows:function(){var o=new Map(KSP.map(function(p){return [p.n,p]}));KSP=plNames().map(function(n,i){return o.get(n)||{n:n,s:i%4}});kschk()}
 };
@@ -4580,7 +4581,7 @@ window.plxH=function(cb){
 window.plxBuild=function(cb){
  var low=PLY.map(function(x){return x.toLowerCase()}),hist=[];
  PLH.forEach(function(h,idx){if(low.indexOf(h.toLowerCase())<0&&hist.length<6)hist.push([h,idx])});
- var h='<div class="pxl'+''+'" data-cb="'+cb+'"><div class="pxh"><span>'+plT('SPIELER','PLAYERS')+'</span><b>'+PLY.length+'</b></div>'+(['rows','arows','brows','zrows','srows','bxrows','wfRowsDraw','sqLcRows'].indexOf(cb)>=0?'<p class="pxo"><i aria-hidden="true">🔄</i><span>'+plT('Tragt die Namen in Sitzreihenfolge ein – gespielt wird reihum.','Enter the names in seating order – you play in turns around the table.')+'</span></p>':'')+'<div class="pxc">';
+ var h='<div class="pxl'+''+'" data-cb="'+cb+'"><div class="pxh"><span>'+plT('SPIELER','PLAYERS')+'</span><b>'+PLY.length+'</b></div>'+(['rows','arows','brows','zrows','srows','bxrows','wfRowsDraw','sqLcRows','woRows'].indexOf(cb)>=0?'<p class="pxo"><i aria-hidden="true">🔄</i><span>'+plT('Tragt die Namen in Sitzreihenfolge ein – gespielt wird reihum.','Enter the names in seating order – you play in turns around the table.')+'</span></p>':'')+'<div class="pxc">';
  PLY.forEach(function(n,i){var c=PLC[i]>=0&&DLPAL[PLC[i]]?DLPAL[PLC[i]][0]:'';
   h+='<div class="pxw"><div class="pxr"><button type="button" class="pxd'+(c?' has':'')+'"'+(c?' style="--c:'+c+'"':'')+' data-px="col" data-i="'+i+'" aria-label="'+plT('Farbe wählen','Choose colour')+'"></button><label class="pxn"><input class="pli" data-i="'+i+'" maxlength="14" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="'+(i<PLY.length-1?'next':'done')+'" value="'+skEsc(n)+'" placeholder="'+plGen(i)+'" aria-label="'+plGen(i)+'"></label>'+((PLY.length>PLMIN||n)?'<button type="button" class="pxx" data-px="del" data-i="'+i+'" aria-label="'+plT('Entfernen','Remove')+'">✕</button>':'')+'</div>'+(PLO==i&&PLXO==cb?pal(i,cb):'')+'</div>'});
  if(PLY.length<PLMAX)h+='<button type="button" class="pxa" data-px="add"><i class="pxp"></i><span>'+plT('Spieler hinzufügen','Add player')+'</span></button>';

@@ -1,0 +1,4 @@
+[
+["\n wfRowsDraw:function(){},\n", "\n wfRowsDraw:function(){},\n ppRows:function(){},woRows:function(){},/* v241: Pass the Phone + Wahrheit oder Pflicht, Startseite zeichnet plxClose neu */\n"],
+["'bxrows','wfRowsDraw','sqLcRows'].indexOf(cb)", "'bxrows','wfRowsDraw','sqLcRows','woRows'].indexOf(cb)"]
+]

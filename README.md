@@ -639,3 +639,6 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v240 – Neue Pflicht: Ex anrufen (26.12.2026)
 - Wahrheit oder Pflicht, Stufe Hardcore: „Ruf deine oder deinen Ex an und sag: Ich vermisse dich.“ (EN: „Call your ex and say: I miss you.“). Vorbereitet als v238.
+
+### v241 – Neue Spieleranzeige auch in den letzten zwei Spielen (26.12.2026)
+- Pass the Phone und Wahrheit oder Pflicht: „Spieler“ öffnet jetzt dasselbe neue Menü wie in allen anderen Spielen.
