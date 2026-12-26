@@ -99,6 +99,7 @@ const QD = {
     p: [
       ['Lass die Runde 30 Sekunden lang durch deine Galerie scrollen.', 'Let the group scroll through your gallery for 30 seconds.'],
       ['Ruf die letzte Person in deiner Anrufliste an und sag: „Ich vermisse dich.“', 'Call the last person in your call log and say: “I miss you.”'],
+      ['Ruf deine oder deinen Ex an und sag: „Ich vermisse dich.“', 'Call your ex and say: “I miss you.”'],
       ['Lass die Person rechts von dir eine Story auf deinem Instagram posten.', 'Let the person on your right post a story on your Instagram.'],
       ['Küss eine Person deiner Wahl.', 'Kiss someone of your choice.'],
       ['Schreib deinem Ex „Ich denk an dich“ und zeig die Antwort.', 'Text your ex “I’m thinking about you” and show the reply.'],

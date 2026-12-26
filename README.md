@@ -636,4 +636,6 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 - Online-Räume prüfen jede Nachricht fremder Handys, bevor sie angezeigt wird. Vorher konnte ein manipuliertes Handy im selben Raum fremden Code ausführen.
 - Wer ein Spiel während des Verbindens schließt oder doppelt tippt, hinterlässt keinen offenen Raum mehr. Kaputte Speicherdaten bringen das Duell nicht mehr zum Absturz.
 - Alte, abgeschaltete Start-Animation gelöscht (72 KB), Circle startet etwas schneller, am PC und auf Android laufen die Spiele in Chrome flüssiger.
-- (v238 ist für die Ex-Aufgabe in „Wahrheit oder Pflicht“ reserviert und noch nicht online.)
+
+### v240 – Neue Pflicht: Ex anrufen (26.12.2026)
+- Wahrheit oder Pflicht, Stufe Hardcore: „Ruf deine oder deinen Ex an und sag: Ich vermisse dich.“ (EN: „Call your ex and say: I miss you.“). Vorbereitet als v238.
