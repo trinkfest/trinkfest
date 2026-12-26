@@ -631,3 +631,9 @@ Alle 12 Spiel-Cover auf der Startseite sind neu (Party und Normal, deutsch). Eng
 
 ### v237 – Toter Code entfernt (25.12.2026)
 - Überholte Funktionen, die alte Duell-Slotmaschine und ungenutzte Stilregeln gelöscht (83 KB). An Spielen und Aussehen ändert sich nichts.
+
+### v239 – Sicherer und stabiler, Aussehen unverändert (26.12.2026)
+- Online-Räume prüfen jede Nachricht fremder Handys, bevor sie angezeigt wird. Vorher konnte ein manipuliertes Handy im selben Raum fremden Code ausführen.
+- Wer ein Spiel während des Verbindens schließt oder doppelt tippt, hinterlässt keinen offenen Raum mehr. Kaputte Speicherdaten bringen das Duell nicht mehr zum Absturz.
+- Alte, abgeschaltete Start-Animation gelöscht (72 KB), Circle startet etwas schneller, am PC und auf Android laufen die Spiele in Chrome flüssiger.
+- (v238 ist für die Ex-Aufgabe in „Wahrheit oder Pflicht“ reserviert und noch nicht online.)

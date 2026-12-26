@@ -30,7 +30,10 @@
     "wer": "node scripts/tf-wer.js",
     "memcheck": "node scripts/memcheck.js",
     "energie": "node scripts/tf-energie.js",
-    "ruhe": "node scripts/tf-ruhe.js"
+    "ruhe": "node scripts/tf-ruhe.js",
+    "online-sicher": "node scripts/tf-online-sicher.js",
+    "speicher": "node scripts/tf-speicher.js",
+    "gleich": "node scripts/tf-gleich.js"
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.3.0",
